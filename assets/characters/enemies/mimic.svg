@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom enemy: Mimic (treasure-chest ambusher). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <radialGradient id="mim-glow"><stop offset="0" stop-color="#ffe98a"/><stop offset=".4" stop-color="#ffd84a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient>
+    <path id="mim-lid" d="M76 210 C60 202 52 186 56 172 C60 162 72 157 84 156 L160 146 L148 200 Z"/>
+    <path id="mim-palate" d="M80 206 L145 197 L156 153 L89 163 Z"/>
+    <path id="mim-side" d="M76 210 L114 226 L114 280 L76 264 Z"/>
+    <path id="mim-front" d="M114 226 L186 216 L186 270 L114 280 Z"/>
+    <path id="mim-tongue" d="M126 214 C148 204 182 205 205 213 C224 220 231 238 229 256 C228 268 220 276 210 273 C201 270 199 260 200 250 C201 242 194 238 182 237 C164 236 147 230 134 222 Z"/>
+    <path id="mim-tent" d="M80 246 C66 250 50 248 42 238 C34 228 36 212 46 206 C54 202 62 206 62 214 C62 220 56 222 52 218 C54 224 62 228 70 226 C76 224 80 222 82 232 Z"/>
+    <clipPath id="mim-cLid"><use href="#mim-lid"/></clipPath>
+    <clipPath id="mim-cPalate"><use href="#mim-palate"/></clipPath>
+    <clipPath id="mim-cSide"><use href="#mim-side"/></clipPath>
+    <clipPath id="mim-cFront"><use href="#mim-front"/></clipPath>
+    <clipPath id="mim-cTongue"><use href="#mim-tongue"/></clipPath>
+    <clipPath id="mim-cTent"><use href="#mim-tent"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Sticky tentacle -->
+    <use href="#mim-tent" fill="#8a4a6e"/>
+    <g clip-path="url(#mim-cTent)">
+      <path d="M84 240 C68 244 52 242 44 234 C38 226 38 216 42 210 L30 210 L30 252 L90 252 Z" fill="#5e2e4c"/>
+      <path d="M48 208 C54 205 60 207 61 212 L58 213 C57 209 53 208 49 210 Z" fill="#b06e92"/>
+    </g>
+    <use href="#mim-tent" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M48 234 L48 234 M58 240 L58 240 M69 242 L69 242" stroke="#1d1b2c" stroke-width="5"/>
+    <path d="M48 234 L48 234 M58 240 L58 240 M69 242 L69 242" stroke="#b06e92" stroke-width="2.5"/>
+    <path d="M55 224 C54 230 57 234 55 239 C53 236 52 230 55 224 Z" fill="#b06e92" opacity=".75"/>
+    <!-- Fleshy underside -->
+    <path d="M76 258 C74 270 84 276 94 278 C104 286 120 290 134 288 C150 290 168 284 180 280 C190 276 192 268 186 262 Z" fill="#5e2e4c" stroke="#1d1b2c" stroke-width="3.5"/>
+    <!-- Back pseudopod -->
+    <path d="M80 258 C76 270 72 284 70 292 C68 302 86 303 88 294 C90 284 92 274 96 264 Z" fill="#5e2e4c" stroke="#1d1b2c" stroke-width="3.5"/>
+    <!-- Open lid (upper jaw) -->
+    <use href="#mim-lid" fill="#8a5a34"/>
+    <g clip-path="url(#mim-cLid)">
+      <path d="M50 146 L80 146 C70 166 70 190 80 214 L50 214 Z" fill="#5e3b20"/>
+      <path d="M58 178 C60 166 70 160 82 158 L84 162 C74 164 66 170 62 178 Z" fill="#b07a4a"/>
+    </g>
+    <use href="#mim-lid" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M64 202 C56 192 54 180 58 170" fill="none" stroke="#1d1b2c" stroke-width="7"/>
+    <path d="M64 202 C56 192 54 180 58 170" fill="none" stroke="#6f7b8e" stroke-width="3.5"/>
+    <use href="#mim-palate" fill="#7a2448"/>
+    <g clip-path="url(#mim-cPalate)">
+      <path d="M76 160 L94 160 C88 176 86 192 90 210 L76 210 Z" fill="#561634"/>
+      <path d="M94 178 C110 174 128 171 146 170 M92 190 C108 186 126 183 144 182" fill="none" stroke="#561634" stroke-width="3"/>
+    </g>
+    <use href="#mim-palate" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M84 156 L160 146 L159 152 L88 162 Z" fill="#6f7b8e" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M89 163 L96.8 173 L100.3 161.3Z M100.3 161.3 L107.6 168.3 L111.7 159.7Z M111.7 159.7 L119.7 170.6 L123 158Z M123 158 L130.4 166 L134.3 156.3Z M134.3 156.3 L142.2 166.3 L145.7 154.7Z M145.7 154.7 L152.9 161.7 L157 153Z M158 153 L165.3 161.9 L155 167.3Z M155 167.3 L164.3 176.7 L152 181.7Z M152 181.7 L158.3 190.4 L149 196Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+    <!-- Maw with eyes glaring from the throat -->
+    <path d="M76 210 L148 200 L186 216 L114 226 Z" fill="#2a0d22" stroke="#1d1b2c" stroke-width="3"/>
+    <circle cx="103" cy="211" r="11" fill="url(#mim-glow)"/>
+    <circle cx="126" cy="206" r="9" fill="url(#mim-glow)"/>
+    <path d="M94 211 C98 205 108 205 112 211 C108 215 98 216 94 211 Z M118 206 C121 201 130 201 134 206 C130 210 121 210 118 206 Z" fill="#ffd84a" stroke="#1d1b2c" stroke-width="2.2"/>
+    <path d="M103 207.5 L103 214.5 M126 202.5 L126 209" stroke="#1d1b2c" stroke-width="2.8"/>
+    <path d="M93 205 L111 203 M118 199 L134 198" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Chest side face (shadow side) -->
+    <use href="#mim-side" fill="#5e3b20"/>
+    <g clip-path="url(#mim-cSide)">
+      <path d="M76 228 L114 244 M76 246 L114 262" stroke="#4a2e18" stroke-width="2.5"/>
+      <path d="M74 205 L82 208 L82 270 L74 266 Z M90 211 L99 215 L99 276 L90 272 Z M108 220 L114 222 L114 284 L108 282 Z" fill="#6f7b8e"/>
+    </g>
+    <use href="#mim-side" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M90 214 L90 270 M99 218 L99 274" stroke="#1d1b2c" stroke-width="2.5"/>
+    <!-- Chest front face -->
+    <use href="#mim-front" fill="#8a5a34"/>
+    <g clip-path="url(#mim-cFront)">
+      <path d="M114 244 L186 234 M114 262 L186 252" stroke="#5e3b20" stroke-width="2.5"/>
+      <path d="M114 266 L186 256 L186 274 L114 284 Z" fill="#5e3b20"/>
+      <path d="M114 222 L122 221 L122 284 L114 284 Z M137 219 L146 218 L146 282 L137 283 Z M164 216 L173 215 L173 278 L164 279 Z M180 212 L188 212 L188 276 L180 276 Z" fill="#a9b4c2"/>
+      <path d="M139 220 L141 220 L141 282 L139 282 Z M166 217 L168 217 L168 278 L166 278 Z" fill="#e3e9f0"/>
+      <path d="M124 226 C140 224 164 221 184 218 L184 222 C164 225 140 228 124 230 Z" fill="#b07a4a"/>
+    </g>
+    <use href="#mim-front" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M122 225 L122 279 M137 223 L137 277 M146 222 L146 276 M164 219 L164 273 M173 218 L173 272" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M151 231 L160 230 L160 244 C160 247 151 248 151 245 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M155.5 235 L155.5 240" stroke="#a87d2a" stroke-width="2.5"/>
+    <path d="M141.5 234 L141.5 234 M141.5 266 L141.5 266 M168.5 231 L168.5 231 M168.5 262 L168.5 262 M118 236 L118 236 M118 268 L118 268" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Lower teeth -->
+    <path d="M117 226 L121.2 216.3 L128.2 224.5Z M128.2 224.5 L132 211.9 L139.3 223Z M139.3 223 L143.7 214.3 L150.5 221.5Z M150.5 221.5 L154.5 209.9 L161.7 220Z M161.7 220 L165.9 210.3 L172.8 218.5Z M172.8 218.5 L176.9 207.9 L184 217Z M79 212 L86.2 207.5 L90 216.7Z M90 216.7 L97.7 210.3 L101 221.3Z M101 221.3 L108 217.8 L112 226Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+    <!-- Lolling tongue -->
+    <use href="#mim-tongue" fill="#c93a7d"/>
+    <g clip-path="url(#mim-cTongue)">
+      <path d="M128 227 C150 233 172 238 188 240 C198 242 204 250 204 262 L208 284 L128 284 Z" fill="#8f2259"/>
+      <path d="M150 210 C170 208 190 210 204 217 C216 223 223 234 226 248 L221 248 C218 236 212 228 202 222 C190 215 170 213 150 213 Z" fill="#ec6fa6"/>
+    </g>
+    <use href="#mim-tongue" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M148 219 C170 219 190 221 204 229 C212 235 215 246 215 258" fill="none" stroke="#8f2259" stroke-width="2.5"/>
+    <!-- Spilling coins -->
+    <ellipse cx="190" cy="218" rx="7.5" ry="5" transform="rotate(-20 190 218)" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M186 218 L193 215" stroke="#f6dc8a" stroke-width="2"/>
+    <ellipse cx="238" cy="282" rx="4" ry="7" transform="rotate(20 238 282)" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M238 278 L238 285" stroke="#a87d2a" stroke-width="2"/>
+    <path d="M92 272 C88.5 286 83 291.6 84 299 C95 302 108 301 106 297 C106.5 286 108 277.6 108 272 Z" fill="#8a4a6e" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M94 275 C93 286 88 293 90 298" fill="none" stroke="#5e2e4c" stroke-width="3"/>
+    <path d="M103 283.2 L103 283.2 M96.5 292.2 L96.5 292.2" stroke="#1d1b2c" stroke-width="5"/>
+    <path d="M103 283.2 L103 283.2 M96.5 292.2 L96.5 292.2" stroke="#b06e92" stroke-width="2.5"/>
+    <path d="M120.5 278 C118.5 289 116.5 293.4 117.5 299 C130 302 144.5 301 142.5 297 C140.5 289 139.5 282.4 139.5 278 Z" fill="#8a4a6e" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M122.5 281 C121.5 289 121.5 294.5 123.5 298" fill="none" stroke="#5e2e4c" stroke-width="3"/>
+    <path d="M133 286.8 L133 286.8 M129 293.8 L129 293.8" stroke="#1d1b2c" stroke-width="5"/>
+    <path d="M133 286.8 L133 286.8 M129 293.8 L129 293.8" stroke="#b06e92" stroke-width="2.5"/>
+    <path d="M163.5 272 C163 286 164.5 291.6 165.5 299 C177 302 190.5 301 188.5 297 C184 286 180.5 277.6 180.5 272 Z" fill="#8a4a6e" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M165.5 275 C164.5 286 169.5 293 171.5 298" fill="none" stroke="#5e2e4c" stroke-width="3"/>
+    <path d="M175 283.2 L175 283.2 M173.5 292.2 L173.5 292.2" stroke="#1d1b2c" stroke-width="5"/>
+    <path d="M175 283.2 L175 283.2 M173.5 292.2 L173.5 292.2" stroke="#b06e92" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+{
+  "name": "questloom",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Weave an on-the-fly fantasy campaign (5E compatible) and play it together in a 2.5D Phaser game: one shared screen, phones or laptops as controllers.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:neon": "vite --mode neon",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vite build && node tests/e2e/smoke.mjs",
+    "test:e2e:online": "vite build && node tests/e2e/online.mjs",
+    "test:e2e:neon": "vite build && node tests/e2e/online.mjs --neon",
+    "db:up": "docker compose --env-file .env.local up -d --wait",
+    "db:down": "docker compose --env-file .env.local down",
+    "format": "prettier --write \"src/**/*.ts\" \"server/**/*.ts\" \"api/**/*.ts\" \"tests/**/*.{ts,mjs}\" \"*.ts\""
+  },
+  "dependencies": {
+    "@neon/realtime": "0.2.3",
+    "@vercel/functions": "3.12.1",
+    "pg": "^8.23.1",
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "^12.2.2",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "prettier": "^3.10.1",
+    "puppeteer-core": "^25.19.0",
+    "testcontainers": "^12.2.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

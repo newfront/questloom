@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Kael Varrow, human Fighter (the Grizzled Veteran). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="cape" d="M104 126 C88 150 72 204 64 264 C82 272 104 270 120 260 L126 140 Z"/>
+    <path id="legFar" d="M129 202 L156 202 C160 225 163 246 163 262 L164 284 L146 286 L142 262 C138 245 131 225 129 202 Z"/>
+    <path id="bootFar" d="M142 281 L166 279 C174 283 181 290 181 299 L142 299 Z"/>
+    <path id="legNear" d="M108 202 L136 202 C132 228 126 248 122 264 L118 286 L98 286 L99 262 C101 245 104 225 108 202 Z"/>
+    <path id="bootNear" d="M96 281 L120 281 L122 299 L81 299 C81 291 87 285 96 281 Z"/>
+    <path id="torso" d="M104 128 C113 119 151 117 163 128 C167 150 163 177 155 199 L108 199 C100 177 98 150 104 128 Z"/>
+    <path id="tabard" d="M117 142 L151 139 C155 171 157 206 159 240 L140 246 L129 233 L117 243 C114 206 114 172 117 142 Z"/>
+    <path id="head" d="M113 88 C112 70 126 62 138 63 C152 64 160 74 159 90 C158 100 156 108 150 114 C145 118 136 120 128 118 C120 116 114 108 113 98 Z"/>
+    <path id="hair" d="M111 94 C103 88 103 76 109 70 C113 60 125 55 140 57 C155 58 165 68 162 83 C158 79 153 77 148 77 C151 81 151 85 149 88 C145 82 139 79 133 80 C128 82 125 85 123 88 C121 92 120 96 120 101 C116 99 113 97 111 94 Z"/>
+    <path id="shield" d="M150 139 C162 133 192 133 205 139 C207 176 197 210 177 238 C157 210 147 176 150 139 Z"/>
+    <path id="shieldField" d="M157 145 C167 140 188 140 198 145 C199 175 191 203 177 225 C163 203 155 175 157 145 Z"/>
+    <path id="pauldronNear" d="M84 134 C84 119 99 112 114 116 C121 120 123 129 121 137 C112 144 95 146 84 140 Z"/>
+    <path id="armNear" d="M88 138 L113 139 C113 157 111 170 109 179 L86 179 C86 168 86 151 88 138 Z"/>
+    <path id="foreNear" d="M89 176 L107 176 L111 196 L93 200 Z"/>
+    <clipPath id="cCape"><use href="#cape"/></clipPath>
+    <clipPath id="cLegFar"><use href="#legFar"/></clipPath>
+    <clipPath id="cLegNear"><use href="#legNear"/></clipPath>
+    <clipPath id="cTorso"><use href="#torso"/></clipPath>
+    <clipPath id="cTabard"><use href="#tabard"/></clipPath>
+    <clipPath id="cHead"><use href="#head"/></clipPath>
+    <clipPath id="cShield"><use href="#shield"/></clipPath>
+    <clipPath id="cPaul"><use href="#pauldronNear"/></clipPath>
+    <clipPath id="cArm"><use href="#armNear"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cape (behind) -->
+    <use href="#cape" fill="#2f5fa8"/>
+    <g clip-path="url(#cCape)" fill="#1f3f78">
+      <path d="M60 150 L104 150 L98 274 L58 274 Z"/>
+      <path d="M104 160 C108 200 110 230 112 270 L120 270 L118 160 Z" opacity="0.6"/>
+    </g>
+    <use href="#cape" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Far leg -->
+    <use href="#legFar" fill="#a9b4c2"/>
+    <g clip-path="url(#cLegFar)" fill="#6f7b8e"><path d="M128 200 L142 200 L150 290 L136 290 Z"/></g>
+    <use href="#legFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#bootFar" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M147 287 L164 285" stroke="#55351e" stroke-width="3" fill="none"/>
+    <ellipse cx="153" cy="252" rx="8" ry="7" fill="#c7d0db" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Near leg -->
+    <use href="#legNear" fill="#a9b4c2"/>
+    <g clip-path="url(#cLegNear)" fill="#6f7b8e"><path d="M100 200 L116 200 L110 290 L96 290 Z"/></g>
+    <g clip-path="url(#cLegNear)" fill="#e3e9f0"><path d="M126 206 L131 206 L124 250 L120 250 Z"/></g>
+    <use href="#legNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#bootNear" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M99 287 L118 287" stroke="#55351e" stroke-width="3" fill="none"/>
+    <ellipse cx="113" cy="253" rx="9" ry="8" fill="#c7d0db" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Torso / breastplate -->
+    <use href="#torso" fill="#a9b4c2"/>
+    <g clip-path="url(#cTorso)">
+      <path d="M96 120 L120 120 L116 205 L96 205 Z" fill="#6f7b8e"/>
+      <path d="M140 124 C150 126 158 132 160 142 L154 146 C150 138 146 132 138 130 Z" fill="#e3e9f0"/>
+    </g>
+    <use href="#torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Tabard -->
+    <use href="#tabard" fill="#2f5fa8"/>
+    <g clip-path="url(#cTabard)">
+      <path d="M110 140 L126 140 L124 250 L110 250 Z" fill="#1f3f78"/>
+      <path d="M144 140 L152 139 L158 240 L151 242 Z" fill="#4f86d4"/>
+      <path d="M115 214 L160 210 L160 216 L115 220 Z" fill="#e0b44c"/>
+    </g>
+    <use href="#tabard" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Belt -->
+    <path d="M106 191 C122 194 142 193 158 189 L158 201 C142 205 122 206 106 203 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+    <rect x="132" y="190" width="13" height="13" rx="2" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <rect x="136" y="194" width="5" height="5" fill="#a87d2a"/>
+
+    <!-- Neck -->
+    <path d="M127 110 L147 110 L145 128 L129 128 Z" fill="#7d4c33" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M118 126 C128 132 146 132 156 126 L158 134 C146 140 128 140 116 134 Z" fill="#6f7b8e" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Head -->
+    <use href="#head" fill="#a86d4a"/>
+    <g clip-path="url(#cHead)">
+      <path d="M108 60 L128 60 C124 80 124 100 132 122 L108 122 Z" fill="#7d4c33"/>
+      <path d="M132 104 C140 114 150 112 158 102 L160 122 L130 122 Z" fill="#5f3a28" opacity="0.55"/>
+      <path d="M146 70 C154 74 158 82 158 90 L153 88 C152 81 150 76 146 72 Z" fill="#c98d66"/>
+    </g>
+    <use href="#head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Ear (near side) -->
+    <path d="M123 86 C111 82 108 101 122 104" fill="#a86d4a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M119 91 C116 92 116 96 119 97" fill="none" stroke="#7d4c33" stroke-width="2"/>
+    <!-- Hair -->
+    <use href="#hair" fill="#2b2230" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M131 66 C140 62 150 63 157 70" fill="none" stroke="#4a3b52" stroke-width="3"/>
+    <!-- Brows, eyes, nose, mouth, scar -->
+    <path d="M131 85 L143 83" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M149 83 L156 84" stroke="#1d1b2c" stroke-width="3"/>
+    <ellipse cx="138" cy="92" rx="3.6" ry="4.2" fill="#1d1b2c"/>
+    <ellipse cx="153" cy="92" rx="2.6" ry="3.8" fill="#1d1b2c"/>
+    <circle cx="139.2" cy="90.6" r="1.2" fill="#f4f1e8"/>
+    <circle cx="153.8" cy="90.6" r="0.9" fill="#f4f1e8"/>
+    <path d="M155 93 L161 102 L155 104" fill="#a86d4a" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M145 109 L154 107.5" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M138 112 C144 116 152 115 157 110" fill="none" stroke="#5f3a28" stroke-width="2" opacity="0.7"/>
+    <path d="M134 80 L139 99" stroke="#e8b9a0" stroke-width="2"/>
+
+    <!-- Far pauldron peeking above shield -->
+    <path d="M152 124 C160 118 172 120 176 130 L172 138 L154 136 Z" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Shield (far arm, held forward) -->
+    <use href="#shield" fill="#a9b4c2"/>
+    <g clip-path="url(#cShield)"><path d="M146 130 L164 130 L178 242 L150 242 Z" fill="#6f7b8e"/></g>
+    <use href="#shield" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#shieldField" fill="#2f5fa8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M160 147 C165 144 170 143 174 143 L172 222 C166 205 161 185 160 147 Z" fill="#1f3f78"/>
+    <path d="M177 154 L183 176 L200 180 L183 186 L177 208 L171 186 L156 180 L171 176 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M192 142 C197 150 198 160 197 168" fill="none" stroke="#e3e9f0" stroke-width="3"/>
+
+    <!-- Near pauldron -->
+    <use href="#pauldronNear" fill="#a9b4c2"/>
+    <g clip-path="url(#cPaul)">
+      <path d="M80 126 L100 126 C98 134 100 140 104 146 L80 146 Z" fill="#6f7b8e"/>
+      <path d="M104 117 C112 117 118 121 119 128 L114 129 C113 124 109 121 104 121 Z" fill="#e3e9f0"/>
+    </g>
+    <use href="#pauldronNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M87 130 C97 134 110 134 120 130" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Near arm -->
+    <use href="#armNear" fill="#a9b4c2"/>
+    <g clip-path="url(#cArm)"><path d="M86 136 L97 136 L96 182 L86 182 Z" fill="#6f7b8e"/></g>
+    <use href="#armNear" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <use href="#foreNear" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M90 180 L96 180 L98 198 L93 199 Z" fill="#6f7b8e"/>
+    <path d="M88 178 L108 178" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Longsword (held upright in near hand) -->
+    <path d="M97 186 L105 186 L97 62 L92 48 L88 62 Z" fill="#dfe6ee" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M93 62 L96 180" stroke="#9aa6b6" stroke-width="2"/>
+    <path d="M84 183 C92 180 110 180 118 183 L117 191 C109 188 93 188 85 191 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <rect x="97" y="191" width="9" height="18" rx="2" fill="#55351e" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="101.5" cy="212" r="5" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <!-- Gauntlet gripping the hilt -->
+    <path d="M92 192 C92 186 110 186 111 193 L111 204 C106 208 96 208 92 204 Z" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M95 197 L108 197" stroke="#6f7b8e" stroke-width="2"/>
+  </g>
+</svg>

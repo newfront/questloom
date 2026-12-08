@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384">
+  <!-- Questloom enemy: Gelatinous Cube (large ooze, the Creeping Wall). Original art, CC BY 4.0. Faces screen-right, feet on y=364 (base of the cube). -->
+  <defs>
+    <path id="gel-body" d="M36 99 L104 49 Q108 45 116 45 C190 41 270 49 346 45 Q358 45 358 57 C362 139 356 219 362 299 Q362 309 354 313 L294 357 Q286 363 276 363 L30 363 Q16 363 18 349 C26 269 22 179 28 111 Q28 103 36 99 Z"/>
+    <path id="gel-front" d="M28 111 Q28 101 40 101 C120 105 200 97 268 101 Q280 101 280 113 C278 199 286 279 284 351 Q284 363 274 363 L30 363 Q16 363 18 349 C26 269 22 179 28 111 Z"/>
+    <path id="gel-side" d="M280 113 Q280 101 290 95 L346 53 Q358 45 358 57 C362 139 356 219 362 299 Q362 309 354 313 L292 357 Q284 363 284 351 C286 279 278 199 280 113 Z"/>
+    <path id="gel-top" d="M40 101 Q28 101 36 95 L104 49 Q108 45 116 45 C190 41 270 49 346 45 Q358 45 350 51 L290 95 Q282 101 268 101 C200 97 120 105 40 101 Z"/>
+    <path id="gel-skull" d="M92 177 C88 151 106 135 126 135 C148 135 162 151 160 173 C159 183 154 189 150 193 L150 205 C144 211 130 213 118 211 L114 201 C102 197 94 189 92 177 Z"/>
+    <path id="gel-boot" d="M200 261 L232 257 L236 303 C250 305 262 311 266 323 L268 331 L208 333 C204 311 202 287 200 261 Z"/>
+    <clipPath id="gel-cFront"><use href="#gel-front"/></clipPath>
+    <clipPath id="gel-cSide"><use href="#gel-side"/></clipPath>
+    <clipPath id="gel-cSkull"><use href="#gel-skull"/></clipPath>
+    <clipPath id="gel-cBoot"><use href="#gel-boot"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Jelly body (inner volume) -->
+    <use href="#gel-body" fill="#6cc24c" fill-opacity="0.5"/>
+    <path d="M110 49 L106 305 L356 305 M106 305 L30 359" fill="none" stroke="#2f6b2a" stroke-width="3" opacity="0.4"/>
+
+    <!-- Swallowed things -->
+    <g transform="rotate(-50 150 229)">
+      <path d="M141 109 L150 89 L159 109 L159 291 L141 291 Z" fill="#dfe6ee" stroke="#1d1b2c" stroke-width="3"/>
+      <path d="M150 103 L150 287" stroke="#9aa6b6" stroke-width="2.5"/>
+      <path d="M124 291 L176 291 L176 301 L124 301 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+      <rect x="144" y="301" width="12" height="28" rx="3" fill="#55351e" stroke="#1d1b2c" stroke-width="2.5"/>
+      <circle cx="150" cy="335" r="7" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    </g>
+    <use href="#gel-skull" fill="#e8e0c8"/>
+    <g clip-path="url(#gel-cSkull)">
+      <path d="M86 133 L108 133 C100 163 106 189 126 217 L86 217 Z" fill="#b3a98c"/>
+      <path d="M136 141 C148 145 156 153 158 165 L152 165 C150 157 144 149 134 145 Z" fill="#fbf7ea"/>
+    </g>
+    <use href="#gel-skull" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <ellipse cx="122" cy="175" rx="10" ry="11" fill="#1d1b2c"/>
+    <ellipse cx="148" cy="173" rx="6.5" ry="10" fill="#1d1b2c"/>
+    <path d="M136 185 L142 195 L134 195 Z" fill="#1d1b2c"/>
+    <path d="M120 201 L146 199 M126 197 L126 207 M134 197 L134 207 M142 196 L142 205" stroke="#1d1b2c" stroke-width="2"/>
+    <use href="#gel-boot" fill="#7a4e2d"/>
+    <g clip-path="url(#gel-cBoot)">
+      <path d="M194 253 L214 253 L218 341 L194 341 Z" fill="#55351e"/>
+      <path d="M226 261 L232 261 L234 301 L228 301 Z" fill="#9c6a40"/>
+    </g>
+    <use href="#gel-boot" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M198 257 L234 253 L235 267 L199 271 Z" fill="#55351e" stroke="#1d1b2c" stroke-width="2.5"/>
+    <g fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5">
+      <ellipse cx="74" cy="335" rx="14" ry="6"/>
+      <ellipse cx="100" cy="343" rx="14" ry="6"/>
+      <ellipse cx="88" cy="327" rx="14" ry="6"/>
+      <ellipse cx="238" cy="199" rx="9" ry="12" transform="rotate(20 238 199)"/>
+      <ellipse cx="66" cy="245" rx="10" ry="11"/>
+      <ellipse cx="318" cy="231" rx="6" ry="11"/>
+    </g>
+    <path d="M234 193 L236 203 M62 241 L68 249 M82 325 L94 325" stroke="#f6dc8a" stroke-width="2.5"/>
+
+    <!-- Front film, side film, top surface -->
+    <use href="#gel-front" fill="#4ea83a" fill-opacity="0.3"/>
+    <g clip-path="url(#gel-cFront)">
+      <path d="M16 99 L52 99 L50 369 L16 369 Z" fill="#2f6b2a" fill-opacity="0.35"/>
+    </g>
+    <use href="#gel-side" fill="#8fdc66" fill-opacity="0.35"/>
+    <g clip-path="url(#gel-cSide)">
+      <path d="M276 325 L366 261 L366 369 L276 369 Z" fill="#2f6b2a" fill-opacity="0.3"/>
+    </g>
+    <use href="#gel-top" fill="#e2fcb6" fill-opacity="0.45"/>
+
+    <!-- Drips over the front lip -->
+    <path d="M66 103 C68 111 70 119 70 127 A8 8 0 0 0 86 127 C86 117 88 109 92 103 M146 102 C150 107 150 111 150 115 A6 6 0 0 0 162 115 C162 109 164 105 168 101 M208 100 C214 109 216 123 216 135 A9 9 0 0 0 234 135 C234 119 236 107 242 101" fill="#c4f292" fill-opacity="0.9" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M294 98 C300 103 302 111 302 119 A6 6 0 0 0 314 119 C314 103 314 91 320 78" fill="#c4f292" fill-opacity="0.9" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M74 111 L74 125 M220 111 L220 133" stroke="#f4fff0" stroke-width="3" opacity="0.9"/>
+    <!-- Goo skirt spreading at the base -->
+    <path d="M18 349 C40 343 60 351 80 345 C100 341 120 351 150 347 C180 343 210 351 240 345 C258 342 272 347 284 351 L276 363 L30 363 Q16 363 18 349 Z" fill="#4ea83a" fill-opacity="0.45"/>
+    <path d="M20 349 C40 343 60 351 80 345 C100 341 120 351 150 347 C180 343 210 351 240 345 C258 342 272 347 282 350" fill="none" stroke="#2f6b2a" stroke-width="2.5" opacity="0.7"/>
+    <!-- Bubbles -->
+    <g fill="#e2fbc4" fill-opacity="0.55" stroke="#2f6b2a" stroke-width="2">
+      <circle cx="58" cy="149" r="9"/>
+      <circle cx="74" cy="171" r="5"/>
+      <circle cx="198" cy="159" r="7"/>
+      <circle cx="252" cy="289" r="6"/>
+      <circle cx="160" cy="317" r="10"/>
+      <circle cx="178" cy="295" r="5"/>
+      <circle cx="320" cy="139" r="8"/>
+      <circle cx="336" cy="179" r="5"/>
+      <circle cx="310" cy="289" r="7"/>
+      <circle cx="52" cy="209" r="6"/>
+      <circle cx="250" cy="235" r="4"/>
+    </g>
+    <g fill="#f4fff0">
+      <circle cx="55" cy="146" r="2.5"/>
+      <circle cx="195" cy="156" r="2"/>
+      <circle cx="156" cy="313" r="3"/>
+      <circle cx="317" cy="136" r="2.2"/>
+    </g>
+
+    <!-- Gloss (upper right) -->
+    <path d="M244 117 L262 117 M268 127 L268 199 M268 213 L268 223" stroke="#f4fff0" stroke-width="5" opacity="0.9"/>
+    <path d="M326 87 L338 78 M344 75 L346 159" stroke="#f4fff0" stroke-width="5" opacity="0.85"/>
+    <path d="M150 57 L310 57 M322 57 L330 57" stroke="#f4fff0" stroke-width="4" opacity="0.75"/>
+
+    <!-- Edges -->
+    <path d="M40 101 C120 105 200 97 268 101 Q280 101 280 113 C278 199 286 279 284 351 M282 107 L348 55" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <use href="#gel-body" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+  </g>
+</svg>

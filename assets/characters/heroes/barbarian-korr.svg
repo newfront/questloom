@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Korr Stonehide, goliath Barbarian (the Outlander). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="bar-armFar" d="M176 128 L198 132 C204 146 205 158 202 172 L186 174 C184 158 180 144 176 128 Z"/>
+    <path id="bar-legFar" d="M140 206 L169 206 C171 228 171 250 170 272 L146 272 C145 250 142 228 140 206 Z"/>
+    <path id="bar-legNear" d="M102 206 L137 206 C135 228 132 250 130 272 L103 272 C100 250 100 228 102 206 Z"/>
+    <path id="bar-torso" d="M98 104 C116 96 154 96 172 104 C178 126 175 152 168 178 L104 178 C96 152 92 126 98 104 Z"/>
+    <path id="bar-kilt" d="M100 178 L168 178 L174 222 L164 217 L156 229 L144 219 L132 229 L120 219 L108 229 L96 221 Z"/>
+    <path id="bar-mantle" d="M57 118 C60 104 68 100 74 98 C80 90 92 88 98 88 C106 82 118 80 126 82 C134 78 150 78 158 82 C168 82 180 86 186 94 C194 98 198 106 198 116 C202 128 200 138 198 146 L190 140 L186 150 L178 142 L172 150 L166 140 C162 126 158 112 152 102 Q140 110 128 102 C122 112 118 130 116 152 L106 147 L100 160 L92 151 L84 162 L78 150 L68 158 L64 146 L55 152 C51 140 52 128 57 118 Z"/>
+    <path id="bar-head" d="M112 64 C111 46 125 36 141 36 C157 37 167 48 167 62 C168 72 168 80 165 87 C159 95 147 98 135 97 C122 96 114 88 112 76 Z"/>
+    <path id="bar-armNear" d="M60 140 C58 158 62 172 70 186 L94 182 C98 168 100 154 100 140 Z"/>
+    <path id="bar-bladeA" d="M215.7 133.3 Q223.6 144.8 245.6 146.8 Q232 173 202.7 176.1 Q208.8 155 200.9 143.4 Z"/>
+    <path id="bar-bladeB" d="M208.9 123.4 Q201 111.8 207.1 90.7 Q177.8 93.8 164.2 120 Q186.2 122 194.1 133.5 Z"/>
+    <path id="bar-axeShade" d="M171 84 L239 183 L206 206 L138 106 Z"/>
+    <clipPath id="bar-cArmFar"><use href="#bar-armFar"/></clipPath>
+    <clipPath id="bar-cLegFar"><use href="#bar-legFar"/></clipPath>
+    <clipPath id="bar-cLegNear"><use href="#bar-legNear"/></clipPath>
+    <clipPath id="bar-cTorso"><use href="#bar-torso"/></clipPath>
+    <clipPath id="bar-cKilt"><use href="#bar-kilt"/></clipPath>
+    <clipPath id="bar-cMantle"><use href="#bar-mantle"/></clipPath>
+    <clipPath id="bar-cHead"><use href="#bar-head"/></clipPath>
+    <clipPath id="bar-cArmNear"><use href="#bar-armNear"/></clipPath>
+    <clipPath id="bar-cBladeA"><use href="#bar-bladeA"/></clipPath>
+    <clipPath id="bar-cBladeB"><use href="#bar-bladeB"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Far upper arm (behind) -->
+    <use href="#bar-armFar" fill="#8e97a6"/>
+    <g clip-path="url(#bar-cArmFar)"><path d="M174 126 L188 126 L192 180 L180 180 Z" fill="#646c7a"/></g>
+    <use href="#bar-armFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Far leg and wrapped boot -->
+    <use href="#bar-legFar" fill="#8e97a6"/>
+    <g clip-path="url(#bar-cLegFar)"><path d="M136 204 L150 204 L154 276 L140 276 Z" fill="#646c7a"/></g>
+    <use href="#bar-legFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M145 268 L170 268 C171 275 171 279 174 283 C183 285 189 291 189 299 L144 299 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M147 273 L170 279 M147 280 L170 275 M147 289 L177 289" fill="none" stroke="#d8ccb0" stroke-width="3"/>
+
+    <!-- Near leg and wrapped boot -->
+    <use href="#bar-legNear" fill="#8e97a6"/>
+    <g clip-path="url(#bar-cLegNear)">
+      <path d="M98 204 L115 204 L111 276 L97 276 Z" fill="#646c7a"/>
+      <path d="M106 244 L113 240 L112 250 Z M107 254 L112 251 L111 259 Z" fill="#545b6a"/>
+    </g>
+    <use href="#bar-legNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M119 240 C122 237 126 237 129 240" fill="none" stroke="#646c7a" stroke-width="2.5"/>
+    <path d="M101 268 L131 268 L131 283 L132 299 L79 299 C79 290 88 284 100 282 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M103 273 L130 279 M103 280 L130 275 M86 290 L131 290" fill="none" stroke="#d8ccb0" stroke-width="3"/>
+
+    <!-- Hide kilt -->
+    <use href="#bar-kilt" fill="#8c7259"/>
+    <g clip-path="url(#bar-cKilt)">
+      <path d="M92 174 L118 174 L114 236 L92 236 Z" fill="#5f4b3b"/>
+      <path d="M156 180 L166 180 L173 224 L165 222 Z" fill="#ad9276"/>
+    </g>
+    <use href="#bar-kilt" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M132 186 L131 218 M150 186 L152 216" fill="none" stroke="#5f4b3b" stroke-width="2.5"/>
+
+    <!-- Bare torso -->
+    <use href="#bar-torso" fill="#8e97a6"/>
+    <g clip-path="url(#bar-cTorso)">
+      <path d="M90 100 L116 100 L112 192 L90 192 Z" fill="#646c7a"/>
+      <path d="M118 136 C128 144 140 144 147 137 L147 146 C140 150 128 150 118 144 Z" fill="#646c7a"/>
+      <path d="M156 106 C164 110 170 118 172 128 L166 130 C164 122 160 114 154 110 Z" fill="#b5bdc9"/>
+    </g>
+    <use href="#bar-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M118 135 C128 143 140 143 147 136 C154 142 162 140 168 133 M147 112 L147 136 M136 154 C140 157 146 157 150 155" fill="none" stroke="#545b6a" stroke-width="2.5"/>
+    <path d="M154 116 L162 112 L160 120 Z M158 123 L165 120 L163 127 Z" fill="#545b6a"/>
+
+    <!-- Belt -->
+    <path d="M101 168 C122 174 148 174 168 168 L169 184 C148 190 122 190 100 184 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3.5"/>
+    <circle cx="160" cy="178" r="6" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M158 176 L162 180" stroke="#b3a98c" stroke-width="2"/>
+
+    <!-- Neck -->
+    <path d="M124 84 L156 84 L158 106 L122 106 Z" fill="#8e97a6" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M124 86 L134 86 L133 104 L124 104 Z" fill="#646c7a"/>
+
+    <!-- Near upper arm (under mantle) -->
+    <use href="#bar-armNear" fill="#8e97a6"/>
+    <g clip-path="url(#bar-cArmNear)">
+      <path d="M56 136 L74 136 L80 190 L60 190 Z" fill="#646c7a"/>
+      <path d="M82 158 L92 154 L88 166 Z M86 170 L94 167 L91 176 Z" fill="#545b6a"/>
+    </g>
+    <use href="#bar-armNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M74 172 C80 177 88 177 95 172" fill="none" stroke="#646c7a" stroke-width="2.5"/>
+
+    <!-- Fur mantle -->
+    <use href="#bar-mantle" fill="#c7872f"/>
+    <g clip-path="url(#bar-cMantle)">
+      <path d="M48 116 L86 106 C82 128 88 150 100 170 L48 170 Z" fill="#8d5a1f"/>
+      <path d="M140 82 C164 82 186 92 196 112 L190 116 C182 98 164 88 138 88 Z" fill="#e6ae58"/>
+      <path d="M150 100 L172 100 L172 152 L162 152 Z" fill="#8d5a1f" opacity=".6"/>
+    </g>
+    <use href="#bar-mantle" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M70 118 l6 9 M90 106 l5 9 M78 138 l5 9 M100 124 l4 9 M106 98 l5 7 M180 108 l4 8 M172 122 l3 8" fill="none" stroke="#8d5a1f" stroke-width="2.5"/>
+    <path d="M150 90 l6 6 M166 92 l5 6" fill="none" stroke="#f0c57a" stroke-width="2.5"/>
+
+    <!-- Topknot -->
+    <path d="M125 43 C116 37 116 25 125 19 C129 26 137 29 139 38 Z" fill="#2b2230" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Head -->
+    <use href="#bar-head" fill="#8e97a6"/>
+    <g clip-path="url(#bar-cHead)">
+      <path d="M106 34 L128 34 C124 52 124 76 132 100 L106 100 Z" fill="#646c7a"/>
+      <path d="M130 89 C140 93 156 91 170 81 L172 100 L128 100 Z" fill="#4e5563" opacity=".5"/>
+      <path d="M150 42 C160 46 165 54 165 62 L160 60 C159 53 156 48 150 45 Z" fill="#b5bdc9"/>
+    </g>
+    <use href="#bar-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M122 39 L136 36" stroke="#7a4e2d" stroke-width="4.5"/>
+    <!-- Ear -->
+    <path d="M122 60 C110 56 108 76 122 78" fill="#8e97a6" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M118 64 C115 66 115 70 118 72" fill="none" stroke="#646c7a" stroke-width="2"/>
+    <!-- Stone markings on face and scalp -->
+    <path d="M124 52 L132 44 L138 48 L146 40 L150 44 L141 52 L135 49 L128 57 Z M125 82 L131 77 L137 81 L142 78 L140 85 L134 87 L130 84 Z" fill="#545b6a"/>
+    <!-- Brows, eyes, nose, mouth -->
+    <path d="M135 55 L151 61" stroke="#1d1b2c" stroke-width="5"/>
+    <path d="M157 61 L166 56" stroke="#1d1b2c" stroke-width="4.5"/>
+    <path d="M153 56 L152.5 60" stroke="#646c7a" stroke-width="2"/>
+    <ellipse cx="144" cy="66" rx="3.4" ry="3.6" fill="#1d1b2c"/>
+    <ellipse cx="160" cy="66" rx="2.4" ry="3.2" fill="#1d1b2c"/>
+    <circle cx="145" cy="64.8" r="1.1" fill="#f4f1e8"/>
+    <circle cx="160.6" cy="64.8" r="0.8" fill="#f4f1e8"/>
+    <path d="M164 62 C170 67 175 73 172 78 L164 80" fill="#8e97a6" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M148 88 C152 85 157 85 161 88" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Far forearm (behind the axe) -->
+    <path d="M200 164 L180 150 L168 162 L188 178 Z" fill="#8e97a6" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M196 161 L184 152 L174 162 L186 172 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Greataxe held across the body -->
+    <path d="M71.3 225 L218.1 124.4" stroke="#1d1b2c" stroke-width="12"/>
+    <path d="M71.3 225 L218.1 124.4" stroke="#8a5a34" stroke-width="6"/>
+    <path d="M74 219.5 L210 126.4" stroke="#b07a4a" stroke-width="2"/>
+    <use href="#bar-bladeA" fill="#a9b4c2"/>
+    <g clip-path="url(#bar-cBladeA)">
+      <use href="#bar-axeShade" fill="#6f7b8e"/>
+      <path d="M245.6 146.8 Q232 173 202.7 176.1" fill="none" stroke="#e3e9f0" stroke-width="10"/>
+    </g>
+    <use href="#bar-bladeA" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#bar-bladeB" fill="#a9b4c2"/>
+    <g clip-path="url(#bar-cBladeB)">
+      <use href="#bar-axeShade" fill="#6f7b8e"/>
+      <path d="M207.1 90.7 Q177.8 93.8 164.2 120" fill="none" stroke="#e3e9f0" stroke-width="10"/>
+    </g>
+    <use href="#bar-bladeB" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M209.2 122 L217.1 133.5 L200.6 144.8 L192.7 133.3 Z" fill="#55351e" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M203 128 L207 134" stroke="#9c6a40" stroke-width="2"/>
+    <circle cx="71.3" cy="225" r="5.5" fill="#6f7b8e" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Far fist on the haft -->
+    <path d="M161 150 C165 144 177 144 181 150 L181 162 C175 166 165 166 161 160 Z" fill="#8e97a6" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M165 156 L177 154" stroke="#646c7a" stroke-width="2"/>
+
+    <!-- Near forearm with bracer, fist on haft -->
+    <path d="M68 186 C74 178 86 174 94 176 L108 200 L86 214 Z" fill="#8e97a6" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M70 190 L80 184 L94 208 L86 213 Z" fill="#646c7a"/>
+    <path d="M71 191 L92 180 L102 196 L82 207 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M78 192 L94 184" stroke="#9c6a40" stroke-width="2"/>
+    <path d="M85 202 C88 195 104 195 108 202 L109 213 C103 219 90 219 86 213 Z" fill="#8e97a6" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M90 208 L105 206" stroke="#646c7a" stroke-width="2"/>
+  </g>
+</svg>

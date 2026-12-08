@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Teyra Swiftbough, wood elf Ranger (the Wanderer). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="ran-cloak" d="M106 126 C90 152 76 210 68 282 C84 290 104 288 120 280 L126 140 Z"/>
+    <path id="ran-quiver" d="M76 106 L96 100 L120 182 L104 188 Z"/>
+    <path id="ran-legFar" d="M136 204 L158 204 C160 226 162 246 161 262 L162 284 L146 286 L143 262 C140 244 137 224 136 204 Z"/>
+    <path id="ran-legNear" d="M110 204 L134 204 C132 228 128 248 124 264 L121 286 L102 286 L103 262 C105 244 107 224 110 204 Z"/>
+    <path id="ran-torso" d="M106 132 C116 122 154 120 164 132 C168 152 164 176 156 200 L114 200 C106 176 102 152 106 132 Z"/>
+    <path id="ran-head" d="M114 86 C113 70 126 60 140 60 C154 61 162 71 162 86 C162 98 159 106 153 111 C148 115 140 117 133 116 C124 114 117 106 115 96 Z"/>
+    <path id="ran-hair" d="M108 110 C100 98 99 78 107 65 C115 54 134 50 150 54 C160 57 167 66 166 79 C162 73 156 70 149 70 C152 73 152 77 150 80 C146 74 138 72 132 75 C127 79 124 86 123 94 C122 101 120 107 116 111 C113 112 110 112 108 110 Z"/>
+    <path id="ran-braid" d="M107 110 Q105 118 110 122 Q107 130 112 134 Q109 142 114 146 Q111 154 116 158 Q113 166 118 170 Q115 178 120 182 L124 188 L129 182 Q133 176 129 170 Q133 164 128 158 Q131 152 126 146 Q129 140 124 134 Q127 128 122 122 Q125 116 119 110 Z"/>
+    <path id="ran-bow" d="M195.4 91.9 Q183.9 97.7 181 111.4 C179.8 126.5 191.2 159.6 186 184 C180.8 208.5 157 234.1 151.9 248.3 Q149 262 157.1 271.9"/>
+    <clipPath id="ran-cCloak"><use href="#ran-cloak"/></clipPath>
+    <clipPath id="ran-cQuiver"><use href="#ran-quiver"/></clipPath>
+    <clipPath id="ran-cLegFar"><use href="#ran-legFar"/></clipPath>
+    <clipPath id="ran-cLegNear"><use href="#ran-legNear"/></clipPath>
+    <clipPath id="ran-cTorso"><use href="#ran-torso"/></clipPath>
+    <clipPath id="ran-cHead"><use href="#ran-head"/></clipPath>
+    <clipPath id="ran-cHair"><use href="#ran-hair"/></clipPath>
+    <clipPath id="ran-cBraid"><use href="#ran-braid"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Forest-green cloak (behind) -->
+    <use href="#ran-cloak" fill="#2e6b46"/>
+    <g clip-path="url(#ran-cCloak)" fill="#1c4636">
+      <path d="M60 150 L100 150 L94 290 L58 290 Z"/>
+      <path d="M106 170 C108 210 110 240 112 284 L124 284 L124 170 Z" opacity=".6"/>
+    </g>
+    <use href="#ran-cloak" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Quiver on the back with fletched arrows -->
+    <path d="M80 104 C72 96 68 86 70 76 C78 82 84 92 86 102 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M86 102 C82 92 82 82 86 72 C92 80 94 92 92 101 Z" fill="#b5532e" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M92 101 C92 92 94 84 100 77 C102 88 100 96 96 100 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <use href="#ran-quiver" fill="#7a4e2d"/>
+    <g clip-path="url(#ran-cQuiver)"><path d="M70 100 L86 100 L110 192 L96 192 Z" fill="#55351e"/></g>
+    <use href="#ran-quiver" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M78 113 L98 107 M94 160 L114 154" stroke="#9c6a40" stroke-width="3"/>
+
+    <!-- Far arm reaching forward to the bow -->
+    <path d="M152 130 L170 134 C176 142 180 152 182 160 L168 168 C164 158 158 148 152 140 Z" fill="#6e4630" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M154 136 L162 138 L172 164 L168 166 Z" fill="#4d2f20"/>
+    <path d="M168 164 L182 156 L196 180 L184 190 Z" fill="#6e4630" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M172 166 L182 160 L190 174 L180 181 Z" fill="#55351e"/>
+
+    <!-- Far leg -->
+    <use href="#ran-legFar" fill="#3a3350"/>
+    <g clip-path="url(#ran-cLegFar)" fill="#252036"><path d="M132 202 L146 202 L152 290 L138 290 Z"/></g>
+    <use href="#ran-legFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M144 252 L163 252 L162 282 C172 285 180 291 180 299 L143 299 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M144 252 L163 252 L163 260 L144 261 Z" fill="#9c6a40" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Near leg -->
+    <use href="#ran-legNear" fill="#3a3350"/>
+    <g clip-path="url(#ran-cLegNear)" fill="#252036"><path d="M106 202 L120 202 L112 290 L98 290 Z"/></g>
+    <use href="#ran-legNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M101 254 L126 254 L121 286 L122 299 L82 299 C82 290 90 284 100 282 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M100 254 L126 254 L125 263 L101 263 Z" fill="#9c6a40" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Leaf tassets -->
+    <path d="M108 198 Q104 216 114 232 Q124 216 120 198 Z M144 198 Q142 216 150 232 Q160 216 156 198 Z" fill="#1c4636" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M118 198 Q116 218 128 236 Q140 218 138 198 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M132 198 Q132 216 141 234 Q152 216 148 198 Z" fill="#2e6b46" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M128 202 L128 230" stroke="#55351e" stroke-width="2"/>
+    <path d="M141 202 L141 228" stroke="#1c4636" stroke-width="2"/>
+
+    <!-- Leaf-motif leather cuirass -->
+    <use href="#ran-torso" fill="#7a4e2d"/>
+    <g clip-path="url(#ran-cTorso)">
+      <path d="M98 124 L122 124 L118 206 L98 206 Z" fill="#55351e"/>
+      <path d="M148 124 C156 126 162 132 164 140 L158 143 C156 136 152 131 146 129 Z" fill="#9c6a40"/>
+    </g>
+    <use href="#ran-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M146 140 Q160 154 146 172 Q134 156 146 140 Z" fill="#2e6b46" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M146 144 L146 170" stroke="#1c4636" stroke-width="2"/>
+    <path d="M112 128 L160 194" stroke="#1d1b2c" stroke-width="8"/>
+    <path d="M112 128 L160 194" stroke="#55351e" stroke-width="4"/>
+    <!-- Belt -->
+    <path d="M110 192 C124 197 144 197 158 191 L158 202 C144 207 124 207 110 203 Z" fill="#55351e" stroke="#1d1b2c" stroke-width="3"/>
+    <rect x="137" y="193" width="10" height="10" rx="2" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Neck and hood -->
+    <path d="M128 106 L148 106 L146 126 L130 126 Z" fill="#4d2f20" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M104 132 C96 122 100 110 112 106 C120 104 128 110 132 116 C140 120 152 120 162 118 C168 122 168 130 162 134 C146 140 122 140 104 132 Z" fill="#2e6b46" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M104 116 C114 112 124 116 132 122 C142 126 154 126 164 122" fill="none" stroke="#1c4636" stroke-width="3"/>
+    <path d="M144 124 C150 125 156 124 162 122" fill="none" stroke="#4f9156" stroke-width="2.5"/>
+
+    <!-- Head -->
+    <use href="#ran-head" fill="#6e4630"/>
+    <g clip-path="url(#ran-cHead)">
+      <path d="M108 58 L128 58 C124 78 124 98 132 120 L108 120 Z" fill="#4d2f20"/>
+      <path d="M132 102 C140 112 150 110 160 100 L162 120 L130 120 Z" fill="#4d2f20" opacity=".6"/>
+      <path d="M148 68 C155 72 159 79 160 87 L155 86 C154 79 151 74 146 71 Z" fill="#8e5e42"/>
+    </g>
+    <use href="#ran-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Hair -->
+    <use href="#ran-hair" fill="#2b2230"/>
+    <g clip-path="url(#ran-cHair)"><path d="M96 50 L118 50 C113 68 113 90 118 114 L96 114 Z" fill="#1f1826"/></g>
+    <use href="#ran-hair" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M152 58 C138 57 124 63 115 76 M161 65 C150 62 138 65 130 72 M114 88 C112 96 112 102 113 108" fill="none" stroke="#4a3b52" stroke-width="2.5"/>
+    <!-- Long elf ear -->
+    <path d="M124 84 C116 76 108 66 102 56 C102 70 108 88 122 100 Z" fill="#6e4630" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M119 87 C114 80 110 74 107 68" fill="none" stroke="#4d2f20" stroke-width="2"/>
+    <!-- Focused face -->
+    <path d="M134 79 L146 81" stroke="#1d1b2c" stroke-width="3.2"/>
+    <path d="M151 81 L158 80" stroke="#1d1b2c" stroke-width="2.8"/>
+    <ellipse cx="141" cy="88" rx="3.4" ry="3.8" fill="#1d1b2c"/>
+    <ellipse cx="155" cy="88" rx="2.4" ry="3.4" fill="#1d1b2c"/>
+    <path d="M136.5 85 Q141 82.6 145.5 84.6" fill="none" stroke="#1d1b2c" stroke-width="2.2"/>
+    <circle cx="142.2" cy="86.6" r="1.2" fill="#f4f1e8"/>
+    <circle cx="155.6" cy="86.6" r="0.9" fill="#f4f1e8"/>
+    <path d="M158 88 L163 97 L158 99" fill="#6e4630" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M148 106 L156 105" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Near arm: upper arm, leaf pauldron, braid, forearm to the nock -->
+    <path d="M94 136 L114 138 C116 152 114 166 111 178 L94 178 C92 164 92 150 94 136 Z" fill="#6e4630" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M96 140 L103 140 L102 176 L97 176 Z" fill="#4d2f20"/>
+    <path d="M124 122 Q113.7 137.4 96 132 Q106.3 116.6 124 122 Z" fill="#2e6b46" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M122 124 Q115.4 144.4 94 146 Q100.6 125.6 122 124 Z" fill="#4f9156" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M119 127 L99 142" stroke="#2e6b46" stroke-width="2"/>
+    <use href="#ran-braid" fill="#2b2230"/>
+    <g clip-path="url(#ran-cBraid)"><path d="M100 108 L112 108 L120 192 L106 192 Z" fill="#1f1826"/></g>
+    <use href="#ran-braid" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M110 122 Q116 127 122 122 M112 134 Q118 139 124 134 M114 146 Q120 151 126 146 M116 158 Q122 163 128 158 M118 170 Q124 175 129 170" fill="none" stroke="#5a4b66" stroke-width="2.5"/>
+    <path d="M119 180 L130 180" stroke="#2e6b46" stroke-width="5"/>
+    <path d="M121 184 L124.5 196 L128 184" fill="#2b2230" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M94 176 L111 176 L112 206 L96 208 Z" fill="#6e4630" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M94 182 L111 182 L112 202 L96 203 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M97 184 L101 184 L101 201 L98 201 Z" fill="#55351e"/>
+    <path d="M94 204 C96 199 110 199 112 205 L111 217 C107 221 99 221 95 216 Z" fill="#6e4630" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M98 210 L108 209" stroke="#4d2f20" stroke-width="2"/>
+
+    <!-- Recurve longbow with arrow nocked, pinned by the bow hand -->
+    <use href="#ran-bow" fill="none" stroke="#1d1b2c" stroke-width="10"/>
+    <use href="#ran-bow" fill="none" stroke="#8a5a34" stroke-width="5"/>
+    <path d="M184 116 C183 130 190 154 189 170" fill="none" stroke="#b07a4a" stroke-width="2"/>
+    <path d="M188.7 94.6 L152.1 266.7" fill="none" stroke="#e8e0c8" stroke-width="2"/>
+    <path d="M178 176 C181 170 192 170 194 177 L194 191 C190 195 182 195 179 191 Z" fill="#6e4630" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M181 182 L192 182" stroke="#4d2f20" stroke-width="2"/>
+    <path d="M178 176 L178 192" stroke="#55351e" stroke-width="3"/>
+    <path d="M170.4 180.7 L231 193.6" stroke="#1d1b2c" stroke-width="5.5"/>
+    <path d="M170.4 180.7 L231 193.6" stroke="#b07a4a" stroke-width="2.5"/>
+    <path d="M232 188.7 L241 195.7 L230 198.5 Z" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M174.3 181.5 L177.5 176 L184.1 183.6 Z M174.3 181.5 L175.1 187.8 L184.1 183.6 Z" fill="#b5532e" stroke="#1d1b2c" stroke-width="2"/>
+  </g>
+</svg>

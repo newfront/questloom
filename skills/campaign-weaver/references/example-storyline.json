@@ -1,0 +1,114 @@
+{
+  "title": "Crossway: The Gambit",
+  "logline": "Everina Who Hears Below wants to drown the coast to wake something below. In Crossway, where the Realm of Flame bleeds through, only Valka, Lio, Vesper and Moraga stand in the way.",
+  "hook": "A portal key has been stolen. Fish that swim in spirals: signs like that are everywhere near a smugglers' tavern, and everyone whispers the same name, Everina Who Hears Below. Whatever Everina Who Hears Below is planning, it completes soon.",
+  "villain": {
+    "name": "Everina Who Hears Below",
+    "motive": "Drown the coast to wake something below.",
+    "method": "Uses the Drowned Choir to convert the whole fishing town.",
+    "secret": "Everina Who Hears Below is bound to the Sealed Portal Vault and weakens away from it.",
+    "taunts": [
+      "Do you hear it? It is so close now.",
+      "Come down with me.",
+      "You will not be remembered."
+    ]
+  },
+  "npcs": [
+    {
+      "id": "npc1",
+      "name": "Brorunn Stoneford",
+      "look": "too much jewelry and too little sleep",
+      "want": "Keep order.",
+      "secret": "They are protecting someone in the faction.",
+      "voice": "Laughs at the wrong moments."
+    },
+    {
+      "id": "npc2",
+      "name": "Edora Stonevale",
+      "look": "a soldier's posture and a gentle voice",
+      "want": "Keep the inn safe.",
+      "secret": "They are being watched by The Drowned Choir.",
+      "voice": "Quotes proverbs, mostly wrong."
+    }
+  ],
+  "clues": [
+    {
+      "id": "c1",
+      "text": "A map fragment marks the Sealed Portal Vault with the faction's sign."
+    },
+    {
+      "id": "c2",
+      "text": "The same symbol keeps appearing, and it is carved above the entrance to the Sealed Portal Vault."
+    },
+    {
+      "id": "c3",
+      "text": "The same symbol keeps appearing, and it is carved above the entrance to the Sealed Portal Vault."
+    },
+    {
+      "id": "c4",
+      "text": "Everina Who Hears Below wants drown the coast to wake something below, and something here proves it."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Trouble on the way to a smugglers' tavern",
+      "readAloud": "Daylight over a smugglers' tavern. Wet footprints leading out of the sea, and then the Drowned Choir close in from every side.",
+      "objective": "Survive and drive off Gelatinous Cube, 4× Cultist, Drowned Dead.",
+      "approaches": [],
+      "combatIntro": "Weapons out: Gelatinous Cube, 4× Cultist, Drowned Dead!",
+      "terrain": "Uneven footing and broken cover"
+    },
+    {
+      "id": "s2",
+      "title": "Brorunn Stoneford at the Lantern Market",
+      "readAloud": "Daylight at the Lantern Market. Brorunn Stoneford, too much jewelry and too little sleep, waits for you as if expecting bad news. Two factions are one insult from open war.",
+      "objective": "Learn what Brorunn Stoneford knows about Everina Who Hears Below.",
+      "approaches": [
+        {
+          "id": "s2a1",
+          "label": "Read what they are not saying",
+          "skill": "Insight",
+          "dc": 10,
+          "success": "You catch the lie, and the truth underneath it.",
+          "failure": "You trust the wrong detail and lose precious time."
+        },
+        {
+          "id": "s2a2",
+          "label": "Lean on them",
+          "skill": "Intimidation",
+          "dc": 12,
+          "success": "Fear loosens their tongue.",
+          "failure": "They bolt, and someone else hears about it."
+        },
+        {
+          "id": "s2a3",
+          "label": "Pretend you already know",
+          "skill": "Deception",
+          "dc": 12,
+          "success": "They fill in the gaps without realizing it.",
+          "failure": "They see through the bluff and play you instead."
+        }
+      ],
+      "combatIntro": "",
+      "terrain": ""
+    },
+    {
+      "id": "s3",
+      "title": "Everina Who Hears Below at the Sealed Portal Vault",
+      "readAloud": "Night at the Sealed Portal Vault. Pews of barnacled stone. Everina Who Hears Below turns to face you: \"You came all this way to die?\"",
+      "objective": "Defeat Everina Who Hears Below before drown the coast to wake something below comes to pass.",
+      "approaches": [],
+      "combatIntro": "Everina Who Hears Below raises a hand, and The Drowned Choir answers.",
+      "terrain": "Scattered cover and poor light"
+    }
+  ],
+  "epilogue": {
+    "victory": "Everina Who Hears Below falls, and peace returns to Crossway. The choir's hymnal is yours, and people will tell this story at a smugglers' tavern for years.",
+    "defeat": "Everina Who Hears Below prevails, for now. The heroes are driven back from the Sealed Portal Vault, battered but alive, and drown the coast to wake something below draws one step closer."
+  },
+  "threads": [
+    "Who told Everina Who Hears Below the heroes were coming?",
+    "A fire lord wants a mortal kingdom as a hearth."
+  ]
+}

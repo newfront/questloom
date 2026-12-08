@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom enemy: Skeleton warrior (risen sword-and-shield soldier). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <radialGradient id="ske-glow"><stop offset="0" stop-color="#bdf8ff"/><stop offset=".35" stop-color="#7cf0ff" stop-opacity=".8"/><stop offset="1" stop-color="#7cf0ff" stop-opacity="0"/></radialGradient>
+    <path id="ske-femN" d="M114 226 L111 238 Q107 245 106 249 A8 8 0 0 0 122 253 Q123 249 122 241 L125 229 Q129 222 130 218 A8 8 0 0 0 114 214 Q113 218 114 226Z"/>
+    <path id="ske-tibN" d="M105 263 L99 276 Q94 281 92 285 A8 8 0 0 0 106 291 Q107 288 108 281 L114 268 Q119 263 121 259 A8 8 0 0 0 107 253 Q106 256 105 263Z"/>
+    <path id="ske-femF" d="M147 229 L152 239 Q152 247 154 251 A8 8 0 0 0 170 243 Q168 239 161 234 L156 224 Q156 216 154 212 A8 8 0 0 0 138 220 Q140 224 147 229Z"/>
+    <path id="ske-tibF" d="M159 263 L160 278 Q158 285 159 289 A8 8 0 0 0 173 287 Q173 284 170 277 L169 262 Q171 255 170 251 A8 8 0 0 0 156 253 Q156 256 159 263Z"/>
+    <path id="ske-humN" d="M104 126 L96 120 Q92 114 89 112 A8 8 0 0 0 81 124 Q84 126 91 128 L99 134 Q103 140 106 142 A8 8 0 0 0 114 130 Q111 128 104 126Z"/>
+    <path id="ske-forN" d="M93 110 L96 101 Q100 96 102 92 A7 7 0 0 0 88 88 Q87 91 87 98 L84 107 Q80 112 78 116 A7 7 0 0 0 92 120 Q93 117 93 110Z"/>
+    <path id="ske-humF" d="M159 147 L164 153 Q166 160 169 163 A7 7 0 0 0 179 153 Q177 151 171 148 L166 142 Q164 135 161 132 A7 7 0 0 0 151 142 Q153 144 159 147Z"/>
+    <path id="ske-ribs" d="M112 134 C118 126 146 124 156 131 C163 142 163 162 159 176 C157 182 152 186 147 184 L142 176 L136 184 C124 187 114 181 110 169 C106 157 106 144 112 134 Z"/>
+    <path id="ske-pelvis" d="M112 200 C116 192 128 192 134 198 C138 192 150 192 155 198 C159 206 155 216 147 219 L136 214 L124 219 C114 217 109 208 112 200 Z"/>
+    <path id="ske-skull" d="M116 96 C110 78 122 62 140 62 C158 62 170 74 170 90 C170 98 168 104 166 108 L167 116 C159 119 149 119 142 117 C136 115 131 111 127 108 C121 105 117 101 116 96 Z"/>
+    <path id="ske-helm" d="M113 83 C111 64 124 56 141 56 C158 56 171 64 172 83 Z"/>
+    <path id="ske-sash" d="M114 184 C128 189 146 188 158 182 L160 192 L155 196 L157 200 C144 204 128 205 113 199 L116 194 L112 191 Z"/>
+    <path id="ske-blade" d="M0 -5 L20 -5 L22.5 -2 L25 -5 L46 -5 L60 0 L48 5 L36 5 L33.5 2 L31 5 L0 5 Z"/>
+    <path id="ske-shield" d="M224.6 159.3 A27 27 0 1 1 205 137.9 L207 146 L212 144 L211 150 L217 151 L215 156 Z"/>
+    <clipPath id="ske-cFemN"><use href="#ske-femN"/></clipPath>
+    <clipPath id="ske-cTibN"><use href="#ske-tibN"/></clipPath>
+    <clipPath id="ske-cFemF"><use href="#ske-femF"/></clipPath>
+    <clipPath id="ske-cTibF"><use href="#ske-tibF"/></clipPath>
+    <clipPath id="ske-cHumN"><use href="#ske-humN"/></clipPath>
+    <clipPath id="ske-cForN"><use href="#ske-forN"/></clipPath>
+    <clipPath id="ske-cHumF"><use href="#ske-humF"/></clipPath>
+    <clipPath id="ske-cRibs"><use href="#ske-ribs"/></clipPath>
+    <clipPath id="ske-cPelvis"><use href="#ske-pelvis"/></clipPath>
+    <clipPath id="ske-cSkull"><use href="#ske-skull"/></clipPath>
+    <clipPath id="ske-cHelm"><use href="#ske-helm"/></clipPath>
+    <clipPath id="ske-cSash"><use href="#ske-sash"/></clipPath>
+    <clipPath id="ske-cShield"><use href="#ske-shield"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Sash tails (behind) -->
+    <path d="M116 192 C104 204 92 214 76 222 L83 225 L74 232 L84 232 L80 240 C96 228 110 214 122 200 Z" fill="#22463f" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M118 196 C110 212 100 230 90 246 L97 245 L92 256 L101 250 L101 259 C110 240 118 222 126 202 Z" fill="#35685f" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Far arm -->
+    <use href="#ske-humF" fill="#e8e0c8"/>
+    <path clip-path="url(#ske-cHumF)" d="M146 127 L183 169 L172 178 L136 135Z" fill="#b3a98c"/>
+    <use href="#ske-humF" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <!-- Far leg -->
+    <use href="#ske-femF" fill="#e8e0c8"/>
+    <path clip-path="url(#ske-cFemF)" d="M137 201 L169 262 L155 270 L123 209Z" fill="#b3a98c"/>
+    <use href="#ske-femF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#ske-tibF" fill="#e8e0c8"/>
+    <path clip-path="url(#ske-cTibF)" d="M161 237 L166 303 L152 304 L147 238Z" fill="#b3a98c"/>
+    <use href="#ske-tibF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <circle cx="163" cy="249" r="5.5" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M158 290 C158 285 164 283 170 286 C176 288 184 292 190 295 C193 296 194 300 190 300 L158 300 C155 297 155 293 158 290 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M174 291 L175 299 M181 294 L182 300 M160 297 L172 297" stroke="#b3a98c" stroke-width="2.5"/>
+    <!-- Near leg -->
+    <use href="#ske-femN" fill="#e8e0c8"/>
+    <g clip-path="url(#ske-cFemN)"><path d="M125 199 L109 267 L94 264 L109 196Z" fill="#b3a98c"/><path d="M120 230 L118 238 L120 239 L122 230Z" fill="#fbf7ea"/></g>
+    <use href="#ske-femN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#ske-tibN" fill="#e8e0c8"/>
+    <g clip-path="url(#ske-cTibN)"><path d="M120 242 L92 301 L79 295 L107 236Z" fill="#b3a98c"/><path d="M110 267 L105 278 L107 278 L112 268Z" fill="#fbf7ea"/></g>
+    <use href="#ske-tibN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <circle cx="115" cy="253" r="5.5" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M91 290 C91 285 97 283 103 286 C109 288 117 292 123 295 C126 296 127 300 123 300 L91 300 C88 297 88 293 91 290 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M107 291 L108 299 M114 294 L115 300 M93 297 L105 297" stroke="#b3a98c" stroke-width="2.5"/>
+    <!-- Pelvis and lumbar spine -->
+    <use href="#ske-pelvis" fill="#e8e0c8"/>
+    <g clip-path="url(#ske-cPelvis)">
+      <path d="M106 196 L124 196 C120 204 122 212 128 222 L106 222 Z" fill="#b3a98c"/>
+      <path d="M142 195 C150 195 155 199 156 205 L152 206 C151 201 147 198 141 198 Z" fill="#fbf7ea"/>
+    </g>
+    <use href="#ske-pelvis" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <ellipse cx="124" cy="209" rx="4.5" ry="3.5" fill="#1d1b2c"/>
+    <ellipse cx="146" cy="209" rx="3.5" ry="3.5" fill="#1d1b2c"/>
+    <rect x="128" y="178" width="14" height="8" rx="3" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <rect x="129" y="185" width="14" height="8" rx="3" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Ribcage -->
+    <use href="#ske-ribs" fill="#e8e0c8"/>
+    <g clip-path="url(#ske-cRibs)">
+      <path d="M100 128 L122 128 C116 146 116 166 124 190 L100 190 Z" fill="#b3a98c"/>
+      <path d="M146 128 C154 130 160 136 161 146 L157 146 C156 138 152 133 145 131 Z" fill="#fbf7ea"/>
+    </g>
+    <path d="M113 141 C124 142 134 146 141 150 C134 152 124 149 113 146Z M113 152 C124 153 134 157 141 161 C134 163 124 160 113 157Z M113 163 C124 164 134 168 141 172 C134 174 124 171 113 168Z M152 143 C155 141 158 141 161 143 C158 145 155 146 152 146Z M152 154 C155 152 158 152 161 154 C158 156 155 157 152 157Z M152 165 C155 163 158 163 161 165 C158 167 155 168 152 168Z" fill="#1d1b2c" stroke="#1d1b2c" stroke-width="1.5"/>
+    <use href="#ske-ribs" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M143 133 C146 130 150 130 152 133 L151 170 C149 173 145 173 143 170 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M112 134 C122 130 134 129 146 131" fill="none" stroke="#1d1b2c" stroke-width="8"/>
+    <path d="M112 134 C122 130 134 129 146 131" fill="none" stroke="#e8e0c8" stroke-width="3.5"/>
+    <!-- Tattered teal waist sash -->
+    <use href="#ske-sash" fill="#35685f"/>
+    <g clip-path="url(#ske-cSash)">
+      <path d="M108 180 L126 186 L124 206 L108 206 Z" fill="#22463f"/>
+      <path d="M140 188 C148 187 154 185 159 182 L160 187 C154 190 148 191 140 192 Z" fill="#5a8f80"/>
+    </g>
+    <use href="#ske-sash" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M136 194 L141 192 L139 198 Z" fill="#1d1b2c"/>
+    <path d="M114 190 C116 186 122 186 124 190 C125 195 121 200 117 199 C113 198 112 194 114 190 Z" fill="#35685f" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Neck vertebrae -->
+    <rect x="129" y="114" width="12" height="9" rx="3" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <rect x="130" y="122" width="12" height="9" rx="3" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Jaw, skull, glowing eyes -->
+    <path d="M124 104 C126 116 132 127 141 131 C150 134 160 133 168 128 L167 123 C159 125 150 125 142 123 C136 121 132 113 130 104 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M127 109 C130 118 135 125 141 127 L141 131 C133 128 128 119 127 109 Z" fill="#b3a98c"/>
+    <path d="M141 111 L168 111 L167 124 L142 124 Z" fill="#1d1b2c"/>
+    <path d="M143 120 L166 119.5 L166 124.5 C158 126.5 150 126.5 143 124.5 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="1.8"/>
+    <path d="M148 120 L148 125.5 M153 120 L153 126 M158 120 L158 126 M162 119.5 L162 125.5" stroke="#1d1b2c" stroke-width="1.5"/>
+    <use href="#ske-skull" fill="#e8e0c8"/>
+    <g clip-path="url(#ske-cSkull)">
+      <path d="M108 60 L127 60 C123 76 123 94 131 112 L108 112 Z" fill="#b3a98c"/>
+    </g>
+    <use href="#ske-skull" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M142 110.5 L167 110.5" stroke="#b3a98c" stroke-width="1.8"/>
+    <path d="M147 111 L147 116.5 M152 111 L152 117 M157 111 L157 117 M162 111 L162 116.5" stroke="#1d1b2c" stroke-width="1.5"/>
+    <path d="M152 112 L157 112 L157 118.5 L152 118.5 Z" fill="#1d1b2c"/>
+    <path d="M131 92 C131 85 139 82 146 84 C152 86 153 93 150 98 C147 103 138 103 134 99 C132 97 131 95 131 92 Z" fill="#1d1b2c"/>
+    <path d="M156 89 C158 84 164 84 167 88 C168 93 165 98 160 98 C157 97 155 93 156 89 Z" fill="#1d1b2c"/>
+    <path d="M157 102 C159 100 163 100 164 102 L160.5 108 Z" fill="#1d1b2c"/>
+    <path d="M147 104 C150 106 154 106 157 105" fill="none" stroke="#b3a98c" stroke-width="2"/>
+    <circle cx="142" cy="93" r="8" fill="url(#ske-glow)"/>
+    <circle cx="161.5" cy="91.5" r="6" fill="url(#ske-glow)"/>
+    <circle cx="142" cy="93" r="2.4" fill="#e8fdff"/>
+    <circle cx="161.5" cy="91.5" r="1.8" fill="#e8fdff"/>
+    <!-- Rusty open-face helmet -->
+    <use href="#ske-helm" fill="#7f838c"/>
+    <g clip-path="url(#ske-cHelm)">
+      <path d="M106 52 L126 52 C120 62 118 74 120 86 L106 86 Z" fill="#5a5d66"/>
+      <path d="M146 59 C156 61 164 67 167 76 L162 77 C160 70 154 65 145 63 Z" fill="#aab0b8"/>
+      <path d="M128 64 C132 60 138 62 137 67 C136 71 130 72 128 68 Z M150 72 C154 69 159 72 157 76 C154 78 150 76 150 72 Z" fill="#a65a30"/>
+    </g>
+    <use href="#ske-helm" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M141 57 C140 64 140 72 141 80" fill="none" stroke="#5a5d66" stroke-width="3"/>
+    <path d="M107 80 C130 75 152 75 177 80 L176 87 C152 82 130 82 108 87 Z" fill="#7f838c" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M109 83 C126 80 140 80 150 80 L148 83 C136 83 124 84 110 86 Z" fill="#5a5d66"/>
+    <path d="M120 82 L120 82 M141 79.5 L141 79.5 M162 80.5 L162 80.5" stroke="#1d1b2c" stroke-width="3.2"/>
+    <path d="M158 77 L163 80 L166 77" fill="#a65a30" stroke="#1d1b2c" stroke-width="2"/>
+    <!-- Broken shield (far arm) -->
+    <use href="#ske-shield" fill="#8a5a34"/>
+    <g clip-path="url(#ske-cShield)">
+      <path d="M172 140 C168 160 174 182 194 194 L164 196 L164 140 Z" fill="#5e3b20"/>
+      <path d="M182 136 L182 196 M198 136 L198 196" stroke="#5e3b20" stroke-width="2.5"/>
+      <circle cx="198" cy="166" r="27" fill="none" stroke="#7f838c" stroke-width="9"/>
+      <circle cx="198" cy="166" r="22.5" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+      <path d="M174 178 C178 188 186 194 196 196" fill="none" stroke="#5a5d66" stroke-width="5"/>
+      <path d="M209 141 C214 143 218 147 220 152" fill="none" stroke="#b07a4a" stroke-width="2.5"/>
+    </g>
+    <use href="#ske-shield" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <circle cx="198" cy="166" r="6.5" fill="#7f838c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="200" cy="164" r="2" fill="#aab0b8"/>
+    <!-- Near arm and notched shortsword -->
+    <use href="#ske-humN" fill="#e8e0c8"/>
+    <g clip-path="url(#ske-cHumN)"><path d="M122 145 L72 110 L64 121 L113 157Z" fill="#b3a98c"/><path d="M101 128 L95 124 L97 122 L102 126Z" fill="#fbf7ea"/></g>
+    <use href="#ske-humN" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <use href="#ske-forN" fill="#e8e0c8"/>
+    <g clip-path="url(#ske-cForN)"><path d="M80 131 L99 77 L87 72 L67 126Z" fill="#b3a98c"/><path d="M90 108 L92 101 L94 101 L91 108Z" fill="#fbf7ea"/></g>
+    <use href="#ske-forN" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <circle cx="111" cy="136" r="7" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3.5"/>
+    <circle cx="85" cy="118" r="5.5" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <g transform="translate(93 78) rotate(-127)">
+      <use href="#ske-blade" fill="#a9b4c2"/>
+      <path d="M0 0 L60 0 L48 5 L36 5 L33.5 2 L31 5 L0 5 Z" fill="#e3e9f0"/>
+      <path d="M4 -1 L44 -1" stroke="#6f7b8e" stroke-width="2"/>
+      <use href="#ske-blade" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+      <rect x="-3.5" y="-12" width="7" height="24" rx="3" fill="#7f838c" stroke="#1d1b2c" stroke-width="2.5"/>
+      <rect x="-17" y="-3.5" width="14" height="7" rx="2" fill="#55351e" stroke="#1d1b2c" stroke-width="2.5"/>
+      <circle cx="-20" cy="0" r="4.5" fill="#7f838c" stroke="#1d1b2c" stroke-width="2.5"/>
+      <path d="M-15 -7 L-4 -7 C-2 -7 -2 7 -4 7 L-15 7 C-17 7 -17 -7 -15 -7 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+      <path d="M-12 -6 L-12 6 M-8.5 -6 L-8.5 6" stroke="#1d1b2c" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

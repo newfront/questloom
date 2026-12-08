@@ -1,0 +1,232 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "logline",
+    "hook",
+    "villain",
+    "npcs",
+    "clues",
+    "scenes",
+    "epilogue",
+    "threads"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string"
+    },
+    "hook": {
+      "type": "string"
+    },
+    "villain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "motive",
+        "method",
+        "secret",
+        "taunts"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "motive": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "secret": {
+          "type": "string"
+        },
+        "taunts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "npcs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "look",
+          "want",
+          "secret",
+          "voice"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "look": {
+            "type": "string"
+          },
+          "want": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "readAloud",
+          "objective",
+          "approaches",
+          "combatIntro",
+          "terrain"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "readAloud": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "combatIntro": {
+            "type": "string"
+          },
+          "terrain": {
+            "type": "string"
+          },
+          "approaches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label",
+                "skill",
+                "dc",
+                "success",
+                "failure"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "skill": {
+                  "type": "string",
+                  "enum": [
+                    "Acrobatics",
+                    "Animal Handling",
+                    "Arcana",
+                    "Athletics",
+                    "Deception",
+                    "History",
+                    "Insight",
+                    "Intimidation",
+                    "Investigation",
+                    "Medicine",
+                    "Nature",
+                    "Perception",
+                    "Performance",
+                    "Persuasion",
+                    "Religion",
+                    "Sleight of Hand",
+                    "Stealth",
+                    "Survival"
+                  ]
+                },
+                "dc": {
+                  "type": "integer",
+                  "enum": [
+                    10,
+                    12,
+                    13,
+                    15,
+                    18,
+                    20
+                  ]
+                },
+                "success": {
+                  "type": "string"
+                },
+                "failure": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "epilogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "victory",
+        "defeat"
+      ],
+      "properties": {
+        "victory": {
+          "type": "string"
+        },
+        "defeat": {
+          "type": "string"
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

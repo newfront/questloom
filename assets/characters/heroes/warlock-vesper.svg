@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Vesper Kane, human Warlock (the Bargainer). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="wlk-tail" d="M110 186 C100 214 86 242 70 268 C86 274 102 274 116 270 L156 270 L158 186 Z"/>
+    <path id="wlk-legF" d="M134 196 L154 196 C157 220 160 242 161 260 L161 274 L145 274 L144 260 C140 242 136 220 134 196 Z"/>
+    <path id="wlk-legN" d="M110 196 L132 196 C128 222 124 244 121 262 L120 274 L103 274 L103 260 C104 242 107 220 110 196 Z"/>
+    <path id="wlk-collar" d="M98 94 C112 86 154 92 170 104 C170 120 164 134 154 142 L114 142 C104 128 98 112 98 94 Z"/>
+    <path id="wlk-torso" d="M106 130 C116 122 150 121 162 130 C166 150 162 172 158 196 L112 196 C106 174 102 152 106 130 Z"/>
+    <path id="wlk-skirtN" d="M106 190 L130 192 C128 216 126 240 126 266 C114 268 100 268 88 264 C94 240 100 214 106 190 Z"/>
+    <path id="wlk-skirtF" d="M146 192 L164 190 C166 214 169 240 173 264 C165 268 157 268 150 266 C149 240 147 216 146 192 Z"/>
+    <path id="wlk-head" d="M115 88 C114 70 127 61 140 61 C154 61 162 72 161 88 C160 99 157 108 151 114 C146 118 138 120 130 118 C122 115 116 106 115 96 Z"/>
+    <path id="wlk-hair" d="M106 104 C102 90 104 74 112 66 C120 58 132 56 142 56 C154 56 162 62 165 72 L166 81 L160 79 L157 84 L152 80 L148 85 L143 81 L139 85 L135 83 C132 96 133 108 138 122 Z"/>
+    <path id="wlk-armN" d="M98 128 C88 132 82 144 81 156 L80 170 C86 176 96 176 100 170 L108 142 Z"/>
+    <path id="wlk-foreN" d="M80 172 C78 158 76 142 76 130 L94 126 C96 140 98 154 100 168 C94 178 84 178 80 172 Z"/>
+    <path id="wlk-flame" d="M84 106 C70 104 64 90 70 78 C74 70 82 68 86 62 C88 56 86 50 80 48 C92 48 100 58 98 70 C104 78 102 98 84 106 Z"/>
+    <clipPath id="wlk-cTail"><use href="#wlk-tail"/></clipPath>
+    <clipPath id="wlk-cLegF"><use href="#wlk-legF"/></clipPath>
+    <clipPath id="wlk-cLegN"><use href="#wlk-legN"/></clipPath>
+    <clipPath id="wlk-cCollar"><use href="#wlk-collar"/></clipPath>
+    <clipPath id="wlk-cTorso"><use href="#wlk-torso"/></clipPath>
+    <clipPath id="wlk-cSkirtN"><use href="#wlk-skirtN"/></clipPath>
+    <clipPath id="wlk-cSkirtF"><use href="#wlk-skirtF"/></clipPath>
+    <clipPath id="wlk-cHead"><use href="#wlk-head"/></clipPath>
+    <clipPath id="wlk-cHair"><use href="#wlk-hair"/></clipPath>
+    <clipPath id="wlk-cArmN"><use href="#wlk-armN"/></clipPath>
+    <clipPath id="wlk-cForeN"><use href="#wlk-foreN"/></clipPath>
+    <clipPath id="wlk-cFlame"><use href="#wlk-flame"/></clipPath>
+    <radialGradient id="wlk-glow">
+      <stop offset="0" stop-color="#5ff5c8" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#5ff5c8" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#5ff5c8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Coat back hem, violet lining showing -->
+    <use href="#wlk-tail" fill="#7a3db8"/>
+    <g clip-path="url(#wlk-cTail)">
+      <path d="M60 180 L106 180 C98 210 86 240 76 274 L60 274 Z" fill="#3a3350"/>
+      <path d="M106 180 L120 180 C112 214 106 244 104 274 L92 274 C96 244 102 214 106 180 Z" fill="#4f2a8c"/>
+    </g>
+    <use href="#wlk-tail" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Far leg -->
+    <use href="#wlk-legF" fill="#6b6680"/>
+    <g clip-path="url(#wlk-cLegF)"><path d="M130 192 L144 192 L152 278 L138 278 Z" fill="#4a4660"/></g>
+    <use href="#wlk-legF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M145 258 L162 256 L164 284 C174 287 184 293 189 299 L145 299 Z" fill="#3d3447" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Near leg -->
+    <use href="#wlk-legN" fill="#6b6680"/>
+    <g clip-path="url(#wlk-cLegN)">
+      <path d="M100 192 L114 192 L108 278 L96 278 Z" fill="#4a4660"/>
+      <path d="M126 204 L131 204 L124 248 L120 248 Z" fill="#8c88a2"/>
+    </g>
+    <use href="#wlk-legN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M103 258 L121 258 L121 299 L77 299 C81 293 92 289 103 287 Z" fill="#3d3447" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M104 262 L104 296 M150 262 L150 296" stroke="#2a2433" stroke-width="3"/>
+    <path d="M155 266 L162 265 M112 268 L120 268" stroke="#a9b4c2" stroke-width="3"/>
+
+    <!-- Far arm (open hand beside the floating book) -->
+    <path d="M156 132 C166 134 172 144 174 158 L178 186 C172 190 164 190 160 186 L154 150 Z" fill="#3a3350" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M157 184 L180 181 L182 193 L159 196 Z" fill="#7a3db8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M162 195 L181 192 C186 197 188 203 186 209 C180 213 170 213 165 207 C162 203 162 199 162 195 Z" fill="#f2d3c2" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M172 203 L172 210 M178 202 L179 209" stroke="#c49d98" stroke-width="2"/>
+
+    <!-- High collar, violet-lined, framing the head -->
+    <use href="#wlk-collar" fill="#7a3db8"/>
+    <g clip-path="url(#wlk-cCollar)">
+      <path d="M92 86 L110 86 C108 106 112 126 122 146 L92 146 Z" fill="#3a3350"/>
+      <path d="M110 86 L118 86 C116 106 120 126 128 146 L122 146 C112 126 108 106 110 86 Z" fill="#4f2a8c"/>
+      <path d="M156 96 C164 100 168 106 170 112 L164 114 C162 108 158 102 152 98 Z" fill="#a86ad8"/>
+    </g>
+    <use href="#wlk-collar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Coat skirts, open over the legs -->
+    <use href="#wlk-skirtN" fill="#3a3350"/>
+    <g clip-path="url(#wlk-cSkirtN)">
+      <path d="M84 186 L108 186 C104 214 102 240 104 270 L84 270 Z" fill="#252036"/>
+      <path d="M122 188 L132 188 L130 270 L120 270 Z" fill="#7a3db8"/>
+    </g>
+    <use href="#wlk-skirtN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#wlk-skirtF" fill="#3a3350"/>
+    <g clip-path="url(#wlk-cSkirtF)">
+      <path d="M144 188 L152 188 L156 270 L148 270 Z" fill="#7a3db8"/>
+      <path d="M162 196 L168 196 L174 266 L168 266 Z" fill="#55507a"/>
+    </g>
+    <use href="#wlk-skirtF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Coat body with violet waistcoat, chain talisman and silver clasps -->
+    <use href="#wlk-torso" fill="#3a3350"/>
+    <g clip-path="url(#wlk-cTorso)">
+      <path d="M96 120 L120 120 L116 200 L96 200 Z" fill="#252036"/>
+      <path d="M146 126 C154 128 160 134 162 144 L157 148 C153 140 149 134 142 132 Z" fill="#55507a"/>
+    </g>
+    <use href="#wlk-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M128 132 L154 132 L147 196 L135 196 Z" fill="#7a3db8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M128 132 L136 132 L139 196 L135 196 Z" fill="#4f2a8c"/>
+    <path d="M134 132 C134 146 138 156 142 159 C146 156 150 146 150 132" fill="none" stroke="#1d1b2c" stroke-width="4.5"/>
+    <path d="M134 132 C134 146 138 156 142 159 C146 156 150 146 150 132" fill="none" stroke="#e3e9f0" stroke-width="2"/>
+    <path d="M142 157 L147.5 164 L142 171 L136.5 164 Z" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="142" cy="164" r="2.3" fill="#5ff2d0"/>
+    <path d="M130 178 L152 178 M131 189 L150 189" stroke="#1d1b2c" stroke-width="6"/>
+    <path d="M130 178 L152 178 M131 189 L150 189" stroke="#a9b4c2" stroke-width="2.5"/>
+    <circle cx="130" cy="178" r="3" fill="#e3e9f0" stroke="#1d1b2c" stroke-width="2"/>
+    <circle cx="152" cy="178" r="3" fill="#e3e9f0" stroke="#1d1b2c" stroke-width="2"/>
+    <circle cx="131" cy="189" r="3" fill="#e3e9f0" stroke="#1d1b2c" stroke-width="2"/>
+    <circle cx="150" cy="189" r="3" fill="#e3e9f0" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Neck and head -->
+    <path d="M131 108 L148 108 L147 132 L133 132 Z" fill="#c49d98" stroke="#1d1b2c" stroke-width="3"/>
+    <use href="#wlk-head" fill="#f2d3c2"/>
+    <g clip-path="url(#wlk-cHead)">
+      <path d="M108 60 L128 60 C124 80 124 100 132 122 L108 122 Z" fill="#c49d98"/>
+      <path d="M132 104 C140 114 150 112 158 102 L160 122 L130 122 Z" fill="#c49d98" opacity="0.5"/>
+      <path d="M150 84 C155 86 158 90 158 95 L154 94 C153 90 151 87 148 86 Z" fill="#fff0e6"/>
+    </g>
+    <use href="#wlk-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Glowing eyes, sly brows, half-smile -->
+    <circle cx="142" cy="92" r="8" fill="url(#wlk-glow)"/>
+    <circle cx="155.5" cy="92" r="6" fill="url(#wlk-glow)"/>
+    <path d="M137 92 C139 88.5 145 88.5 147 91.5 C145 95 139 95 137 92 Z" fill="#5ff2d0" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M152.5 92 C153.5 89 157 89 158.5 91.5 C157.5 94.5 154 94.5 152.5 92 Z" fill="#5ff2d0" stroke="#1d1b2c" stroke-width="2"/>
+    <ellipse cx="142.6" cy="92" rx="1.4" ry="2.3" fill="#1d1b2c"/>
+    <ellipse cx="156" cy="92" rx="1" ry="2" fill="#1d1b2c"/>
+    <circle cx="143.6" cy="91" r="0.8" fill="#f4f1e8"/>
+    <path d="M136 91 C139 88 144 87.5 148 90 M152 90.5 C154 89 157 88.5 159.5 90" fill="none" stroke="#1d1b2c" stroke-width="2.8"/>
+    <path d="M137 87 C140 85 144 85 147 86.5 M152 86.5 C154 84.5 157 84 160 85.5" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M157 94 L162 101 L157 103" fill="#f2d3c2" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M147 110.5 C150 111.2 153 110.8 156 108.6 L158 106.8" fill="none" stroke="#1d1b2c" stroke-width="2.2"/>
+    <path d="M149 113.5 C151 114.2 153 114 154.5 113.2" fill="none" stroke="#c49d98" stroke-width="2"/>
+    <!-- Sharp black bob with a silver streak -->
+    <use href="#wlk-hair" fill="#24202e"/>
+    <g clip-path="url(#wlk-cHair)">
+      <path d="M126 54 C138 58 147 68 150 86 L157 86 C155 66 144 55 130 52 Z" fill="#c9ccd8"/>
+      <path d="M136 55 C146 61 152 70 154 86 L157 86 C155 68 147 58 138 54 Z" fill="#eef0f6"/>
+    </g>
+    <use href="#wlk-hair" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M139 84 C138 78 137 72 134 66 M161 80 C160 74 158 70 155 66 M120 68 C116 80 117 98 124 114 M110 76 C108 86 109 96 112 104" fill="none" stroke="#3e3850" stroke-width="2.5"/>
+
+    <!-- Floating grimoire beside the far hand -->
+    <circle cx="203" cy="172" r="20" fill="url(#wlk-glow)"/>
+    <path d="M186 166 L203 178 L220 166 L220 178 C212 176 207 178 203 183 C199 178 194 176 186 178 Z" fill="#7a3db8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M187 162 C193 158 199 159 203 164 C207 159 213 158 219 162 L219 174 C213 171 207 172 203 177 C199 172 193 171 187 174 Z" fill="#f4f1e8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M203 164 L203 177" stroke="#1d1b2c" stroke-width="2"/>
+    <circle cx="211" cy="167" r="2.5" fill="none" stroke="#2bc9a0" stroke-width="1.8"/>
+    <circle cx="210" cy="152" r="1.8" fill="#5ff2d0"/>
+    <circle cx="196" cy="190" r="1.5" fill="#5ff2d0"/>
+
+    <!-- Near arm raised, conjuring eldritch flame -->
+    <use href="#wlk-armN" fill="#3a3350"/>
+    <g clip-path="url(#wlk-cArmN)"><path d="M78 126 L92 126 L90 180 L78 180 Z" fill="#252036"/></g>
+    <use href="#wlk-armN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#wlk-foreN" fill="#3a3350"/>
+    <g clip-path="url(#wlk-cForeN)"><path d="M72 124 L84 124 L86 180 L72 180 Z" fill="#252036"/></g>
+    <use href="#wlk-foreN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <circle cx="84" cy="84" r="34" fill="url(#wlk-glow)"/>
+    <use href="#wlk-flame" fill="#3ee8b8"/>
+    <g clip-path="url(#wlk-cFlame)">
+      <path d="M60 60 L80 60 C74 80 76 96 86 110 L60 110 Z" fill="#12a888"/>
+      <path d="M84 100 C76 98 74 90 78 84 C80 88 84 88 85 84 C90 88 92 96 84 100 Z" fill="#c8fff0"/>
+    </g>
+    <use href="#wlk-flame" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M72 132 L98 126 L96 116 L74 122 Z" fill="#7a3db8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M76 120 C72 112 74 104 80 102 L82 108 L84 100 L89 100 L89 106 L93 102 L96 105 C97 110 96 116 94 120 Z" fill="#f2d3c2" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M100 118 C110 110 106 98 96 100 M66 112 C58 104 60 92 66 88" fill="none" stroke="#3ee8b8" stroke-width="3"/>
+    <circle cx="62" cy="72" r="2" fill="#5ff2d0"/>
+    <circle cx="104" cy="60" r="1.8" fill="#5ff2d0"/>
+  </g>
+</svg>

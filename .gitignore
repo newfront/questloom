@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+tests/e2e/screenshots/
+
+# Neon and Vercel CLI project links
+.neon
+.vercel/
+.vercel
+.env*
+!.env.example

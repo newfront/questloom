@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Moraga Thornroot, orc Druid (the Guardian of the Wild). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="dru-leaf" d="M0 0 C4 -6 12 -7 18 0 C12 7 4 6 0 0 Z"/>
+    <path id="dru-under" d="M92 236 L172 236 C175 254 178 272 182 290 C162 294 142 294 128 291 C112 294 94 294 76 290 C80 272 86 254 92 236 Z"/>
+    <path id="dru-robe" d="M96 156 L168 154 C172 190 177 228 181 266 C164 272 146 273 128 270 C112 273 96 272 79 266 C84 228 90 190 96 156 Z"/>
+    <path id="dru-mantle" d="M110 116 C96 118 84 125 80 139 C77 151 79 164 84 176 C114 181 146 181 174 174 C179 162 181 148 175 134 C169 122 157 117 146 116 Z"/>
+    <path id="dru-head" d="M114 86 C113 68 125 58 139 58 C154 58 163 68 163 84 C163 94 163 106 158 112 C152 119 142 121 132 120 C122 119 115 111 114 100 Z"/>
+    <path id="dru-staff" d="M60 299 L70 299 C69 270 71 240 70 210 C69 180 72 150 70 120 C69 100 70 80 68 60 L60 60 C61 80 60 100 61 120 C62 150 59 180 60 210 C61 240 59 270 60 299 Z"/>
+    <path id="dru-antlerN" d="M120 68 C114 58 106 48 96 42 C92 40 88 38 84 36 C84 32 86 30 88 30 C92 31 96 32 99 33 C98 26 97 20 98 14 C100 13 102 14 102 16 C103 22 104 28 105 34 C108 37 110 40 112 42 C112 34 113 28 115 22 C117 21 119 22 119 24 C118 30 118 38 119 46 C122 52 126 58 130 64 Z"/>
+    <path id="dru-hook" d="M64 62 C62 50 62 40 68 34 C74 30 82 34 82 41 C82 47 77 50 74 48"/>
+    <path id="dru-vine" d="M100 207 C92 203 85 204 87 209 C89 213 96 214 92 219 C88 223 81 219 77 223 C74 227 78 231 72 233"/>
+    <clipPath id="dru-cUnder"><use href="#dru-under"/></clipPath>
+    <clipPath id="dru-cRobe"><use href="#dru-robe"/></clipPath>
+    <clipPath id="dru-cMantle"><use href="#dru-mantle"/></clipPath>
+    <clipPath id="dru-cHead"><use href="#dru-head"/></clipPath>
+    <clipPath id="dru-cStaff"><use href="#dru-staff"/></clipPath>
+    <clipPath id="dru-cAntler"><use href="#dru-antlerN"/></clipPath>
+    <radialGradient id="dru-glow">
+      <stop offset="0" stop-color="#f2ff9e" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#d8f070" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#d8f070" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Long hair -->
+    <path d="M118 62 C104 68 96 86 98 106 C96 126 92 148 94 170 C100 178 110 176 116 168 C112 150 114 130 118 112 L126 96 Z" fill="#33261f" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Antlers -->
+    <path d="M148 62 C150 54 153 48 155 44 C154 38 154 32 155 26 C157 24 159 25 159 27 C160 32 160 38 161 43 C163 41 165 39 167 37 C168 30 170 24 172 18 C174 17 176 18 176 20 C175 26 174 32 173 37 C176 36 179 34 182 33 C184 34 184 37 182 38 C176 40 170 44 164 50 C160 54 158 58 156 64 Z" fill="#d9c39a" stroke="#1d1b2c" stroke-width="3.5"/>
+    <use href="#dru-antlerN" fill="#d9c39a"/>
+    <g clip-path="url(#dru-cAntler)">
+      <path d="M80 40 C96 44 110 54 122 70 L130 70 L130 76 L80 76 Z" fill="#a88d62"/>
+      <path d="M100 14h4v16h-4ZM116 20h4v20h-4Z" fill="#f3e4c2"/>
+    </g>
+    <use href="#dru-antlerN" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+
+    <!-- Wrapped feet -->
+    <path d="M140 284 L160 284 C168 287 176 292 178 299 L140 299 Z" fill="#cbb894" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M118 284 L100 284 C92 287 85 292 83 299 L120 299 Z" fill="#cbb894" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M146 288l10 8M156 288l10 8M112 288l-10 8M102 288l-10 8" stroke="#9c8a66" stroke-width="2.5"/>
+
+    <!-- Moss under-robe -->
+    <use href="#dru-under" fill="#6a7a3a"/>
+    <g clip-path="url(#dru-cUnder)">
+      <path d="M70 230h34l6 66H70Z" fill="#4a5626"/>
+      <path d="M164 236h10l8 56h-10Z" fill="#8d9c52"/>
+    </g>
+    <use href="#dru-under" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Bark over-robe -->
+    <use href="#dru-robe" fill="#6e4c34"/>
+    <g clip-path="url(#dru-cRobe)">
+      <path d="M140 170h9l7 104h-16Z" fill="#6a7a3a"/>
+      <path d="M140 170h4l2 104h-6Z" fill="#4a5626"/>
+      <path d="M74 150 L112 150 C108 190 108 230 114 276 L74 276 Z" fill="#4b3222"/>
+      <path d="M161 160 L169 160 C173 196 177 232 181 270 L175 270 C171 232 167 196 161 160 Z" fill="#8f6a4a"/>
+      <path d="M120 232 C124 246 124 260 122 276 L116 276 C118 260 118 246 116 232 Z" fill="#4b3222"/>
+    </g>
+    <use href="#dru-robe" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Amber sash -->
+    <path d="M95 198 C120 204 146 204 172 198 L173 210 C146 216 120 216 94 210 Z" fill="#e39a2d" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M96 204 C106 207 114 209 122 210 L122 215 C112 214 104 212 95 210 Z" fill="#a8661a"/>
+    <path d="M150 204 C158 204 164 202 170 200" fill="none" stroke="#f7c45e" stroke-width="2.5"/>
+    <path d="M120 209 C116 219 114 229 116 241 L124 241 C122 231 124 221 126 211 Z" fill="#e39a2d" stroke="#1d1b2c" stroke-width="3"/>
+    <circle cx="123" cy="210" r="5" fill="#f7c45e" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Far arm, seedling -->
+    <path d="M160 152 L178 147 C182 160 184 172 184 184 L166 188 C165 176 163 164 160 152 Z" fill="#6e4c34" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M168 178 L195 166 L199 178 L174 193 Z" fill="#7f9a5a" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M171 187 L197 174 L199 178 L174 193 Z" fill="#58703c"/>
+    <path d="M194 167 C201 165 209 164 214 165 C218 166 220 169 218 172 C214 177 206 180 198 180 Z" fill="#7f9a5a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M212 168 C214 170 215 172 214 174 M207 169 C209 171 209 174 208 176" fill="none" stroke="#58703c" stroke-width="2"/>
+    <path d="M196 168 C197 162 202 160 205 163 C204 166 201 168 197 169 Z" fill="#a3bd79" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M205 165V154" stroke="#1d1b2c" stroke-width="4.5"/>
+    <path d="M205 165V154" stroke="#4c9a3c" stroke-width="2"/>
+    <g stroke="#1d1b2c" stroke-width="3.5">
+      <use href="#dru-leaf" transform="translate(205 155) rotate(-40) scale(0.65)" fill="#7cc456"/>
+      <use href="#dru-leaf" transform="translate(205 156) rotate(-145) scale(0.6)" fill="#4c9a3c"/>
+    </g>
+
+    <!-- Near sleeve -->
+    <path d="M84 150 L106 156 C104 172 102 188 100 204 L80 202 C80 184 81 166 84 150 Z" fill="#6e4c34" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M84 152 L91 154 L88 203 L80 202 Z" fill="#4b3222"/>
+
+    <!-- Leaf mantle -->
+    <use href="#dru-mantle" fill="#4c9a3c"/>
+    <g clip-path="url(#dru-cMantle)">
+      <path d="M74 110 L106 110 C100 136 102 160 110 190 L74 190 Z" fill="#2f6b2c"/>
+      <path d="M118 112 C130 128 146 128 160 114 L160 136 C146 142 130 142 118 130 Z" fill="#2f6b2c"/>
+      <path d="M152 122 C163 128 172 138 176 150 L170 152 C166 142 159 132 150 126 Z" fill="#7cc456"/>
+    </g>
+    <use href="#dru-mantle" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <g stroke="#1d1b2c" stroke-width="2.5">
+      <use href="#dru-leaf" transform="translate(88 144) rotate(104)" fill="#2f6b2c"/>
+      <use href="#dru-leaf" transform="translate(104 149) rotate(94)" fill="#2f6b2c"/>
+      <use href="#dru-leaf" transform="translate(124 151) rotate(88)" fill="#4c9a3c"/>
+      <use href="#dru-leaf" transform="translate(140 151) rotate(86)" fill="#4c9a3c"/>
+      <use href="#dru-leaf" transform="translate(156 148) rotate(80)" fill="#7cc456"/>
+      <use href="#dru-leaf" transform="translate(170 142) rotate(70)" fill="#7cc456"/>
+      <use href="#dru-leaf" transform="translate(85 168) rotate(102) scale(1.1)" fill="#2f6b2c"/>
+      <use href="#dru-leaf" transform="translate(100 172) rotate(92) scale(1.1)" fill="#e39a2d"/>
+      <use href="#dru-leaf" transform="translate(116 174) rotate(86) scale(1.1)" fill="#4c9a3c"/>
+      <use href="#dru-leaf" transform="translate(132 174) rotate(94) scale(1.1)" fill="#7cc456"/>
+      <use href="#dru-leaf" transform="translate(148 173) rotate(84) scale(1.1)" fill="#e39a2d"/>
+      <use href="#dru-leaf" transform="translate(163 171) rotate(76) scale(1.05)" fill="#7cc456"/>
+    </g>
+
+    <!-- Head -->
+    <use href="#dru-head" fill="#7f9a5a"/>
+    <g clip-path="url(#dru-cHead)">
+      <path d="M108 56 L128 56 C124 78 124 100 132 124 L108 124 Z" fill="#58703c"/>
+      <path d="M132 106 C140 116 152 114 162 104 L164 124 L130 124 Z" fill="#58703c" opacity="0.55"/>
+      <path d="M152 74 C158 78 160 84 160 92 L155 90 C154 84 152 80 150 77 Z" fill="#a3bd79"/>
+    </g>
+    <use href="#dru-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Face -->
+    <path d="M130 81 C134 79 140 78 145 78.5" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M150 79 C152 78 155 79 158 81" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <ellipse cx="138.5" cy="88.5" rx="3.6" ry="4" fill="#1d1b2c"/>
+    <ellipse cx="153.5" cy="88.5" rx="2.6" ry="3.6" fill="#1d1b2c"/>
+    <circle cx="139.8" cy="87.1" r="1.3" fill="#f4f1e8"/>
+    <circle cx="154.3" cy="87.1" r="0.9" fill="#f4f1e8"/>
+    <path d="M133.5 85 C136 83.5 141 83.5 143.5 85 M134 93.5 C136.5 95 140.5 95 143 93.5 M131 89 C130 91 130.5 93 132 94" fill="none" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M156 86 C159 90 164 95 162 99 C160 102 156 101 153 99" fill="#7f9a5a" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M139 106 C145 111 153 111 159 104 M159 104 C160 103 161 102.5 162 102.5" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M143 109.5 L144 103.5 L147 109.5 Z M154.5 108 L156.5 102.5 L158 106.5 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+    <!-- Hair, ear, leaf crown -->
+    <path d="M113 94 C107 80 110 64 124 57 C138 51 156 54 164 66 C167 72 166 80 162 84 C160 78 157 74 152 71 C146 72 140 73 134 75 C128 77 124 82 122 90 C121 93 121 96 122 100 C118 99 115 97 113 94 Z" fill="#33261f" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M128 63 C138 59 150 60 158 66 M132 70 C138 67 144 66 150 67" fill="none" stroke="#54423a" stroke-width="3"/>
+    <path d="M122 84 C114 80 108 76 101 71 C103 82 110 94 122 98 Z" fill="#7f9a5a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M117 84 C113 83 110 81 107 78" fill="none" stroke="#58703c" stroke-width="2"/>
+    <g stroke="#1d1b2c" stroke-width="2.5">
+      <use href="#dru-leaf" transform="translate(120 70) rotate(-150)" fill="#4c9a3c"/>
+      <use href="#dru-leaf" transform="translate(128 63) rotate(-118)" fill="#e39a2d"/>
+      <use href="#dru-leaf" transform="translate(140 60) rotate(-92)" fill="#7cc456"/>
+      <use href="#dru-leaf" transform="translate(151 61) rotate(-62)" fill="#e39a2d"/>
+      <use href="#dru-leaf" transform="translate(160 65) rotate(-30)" fill="#4c9a3c"/>
+    </g>
+
+    <!-- Braid -->
+    <g fill="#33261f" stroke="#1d1b2c" stroke-width="2.5">
+      <ellipse cx="118" cy="108" rx="5" ry="7"/>
+      <ellipse cx="117" cy="120" rx="5" ry="7"/>
+      <ellipse cx="116" cy="132" rx="5" ry="7"/>
+      <ellipse cx="115" cy="144" rx="5" ry="7"/>
+      <ellipse cx="114" cy="156" rx="5" ry="7"/>
+      <ellipse cx="113" cy="168" rx="5" ry="7"/>
+      <ellipse cx="112" cy="180" rx="4.5" ry="6.5"/>
+    </g>
+    <g stroke="#1d1b2c" stroke-width="3.5">
+      <use href="#dru-leaf" transform="translate(118 126) rotate(20) scale(0.7)" fill="#7cc456"/>
+      <use href="#dru-leaf" transform="translate(112 150) rotate(160) scale(0.7)" fill="#e39a2d"/>
+    </g>
+    <circle cx="112" cy="189" r="4" fill="#e39a2d" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Staff, seed-light -->
+    <circle cx="71" cy="44" r="24" fill="url(#dru-glow)"/>
+    <use href="#dru-staff" fill="#8a5a34"/>
+    <g clip-path="url(#dru-cStaff)">
+      <path d="M56 56h8l1 244h-9Z" fill="#5e3b20"/>
+      <path d="M67 70h4v90h-4Z" fill="#b07a4a"/>
+    </g>
+    <use href="#dru-staff" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M62 122 C65 120 68 122 66 126 M61 266 C64 264 67 266 65 270" fill="none" stroke="#5e3b20" stroke-width="2.5"/>
+    <use href="#dru-hook" fill="none" stroke="#1d1b2c" stroke-width="11"/>
+    <use href="#dru-hook" fill="none" stroke="#8a5a34" stroke-width="6"/>
+    <ellipse cx="71" cy="45" rx="4.5" ry="5.5" fill="#fbffd6" stroke="#1d1b2c" stroke-width="2.5"/>
+    <g stroke="#1d1b2c" stroke-width="2.8">
+      <use href="#dru-leaf" transform="translate(64 40) rotate(-130)" fill="#4c9a3c"/>
+      <use href="#dru-leaf" transform="translate(80 36) rotate(-50) scale(0.85)" fill="#7cc456"/>
+      <use href="#dru-leaf" transform="translate(63 56) rotate(170) scale(0.8)" fill="#4c9a3c"/>
+      <use href="#dru-leaf" transform="translate(68 144) rotate(-25) scale(0.75)" fill="#7cc456"/>
+    </g>
+    <!-- Moth -->
+    <circle cx="42" cy="86" r="12" fill="url(#dru-glow)"/>
+    <path d="M42 86 C37 78 30 79 32 85 C31 90 37 91 42 87 C47 91 53 90 52 85 C54 79 47 78 42 86 Z M42 82 L42 90 M41 82 L38 77 M43 82 L46 77" fill="#f6f2c4" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Near arm, vines -->
+    <path d="M80 198 L101 204 L82 233 L66 225 Z" fill="#7f9a5a" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M80 198 L87 200 L70 228 L66 225 Z" fill="#58703c"/>
+    <use href="#dru-vine" fill="none" stroke="#1d1b2c" stroke-width="5.5"/>
+    <use href="#dru-vine" fill="none" stroke="#4c9a3c" stroke-width="2.5"/>
+    <g stroke="#1d1b2c" stroke-width="3.5">
+      <use href="#dru-leaf" transform="translate(93 214) rotate(-20) scale(0.6)" fill="#7cc456"/>
+      <use href="#dru-leaf" transform="translate(84 209) rotate(200) scale(0.55)" fill="#4c9a3c"/>
+    </g>
+    <path d="M56 223 C56 216 64 213 71 214 C77 215 81 219 80 225 C81 230 80 235 77 239 C72 243 63 243 58 239 C56 235 55 229 56 223 Z" fill="#7f9a5a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M56 226 L56 236 C58 240 63 242 66 241 L65 226 Z" fill="#58703c"/>
+    <path d="M58 221 C63 218 70 218 74 223" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M70 229H80M69 235H78" stroke="#58703c" stroke-width="2"/>
+  </g>
+</svg>

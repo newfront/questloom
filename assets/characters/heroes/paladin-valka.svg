@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Valka Emberscale, dragonborn Paladin (the Oathbound Protector). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="pal-cape" d="M108 122 C90 146 64 200 46 272 C58 280 72 276 82 284 C94 278 106 286 118 278 L128 142 Z"/>
+    <path id="pal-armFar" d="M161 128 L181 130 C188 142 191 156 189 168 L175 171 C172 156 168 142 161 128 Z"/>
+    <path id="pal-legFar" d="M132 202 L160 202 C163 224 165 246 164 262 L165 284 L146 286 L143 262 C139 244 133 224 132 202 Z"/>
+    <path id="pal-legNear" d="M104 202 L136 202 C132 228 127 248 123 264 L119 286 L97 286 L98 262 C100 245 101 224 104 202 Z"/>
+    <path id="pal-torso" d="M100 128 C111 116 157 114 169 127 C173 150 169 178 161 200 L106 200 C98 178 95 150 100 128 Z"/>
+    <path id="pal-panel" d="M120 204 L152 204 L154 236 L137 246 L119 236 Z"/>
+    <path id="pal-head" d="M117 96 C114 78 122 62 138 58 C147 56 153 58 157 62 C161 59 168 61 171 67 C178 73 187 79 191 86 C194 91 192 97 187 99 C186 104 181 108 175 109 C163 116 151 120 140 120 C128 120 119 110 117 96 Z"/>
+    <path id="pal-paul" d="M74 140 C70 118 88 104 108 106 C122 108 130 120 127 135 C116 145 90 149 74 140 Z"/>
+    <path id="pal-blade" d="M115.6 134.3 L46.7 53.8 L30.1 44.2 L36.7 62.2 L104.1 144 Z"/>
+    <clipPath id="pal-cCape"><use href="#pal-cape"/></clipPath>
+    <clipPath id="pal-cArmFar"><use href="#pal-armFar"/></clipPath>
+    <clipPath id="pal-cLegFar"><use href="#pal-legFar"/></clipPath>
+    <clipPath id="pal-cLegNear"><use href="#pal-legNear"/></clipPath>
+    <clipPath id="pal-cTorso"><use href="#pal-torso"/></clipPath>
+    <clipPath id="pal-cPanel"><use href="#pal-panel"/></clipPath>
+    <clipPath id="pal-cHead"><use href="#pal-head"/></clipPath>
+    <clipPath id="pal-cPaul"><use href="#pal-paul"/></clipPath>
+    <clipPath id="pal-cBlade"><use href="#pal-blade"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cape (behind) -->
+    <use href="#pal-cape" fill="#b3283a"/>
+    <g clip-path="url(#pal-cCape)" fill="#7a1b2e">
+      <path d="M30 150 L72 150 C66 200 62 250 60 300 L30 300 Z"/>
+      <path d="M92 190 C94 230 96 260 98 300 L106 300 C104 260 102 230 100 190 Z"/>
+      <path d="M110 150 L130 150 L130 300 L112 300 Z" opacity=".6"/>
+    </g>
+    <path d="M104 132 C96 146 88 162 82 178" fill="none" stroke="#d84a4c" stroke-width="3"/>
+    <use href="#pal-cape" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Far arm, fist on hip (tucked behind torso) -->
+    <use href="#pal-armFar" fill="#e7e5df"/>
+    <g clip-path="url(#pal-cArmFar)"><path d="M158 126 L170 126 L180 174 L170 174 Z" fill="#aaabbd"/></g>
+    <use href="#pal-armFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M176 162 C186 162 192 168 190 176 L178 196 L163 189 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3.5"/>
+    <circle cx="182" cy="168" r="7" fill="#e0b44c" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M160 184 C166 179 177 181 179 190 C180 198 172 203 165 201 C160 198 158 191 160 184 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Far leg -->
+    <use href="#pal-legFar" fill="#e7e5df"/>
+    <g clip-path="url(#pal-cLegFar)" fill="#aaabbd"><path d="M128 200 L143 200 L151 290 L137 290 Z"/></g>
+    <use href="#pal-legFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M143 280 L167 278 C176 282 183 290 183 299 L143 299 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M148 287 L166 285" stroke="#e0b44c" stroke-width="3"/>
+    <ellipse cx="154" cy="250" rx="9" ry="8" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Near leg -->
+    <use href="#pal-legNear" fill="#e7e5df"/>
+    <g clip-path="url(#pal-cLegNear)">
+      <path d="M100 200 L116 200 L110 290 L96 290 Z" fill="#aaabbd"/>
+      <path d="M127 206 L132 206 L125 244 L121 244 Z" fill="#fdfcf7"/>
+    </g>
+    <use href="#pal-legNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M95 281 L121 281 L123 299 L78 299 C78 290 85 284 95 281 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M85 287 L120 287" stroke="#e0b44c" stroke-width="3"/>
+    <ellipse cx="113" cy="253" rx="10" ry="9" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M108 249 C111 246 116 246 119 249" fill="none" stroke="#f6dc8a" stroke-width="2"/>
+
+    <!-- Tassets -->
+    <path d="M101 204 L122 206 L120 232 C112 233 104 231 97 227 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M101 206 L110 207 L107 231 C104 230 100 229 98 227 Z" fill="#aaabbd"/>
+    <path d="M99 225 C106 229 114 230 120 229" fill="none" stroke="#e0b44c" stroke-width="3"/>
+    <path d="M150 206 L168 202 L171 226 C165 230 158 232 152 230 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M152 227 C158 229 164 227 170 223" fill="none" stroke="#e0b44c" stroke-width="3"/>
+
+    <!-- Crimson front panel -->
+    <use href="#pal-panel" fill="#b3283a"/>
+    <g clip-path="url(#pal-cPanel)">
+      <path d="M114 200 L129 200 L129 250 L114 250 Z" fill="#7a1b2e"/>
+      <path d="M146 204 L153 204 L155 238 L149 240 Z" fill="#d84a4c"/>
+    </g>
+    <use href="#pal-panel" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M122 233 L137 241 L151 233" fill="none" stroke="#e0b44c" stroke-width="3"/>
+
+    <!-- Breastplate -->
+    <use href="#pal-torso" fill="#e7e5df"/>
+    <g clip-path="url(#pal-cTorso)">
+      <path d="M94 120 L118 120 L114 204 L94 204 Z" fill="#aaabbd"/>
+      <path d="M144 122 C154 124 162 130 166 140 L160 144 C156 136 150 130 142 128 Z" fill="#fdfcf7"/>
+    </g>
+    <use href="#pal-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M139 126 C142 146 142 168 138 186" fill="none" stroke="#aaabbd" stroke-width="2.5"/>
+    <!-- Sunburst emblem -->
+    <path d="M160 149 L152.5 146.3 L156 138.4 L149.3 142.5 L147 134 L144.7 142.5 L138 138.4 L141.5 146.3 L134.3 149 L141.5 151.7 L138 159.6 L144.7 155.5 L147 164 L149.3 155.5 L156 159.6 L152.5 151.7 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <ellipse cx="147" cy="149" rx="5" ry="5.8" fill="#f6dc8a" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Crimson sash with sun buckle -->
+    <path d="M102 188 C122 195 146 195 166 186 L167 201 C148 209 122 209 101 202 Z" fill="#b3283a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M103 191 C108 193 112 194 116 195 L116 206 C111 205 106 204 102 202 Z" fill="#7a1b2e"/>
+    <path d="M132 196 C142 196 152 194 164 190" fill="none" stroke="#d84a4c" stroke-width="2.5"/>
+    <circle cx="146" cy="198" r="6.5" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="146" cy="198" r="2.5" fill="#a87d2a"/>
+
+    <!-- Neck and gorget -->
+    <path d="M130 106 L154 106 L152 128 L132 128 Z" fill="#8e5038" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M114 124 C126 116 152 116 164 124 L166 136 C152 142 126 142 112 136 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M114 133 C126 139 152 139 165 133" fill="none" stroke="#e0b44c" stroke-width="3"/>
+
+    <!-- Far pauldron -->
+    <path d="M150 124 C158 114 178 114 186 126 L184 140 C174 142 160 140 152 136 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M153 133 C163 138 175 139 184 136" fill="none" stroke="#e0b44c" stroke-width="3"/>
+
+    <!-- Horns (emerge from behind the skull) and frill -->
+    <path d="M160 60 C142 44 118 38 94 28 C106 42 124 54 146 64 Z" fill="#b3a98c" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M142 62 C122 54 100 52 78 42 C90 56 108 70 132 78 Z" fill="#e8e0c8"/>
+    <path d="M80 45 C94 58 110 68 134 73 L132 78 C108 70 90 56 78 42 Z" fill="#b3a98c"/>
+    <path d="M124 57 C110 54 98 52 88 48" fill="none" stroke="#fbf7ea" stroke-width="2.5"/>
+    <path d="M142 62 C122 54 100 52 78 42 C90 56 108 70 132 78 Z" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M110 51.5 L115 52.5 L116 71 L111 70 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M98 49 C96 53 97 58 99 62 M88 46 C87 49 87 52 89 55" fill="none" stroke="#b3a98c" stroke-width="2"/>
+    <path d="M122 86 C112 81 104 80 97 82 L106 90 L95 96 L106 100 L99 110 C110 111 118 108 124 104 Z" fill="#8e5038" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M118 90 L104 86 M118 97 L101 97 M118 103 L104 107" fill="none" stroke="#c47c48" stroke-width="2"/>
+
+    <!-- Head -->
+    <use href="#pal-head" fill="#c47c48"/>
+    <g clip-path="url(#pal-cHead)">
+      <path d="M108 56 L130 56 C126 76 128 100 138 124 L108 124 Z" fill="#8e5038"/>
+      <path d="M134 108 C150 114 168 112 190 100 L194 124 L130 124 Z" fill="#8e5038" opacity=".55"/>
+      <path d="M160 62 C172 68 182 76 190 85 L186 87 C178 80 168 72 158 67 Z" fill="#eaa86c"/>
+      <path d="M140 60 C146 58 152 59 156 63 L152 65 C149 62 145 62 141 63 Z" fill="#eaa86c"/>
+    </g>
+    <use href="#pal-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M125 88 c2 2.5 5 2.5 7 0 M124 98 c2 2.5 5 2.5 7 0" fill="none" stroke="#6e3c2a" stroke-width="2"/>
+    <!-- Face -->
+    <path d="M140 70 C146 64 155 64 161 69" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <ellipse cx="151" cy="79" rx="4" ry="5" fill="#1d1b2c"/>
+    <circle cx="152.4" cy="77.3" r="1.4" fill="#f4f1e8"/>
+    <path d="M147 76 L142 73.5" stroke="#1d1b2c" stroke-width="2"/>
+    <ellipse cx="167.5" cy="74" rx="2.3" ry="3.4" fill="#1d1b2c"/>
+    <path d="M182 85 C184 83.5 187 84.5 188 87" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M187 100 C177 103 166 104 157 102 C155 101 154 99 155 97" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+
+
+    <!-- Near arm (upper) and pauldron -->
+    <path d="M82 144 L106 146 C106 158 102 170 100 182 L84 182 C82 170 82 156 82 144 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M84 146 L92 146 L91 180 L85 180 Z" fill="#aaabbd"/>
+    <path d="M78 140 C92 150 114 150 126 140 L125 151 C112 159 92 159 80 151 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3"/>
+    <use href="#pal-paul" fill="#e7e5df"/>
+    <g clip-path="url(#pal-cPaul)">
+      <path d="M66 118 L90 118 C88 128 90 140 96 152 L66 152 Z" fill="#aaabbd"/>
+      <path d="M106 108 C117 109 125 116 126 126 L121 127 C120 120 114 113 106 112 Z" fill="#fdfcf7"/>
+    </g>
+    <use href="#pal-paul" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M77 135 C92 142 112 141 126 131" fill="none" stroke="#e0b44c" stroke-width="3.5"/>
+
+    <!-- Greatsword resting on the near shoulder, with a faint radiant glow -->
+    <use href="#pal-blade" fill="none" stroke="#ffd98a" stroke-width="16" opacity=".2"/>
+    <use href="#pal-blade" fill="none" stroke="#ffe7a8" stroke-width="8" opacity=".4"/>
+    <use href="#pal-blade" fill="#e3e9f0"/>
+    <g clip-path="url(#pal-cBlade)"><path d="M111 141 L30 44 L22 51 L103 147 Z" fill="#a9b4c2"/></g>
+    <use href="#pal-blade" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M108.8 134.8 L48.3 62.8" stroke="#fff6d8" stroke-width="2.5"/>
+    <path d="M113.3 143.4 L130.4 163.7" stroke="#1d1b2c" stroke-width="12"/>
+    <path d="M113.3 143.4 L130.4 163.7" stroke="#55351e" stroke-width="6"/>
+    <circle cx="133" cy="166.7" r="6" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M122.7 126.4 L95.1 149.6 L99.6 155 L127.2 131.8 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="126" cy="128.2" r="4" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="96.2" cy="153.2" r="4" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M46 40 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 Z M70 94 l1.5 -4 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 Z" fill="#fff3c4"/>
+
+    <!-- Near forearm and gauntlet on the grip -->
+    <path d="M87 174 L111 156 L121 168 L97 186 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M89 178 L110 162 L113 166 L93 182 Z" fill="#aaabbd"/>
+    <circle cx="92" cy="180" r="7" fill="#e0b44c" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M108 160 L116 153 L124 165 L116 171 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M115 151 C118 145 128 144 132 149 C136 154 135 161 130 164 C125 167 118 165 116 161 Z" fill="#e7e5df" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M119 156 L126 150 M122 161 L130 154" stroke="#aaabbd" stroke-width="2"/>
+  </g>
+</svg>

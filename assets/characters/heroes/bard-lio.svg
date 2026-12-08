@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Lio Vashti, tiefling Bard (the Showstopper). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="brd-tail" d="M104 204 C88 218 66 222 56 210 C48 200 50 186 58 178"/>
+    <path id="brd-cape" d="M112 124 C96 130 80 150 72 182 C70 192 72 202 78 208 C90 212 104 208 114 200 L118 134 Z"/>
+    <path id="brd-legFar" d="M134 204 L156 204 C160 224 164 242 165 258 L164 272 L148 272 L146 258 C142 240 137 222 134 204 Z"/>
+    <path id="brd-legNear" d="M110 204 L134 204 C130 226 126 244 122 260 L120 272 L102 272 L103 258 C104 240 107 222 110 204 Z"/>
+    <path id="brd-bootNear" d="M100 256 L124 256 L124 299 L82 299 C82 290 89 285 100 282 Z"/>
+    <path id="brd-torso" d="M106 128 C116 120 150 119 160 128 C164 150 160 170 156 184 L110 184 C104 168 102 148 106 128 Z"/>
+    <path id="brd-peplum" d="M108 180 L158 180 C162 188 166 196 170 204 C158 208 146 208 136 206 C126 208 112 208 98 204 C102 196 104 188 108 180 Z"/>
+    <path id="brd-head" d="M114 90 C113 72 126 63 139 63 C153 63 161 74 160 90 C159 100 157 108 152 113 C146 119 137 121 129 119 C121 116 115 108 114 98 Z"/>
+    <path id="brd-horn" d="M120 70 C116 60 108 56 100 58 C92 60 88 68 90 74 C92 80 98 82 104 80 L112 86 C102 92 88 90 82 80 C76 70 78 54 90 46 C102 38 122 40 134 58 Z"/>
+    <path id="brd-cap" d="M116 62 C114 56 118 52 124 54 C128 48 138 44 148 45 C158 46 164 51 166 57 L178 61 C172 67 150 70 126 68 C120 67 116 65 116 62 Z"/>
+    <path id="brd-plume" d="M130 56 C124 42 114 30 100 24 C92 21 84 24 80 32 C78 36 80 40 84 40 C86 36 90 34 94 35 C92 38 94 41 98 41 C102 38 106 40 108 43 C108 47 112 49 116 49 C120 48 124 52 126 56 Z"/>
+    <path id="brd-puffNear" d="M90 126 C82 132 80 146 86 156 C92 162 106 162 112 154 C116 144 114 130 108 124 C102 120 94 122 90 126 Z"/>
+    <path id="brd-puffFar" d="M152 126 C160 120 172 124 174 134 C176 144 170 150 162 150 C156 150 152 144 152 138 Z"/>
+    <path id="brd-lute" d="M26 -9 C14 -20 -8 -24 -24 -17 C-36 -11 -36 11 -24 17 C-8 24 14 20 26 9 Z"/>
+    <clipPath id="brd-cCape"><use href="#brd-cape"/></clipPath>
+    <clipPath id="brd-cLegFar"><use href="#brd-legFar"/></clipPath>
+    <clipPath id="brd-cLegNear"><use href="#brd-legNear"/></clipPath>
+    <clipPath id="brd-cTorso"><use href="#brd-torso"/></clipPath>
+    <clipPath id="brd-cPeplum"><use href="#brd-peplum"/></clipPath>
+    <clipPath id="brd-cHead"><use href="#brd-head"/></clipPath>
+    <clipPath id="brd-cHorn"><use href="#brd-horn"/></clipPath>
+    <clipPath id="brd-cPlume"><use href="#brd-plume"/></clipPath>
+    <clipPath id="brd-cPuffNear"><use href="#brd-puffNear"/></clipPath>
+    <clipPath id="brd-cPuffFar"><use href="#brd-puffFar"/></clipPath>
+    <clipPath id="brd-cLute"><use href="#brd-lute"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Tail -->
+    <use href="#brd-tail" fill="none" stroke="#1d1b2c" stroke-width="10"/>
+    <use href="#brd-tail" fill="none" stroke="#c281b8" stroke-width="5"/>
+    <path d="M58 162 C65 168 69 176 63 180 C61 181 59 181 58 180 C57 181 55 181 53 180 C47 176 51 168 58 162 Z" fill="#c281b8" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Short gold cape -->
+    <use href="#brd-cape" fill="#e0b44c"/>
+    <g clip-path="url(#brd-cCape)">
+      <path d="M66 140 L96 140 C92 166 92 190 96 214 L66 214 Z" fill="#a87d2a"/>
+      <path d="M66 196 C84 202 100 200 120 190 L120 214 L66 214 Z" fill="#b3283f"/>
+    </g>
+    <use href="#brd-cape" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Scabbard -->
+    <path d="M158 202 L64 242 L67 249 L161 209 Z" fill="#55351e" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M74 236 L61 241 C57 243 58 249 63 249 L78 244 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Far leg -->
+    <use href="#brd-legFar" fill="#3a3350"/>
+    <g clip-path="url(#brd-cLegFar)"><path d="M130 200 L144 200 L152 276 L138 276 Z" fill="#252036"/></g>
+    <use href="#brd-legFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M146 254 L168 252 C169 262 170 272 170 280 C178 284 185 290 186 299 L146 299 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M143 250 L171 247 L172 260 L144 263 Z" fill="#9c6a40" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Near leg -->
+    <use href="#brd-legNear" fill="#3a3350"/>
+    <g clip-path="url(#brd-cLegNear)">
+      <path d="M100 200 L114 200 L108 276 L96 276 Z" fill="#252036"/>
+      <path d="M128 208 L133 208 L126 250 L122 250 Z" fill="#55507a"/>
+    </g>
+    <use href="#brd-legNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#brd-bootNear" fill="#7a4e2d"/>
+    <path d="M100 256 L106 256 L104 299 L82 299 C82 290 89 285 100 282 Z" fill="#55351e"/>
+    <use href="#brd-bootNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M98 252 L127 252 L126 265 L99 265 Z" fill="#9c6a40" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M150 264V296M88 293H121" stroke="#55351e" stroke-width="3"/>
+    <path d="M144 260 172 257M99 262H126" stroke="#e0b44c" stroke-width="2.5"/>
+
+    <!-- Doublet -->
+    <use href="#brd-peplum" fill="#b3283f"/>
+    <g clip-path="url(#brd-cPeplum)">
+      <path d="M94 176 L118 176 L114 212 L94 212 Z" fill="#7a1730"/>
+      <path d="M94 198 C118 204 146 204 174 198 L174 212 L94 212 Z" fill="#e0b44c"/>
+      <path d="M94 198 C102 200 110 202 116 202 L116 212 L94 212 Z" fill="#a87d2a"/>
+    </g>
+    <use href="#brd-peplum" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#brd-torso" fill="#b3283f"/>
+    <g clip-path="url(#brd-cTorso)">
+      <path d="M96 120 L120 120 L116 190 L96 190 Z" fill="#7a1730"/>
+      <path d="M144 124 C152 126 158 132 160 142 L155 146 C151 138 147 132 140 130 Z" fill="#e2525a"/>
+      <path d="M146 128 L151 128 L153 186 L148 186 Z" fill="#e0b44c"/>
+    </g>
+    <use href="#brd-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M152.6 158a2.6 2.6 0 1 0-5.2 0a2.6 2.6 0 1 0 5.2 0M153.6 170a2.6 2.6 0 1 0-5.2 0a2.6 2.6 0 1 0 5.2 0" fill="#f6dc8a" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M107 178 C124 182 142 182 159 178 L160 188 C142 192 124 192 106 188 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+    <rect x="140" y="178" width="12" height="12" rx="2" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Far arm (fretting) -->
+    <use href="#brd-puffFar" fill="#b3283f"/>
+    <g clip-path="url(#brd-cPuffFar)">
+      <path d="M150 140 C158 148 168 150 178 146 L178 156 L150 156 Z" fill="#7a1730"/>
+      <path d="M160 122 C158 132 158 142 162 150 L166 150 C163 142 163 132 165 122 Z" fill="#e0b44c"/>
+    </g>
+    <use href="#brd-puffFar" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M164 148 C168 156 172 162 178 168 C182 170 186 166 185 162 L182 140 L174 142 L172 150 Z" fill="#b3283f" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M174 136 C178 132 186 132 189 136 C190 140 187 144 183 144 C179 145 174 142 174 136 Z" fill="#f4f1e8" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Rapier hilt -->
+    <path d="M160 206 L182 196" stroke="#1d1b2c" stroke-width="8"/>
+    <path d="M160 206 L182 196" stroke="#55351e" stroke-width="4"/>
+    <path d="M158 198 C166 192 178 190 184 194 M156 198 L164 214" fill="none" stroke="#1d1b2c" stroke-width="7"/>
+    <path d="M158 198 C166 192 178 190 184 194 M156 198 L164 214" fill="none" stroke="#e0b44c" stroke-width="3"/>
+    <circle cx="184" cy="195" r="4.5" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Neck and jabot -->
+    <path d="M130 110 L148 110 L146 128 L132 128 Z" fill="#8c5891" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M134 122 C142 118 152 120 154 126 C158 130 157 136 152 138 C156 142 153 148 147 149 C141 150 137 145 140 140 C134 137 133 131 137 128 C133 126 133 124 134 122 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M140 140 C144 142 148 142 152 138 M137 128 C141 131 147 131 154 126" fill="none" stroke="#b3a98c" stroke-width="2"/>
+
+    <!-- Far horn, hair, head -->
+    <path d="M150 64 C150 52 146 44 136 42 C130 41 126 44 124 48 L118 42 C124 32 140 30 150 36 C160 42 162 56 160 66 Z" fill="#5b4a63" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M112 100 C104 96 98 84 102 72 C106 60 120 54 136 56 C150 56 160 64 162 76 L150 72 C140 70 126 74 120 84 C118 92 118 100 120 108 C120 116 116 124 110 126 C104 128 100 122 104 116 C98 112 100 106 112 100 Z" fill="#2b2230" stroke="#1d1b2c" stroke-width="3.5"/>
+    <use href="#brd-head" fill="#c281b8"/>
+    <g clip-path="url(#brd-cHead)">
+      <path d="M108 60 L128 60 C124 80 124 100 132 122 L108 122 Z" fill="#8c5891"/>
+      <path d="M132 104 C140 114 150 112 158 102 L160 122 L130 122 Z" fill="#8c5891" opacity="0.55"/>
+      <path d="M150 76 C156 80 158 86 158 92 L154 91 C153 85 151 80 148 78 Z" fill="#e2a9d2"/>
+    </g>
+    <use href="#brd-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M114 86 C110 74 114 62 126 58 C140 54 156 58 162 70 C164 76 163 82 160 85 C158 79 154 76 149 76 C151 79 151 82 149 84 C145 78 138 75 130 77 C125 79 122 84 121 90 C118 89 116 88 114 86 Z" fill="#2b2230" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M132 66 C140 62 150 64 156 70" fill="none" stroke="#4a3b52" stroke-width="3"/>
+    <!-- Face -->
+    <path d="M131 85 C134 80 140 80 144 83" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M150 85 C152 84 155 84 157.5 85.5" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <ellipse cx="139" cy="91" rx="3.6" ry="4" fill="#1d1b2c"/>
+    <ellipse cx="153.5" cy="91" rx="2.6" ry="3.6" fill="#1d1b2c"/>
+    <circle cx="140.2" cy="89.6" r="1.2" fill="#f4f1e8"/>
+    <circle cx="154.2" cy="89.6" r="0.9" fill="#f4f1e8"/>
+    <path d="M134 87.5 C137 85.5 141 85.5 144 87.5 M150 87.5 C152 86.5 155 86.5 157 87.5 M136 102 C137 103 137.5 104 138 105" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M155 93 L161 101 L155 103" fill="#c281b8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M138 104 C145 107 152 106 158 103 C157 109 152 113 146 112 C141 111 139 108 138 104 Z" fill="#f4f1e8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M140 107 C146 109 152 108 157 105.5" fill="none" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Peaked cap -->
+    <use href="#brd-cap" fill="#b3283f"/>
+    <path d="M118 60 C120 54 124 52 128 52 C130 58 128 64 124 67 C120 66 117 64 118 60 Z" fill="#7a1730"/>
+    <path d="M150 47 C158 48 163 52 165 57 L160 58 C158 54 154 51 150 50 Z" fill="#e2525a"/>
+    <use href="#brd-cap" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M124 64 C140 68 158 67 170 62" fill="none" stroke="#e0b44c" stroke-width="3"/>
+    <!-- Near horn, ear -->
+    <use href="#brd-horn" fill="#5b4a63"/>
+    <g clip-path="url(#brd-cHorn)">
+      <path d="M70 40 L96 40 C90 56 90 72 100 94 L70 94 Z" fill="#3b2f43"/>
+      <path d="M104 42 C116 42 126 48 132 58 L126 60 C122 52 114 48 104 47 Z" fill="#7f6b88"/>
+    </g>
+    <use href="#brd-horn" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M96 48 C100 52 101 56 100 60 M86 58 C90 60 92 64 91 68 M84 74 C88 74 91 76 92 80" fill="none" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M124 86 C116 86 110 88 104 90 C110 96 116 102 124 103 Z" fill="#c281b8" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Plume -->
+    <use href="#brd-plume" fill="#fbf7ea"/>
+    <g clip-path="url(#brd-cPlume)"><path d="M76 40 C92 34 112 40 132 60 L132 70 L76 70 Z" fill="#c9c0a6"/></g>
+    <use href="#brd-plume" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M128 54 C120 40 108 30 90 30" fill="none" stroke="#b3a98c" stroke-width="2"/>
+
+    <!-- Lute -->
+    <g transform="translate(120 182) rotate(-37)" stroke="#1d1b2c">
+      <path d="M83 -5 L98 6 L94 11 L80 4 Z" fill="#8a5a34" stroke-width="2.5"/>
+      <path d="M86 -1 L84 -7 M91 3 L90 -3 M95 6 L96 0" stroke-width="2.5"/>
+      <path d="M22 -5 L84 -4 L84 4 L22 5 Z" fill="#5e3b20" stroke-width="3"/>
+      <use href="#brd-lute" fill="#d39a55"/>
+      <g clip-path="url(#brd-cLute)" stroke="none">
+        <path d="M-40 -30 L-12 -30 C-16 -10 -16 10 -12 30 L-40 30 Z" fill="#9c6630"/>
+        <path d="M-40 12 C-10 22 10 20 30 6 L30 30 L-40 30 Z" fill="#9c6630"/>
+        <path d="M6 -18 C14 -16 20 -12 24 -8 L20 -6 C16 -10 10 -14 4 -15 Z" fill="#f0c27f"/>
+      </g>
+      <use href="#brd-lute" fill="none" stroke-width="3.5"/>
+      <circle cx="4" cy="-1" r="6.5" fill="#3a2418" stroke-width="2.5"/>
+      <rect x="-25" y="-6" width="4" height="12" rx="1" fill="#5e3b20" stroke-width="2"/>
+      <path d="M-21 -3 84 -2.5M-21 0H84M-21 3 84 2.5" stroke="#f4f1e8" stroke-width="1"/>
+    </g>
+    <path d="M172 140 C172 134 180 132 186 135 L188 141 C184 144 176 145 172 140 Z" fill="#c281b8" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Near arm (strumming) -->
+    <use href="#brd-puffNear" fill="#b3283f"/>
+    <g clip-path="url(#brd-cPuffNear)">
+      <path d="M78 120 L94 120 C90 136 92 150 98 166 L78 166 Z" fill="#7a1730"/>
+      <path d="M96 122 C94 134 94 146 98 160 L103 160 C100 146 100 134 101 122 Z" fill="#e0b44c"/>
+      <path d="M106 124 C108 134 108 146 106 158 L110 157 C112 146 112 134 110 124 Z" fill="#f6dc8a"/>
+    </g>
+    <use href="#brd-puffNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M90 156 L106 154 L118 182 L104 188 Z" fill="#b3283f" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M92 158 L98 158 L108 186 L104 188 Z" fill="#7a1730"/>
+    <path d="M100 184 C104 180 114 178 119 182 C121 186 118 190 112 191 C107 192 101 190 100 184 Z" fill="#f4f1e8" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M108 189 C114 186 122 188 124 193 C125 198 120 201 114 200 C110 199 107 195 108 189 Z" fill="#c281b8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M114 192 C117 193 119 195 120 198 M120 91 C116 92 114 94 112 95 M55 170 C54 173 54 176 56 178" fill="none" stroke="#8c5891" stroke-width="2"/>
+  </g>
+</svg>

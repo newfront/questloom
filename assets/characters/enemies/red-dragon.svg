@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Questloom boss: Young Red Dragon (dragon, the Ember Tyrant). Original art, CC BY 4.0. Faces screen-right, feet on y=460. -->
+  <defs>
+    <radialGradient id="drg-ember">
+      <stop offset="0" stop-color="#fff1a8" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#ffb347" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/>
+    </radialGradient>
+    <path id="drg-wingF" d="M380 239 L396 101 L366 29 Q354 57 306 47 Q320 84 270 107 Q324 159 330 249 Z"/>
+    <path id="drg-wingN" d="M334 249 L262 115 L150 39 Q160 81 84 95 Q130 127 62 169 Q137 177 104 237 Q192 226 232 289 Z"/>
+    <path id="drg-tail" d="M220 299 C184 297 152 317 132 351 C114 385 94 417 64 421 C48 423 36 417 32 405 C42 409 54 409 66 403 C92 391 106 365 122 341 C148 305 192 317 230 345 Z"/>
+    <path id="drg-body" d="M200 311 C204 275 232 257 268 255 C306 253 344 249 380 235 C412 223 444 235 456 265 C468 297 462 335 440 361 C420 383 388 393 352 391 C318 389 290 381 264 371 C236 361 210 341 200 311 Z"/>
+    <path id="drg-legH" d="M200 311 C204 275 232 257 268 255 C290 254 310 263 318 283 C326 301 328 325 326 349 L314 363 C298 375 278 381 256 381 C226 379 204 351 200 311 Z"/>
+    <path id="drg-legF" d="M380 235 C412 223 444 235 456 265 C468 297 462 335 440 361 C426 375 408 379 394 373 C378 365 370 343 370 317 C370 289 372 259 380 235 Z"/>
+    <path id="drg-neck" d="M392 241 C420 213 440 189 436 159 C432 129 450 101 482 89 L520 127 C498 139 488 159 494 185 C502 219 490 261 460 299 Z"/>
+    <path id="drg-head" d="M478 95 C488 77 512 67 540 69 C566 71 590 83 608 97 C616 103 616 113 608 117 L578 123 C556 127 532 131 516 139 C500 145 484 137 478 123 C474 113 474 103 478 95 Z"/>
+    <clipPath id="drg-cWingF"><use href="#drg-wingF"/></clipPath>
+    <clipPath id="drg-cWingN"><use href="#drg-wingN"/></clipPath>
+    <clipPath id="drg-cTail"><use href="#drg-tail"/></clipPath>
+    <clipPath id="drg-cBody"><use href="#drg-body"/></clipPath>
+    <clipPath id="drg-cLegH"><use href="#drg-legH"/></clipPath>
+    <clipPath id="drg-cLegF"><use href="#drg-legF"/></clipPath>
+    <clipPath id="drg-cNeck"><use href="#drg-neck"/></clipPath>
+    <clipPath id="drg-cHead"><use href="#drg-head"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Far wing -->
+    <use href="#drg-wingF" fill="#5a101b"/>
+    <g clip-path="url(#drg-cWingF)"><path d="M396 101 L366 29 L306 47 Z" fill="#7e1a26"/></g>
+    <use href="#drg-wingF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <g fill="#7a1420" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M400 99 L392 103 L366 29 Z"/><path d="M398 98 L394 104 L306 47 Z"/><path d="M396 97 L396 105 L270 107 Z"/>
+      <path d="M372 245 L388 239 L402 103 L390 99 Z"/>
+    </g>
+
+    <!-- Near wing -->
+    <use href="#drg-wingN" fill="#7e1a26"/>
+    <g clip-path="url(#drg-cWingN)">
+      <path d="M262 115 L150 39 L84 95 Z" fill="#a32a36"/>
+      <path d="M262 115 L104 237 L232 289 L334 249 Z" fill="#5a101b"/>
+    </g>
+    <use href="#drg-wingN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <g fill="#b3202e" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M265 111 L259 119 L150 39 Z"/><path d="M263 110 L261 120 L84 95 Z"/><path d="M261 110 L263 120 L62 169 Z"/><path d="M259 111 L265 119 L104 237 Z"/>
+      <path d="M316 257 C328 249 340 245 352 243 C336 225 318 205 304 187 C302 177 298 171 292 169 C286 149 280 129 274 109 L254 119 C260 139 266 161 272 181 C268 191 272 199 282 201 C292 221 302 239 316 257 Z" stroke-width="3.5"/>
+    </g>
+    <path d="M262 123 C266 143 272 163 276 181 C276 191 282 199 290 203 C298 221 306 237 318 253" fill="none" stroke="#7a1420" stroke-width="4"/>
+    <path d="M256 115 C250 101 254 89 264 81 C264 93 266 103 272 111 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Tail -->
+    <g fill="#7a1420" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M144 335 L136 311 L158 325 Z"/><path d="M172 315 L168 291 L188 309 Z"/><path d="M118 367 L106 347 L128 355 Z"/>
+    </g>
+    <use href="#drg-tail" fill="#b3202e"/>
+    <g clip-path="url(#drg-cTail)">
+      <path d="M20 411 C60 423 92 403 112 367 C132 329 180 325 236 353 L236 439 L20 439 Z" fill="#7a1420"/>
+    </g>
+    <use href="#drg-tail" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M42 411 C30 417 18 415 12 405 L22 401 C14 391 14 379 20 369 C28 381 38 389 50 393 C46 399 44 405 42 411 Z" fill="#7a1420" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Far legs -->
+    <g fill="#7a1420" stroke="#1d1b2c" stroke-width="4">
+      <path d="M318 359 L356 361 C352 383 344 401 334 415 C338 427 344 439 350 449 L322 455 C318 443 314 431 312 419 C312 401 314 383 318 359 Z"/>
+      <path d="M318 451 C330 443 352 443 364 449 L374 459 L314 459 C314 455 316 453 318 451 Z"/>
+      <path d="M446 335 L478 329 C480 349 480 367 476 383 C484 403 494 423 504 443 L478 449 C470 431 460 413 452 397 C450 377 448 355 446 335 Z"/>
+      <path d="M472 445 C484 439 502 439 514 445 L524 459 L468 459 C468 453 469 449 472 445 Z"/>
+    </g>
+    <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M362 449 C370 447 378 453 380 459 L364 459 Z"/>
+      <path d="M516 447 C524 445 532 451 534 459 L518 459 Z"/>
+    </g>
+
+    <!-- Body -->
+    <use href="#drg-body" fill="#b3202e"/>
+    <g clip-path="url(#drg-cBody)">
+      <path d="M190 239 L262 239 C250 289 262 339 300 399 L190 399 Z" fill="#7a1420"/>
+      <path d="M350 247 C378 241 404 227 430 233 L428 243 C404 237 380 249 352 255 Z" fill="#de4346"/>
+      <path d="M458 299 C460 329 446 353 424 367 C394 387 350 393 310 387 C282 383 256 373 236 359 L246 345 C268 357 296 365 326 367 C368 369 404 359 428 341 C444 329 454 315 458 299 Z" fill="#e89a4a"/>
+      <path d="M280 359 L276 377 M310 365 L308 385 M342 367 L342 389 M374 363 L376 385 M404 353 L408 373 M428 339 L434 357" stroke="#b86d2c" stroke-width="3"/>
+    </g>
+    <use href="#drg-body" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M330 289 Q336 297 342 289 Q348 297 354 289 M340 307 Q346 315 352 307 Q358 315 364 307 M318 273 Q324 281 330 273" fill="none" stroke="#7a1420" stroke-width="2.5"/>
+    <g fill="#7a1420" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M226 269 L226 245 L244 261 Z"/><path d="M262 257 L266 233 L282 253 Z"/><path d="M302 253 L310 229 L322 249 Z"/>
+    </g>
+
+    <!-- Near hind leg: bent shin + hock, haunch over it -->
+    <path d="M266 337 L306 349 C298 371 284 389 266 403 C268 417 274 429 284 439 L250 445 C244 431 236 419 230 407 C228 389 242 365 266 337 Z" fill="#b3202e" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M262 343 L274 345 C262 365 248 385 244 403 C246 417 252 429 258 443 L250 445 C244 431 236 419 230 407 C230 389 244 367 262 343 Z" fill="#7a1420"/>
+    <path d="M236 445 C242 433 262 429 280 431 C294 433 304 439 312 445 L320 459 L232 459 C230 453 232 449 236 445 Z" fill="#b3202e" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M236 445 C240 437 248 433 256 431 L254 457 L234 457 Z" fill="#7a1420"/>
+    <path d="M276 443 L278 455 M292 441 L296 453" stroke="#7a1420" stroke-width="3"/>
+    <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M292 443 C306 437 320 445 326 459 L300 459 C300 453 298 447 292 443 Z"/><path d="M308 437 C322 433 336 443 340 459 L316 459 C316 451 314 443 308 437 Z"/><path d="M278 447 C288 443 298 449 300 459 L284 459 C284 455 282 451 278 447 Z"/>
+    </g>
+    <path d="M234 399 L210 391 L230 417 Z" fill="#7a1420" stroke="#1d1b2c" stroke-width="2.5"/>
+    <use href="#drg-legH" fill="#b3202e"/>
+    <g clip-path="url(#drg-cLegH)">
+      <path d="M196 249 L236 249 C228 299 244 349 276 389 L196 389 Z" fill="#7a1420"/>
+      <path d="M280 259 C302 265 318 283 322 305 L314 307 C308 289 296 275 276 267 Z" fill="#de4346"/>
+    </g>
+    <use href="#drg-legH" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M256 299 Q262 307 268 299 Q274 307 280 299 M250 317 Q256 325 262 317 Q268 325 274 317 Q280 325 286 317" fill="none" stroke="#7a1420" stroke-width="2.5"/>
+
+    <!-- Near foreleg: forearm angled forward, shoulder mass over it -->
+    <path d="M382 335 L428 331 C430 357 432 383 436 405 C438 417 442 427 446 435 L412 441 C408 429 404 417 400 405 C394 383 386 359 382 335 Z" fill="#b3202e" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M384 339 L398 339 C402 365 408 391 416 417 C418 425 420 433 422 439 L412 441 C408 429 404 417 400 405 C394 383 388 361 384 339 Z" fill="#7a1420"/>
+    <path d="M402 435 C412 427 434 425 450 431 C462 435 472 441 478 447 L486 459 L398 459 C396 449 398 441 402 435 Z" fill="#b3202e" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M402 435 C408 431 414 429 420 429 L418 457 L400 457 Z" fill="#7a1420"/>
+    <path d="M442 443 L444 455 M458 441 L462 453" stroke="#7a1420" stroke-width="3"/>
+    <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M458 443 C472 437 486 445 492 459 L466 459 C466 453 464 447 458 443 Z"/><path d="M474 437 C488 433 502 443 506 459 L482 459 C482 451 480 443 474 437 Z"/><path d="M444 447 C454 443 464 449 466 459 L450 459 C450 455 448 451 444 447 Z"/>
+    </g>
+    <path d="M384 355 L360 365 L388 375 Z" fill="#7a1420" stroke="#1d1b2c" stroke-width="2.5"/>
+    <use href="#drg-legF" fill="#b3202e"/>
+    <g clip-path="url(#drg-cLegF)">
+      <path d="M360 229 L392 229 C386 289 396 339 420 389 L360 389 Z" fill="#7a1420"/>
+      <path d="M432 245 C446 255 456 271 458 291 L450 293 C448 275 440 261 428 253 Z" fill="#de4346"/>
+    </g>
+    <use href="#drg-legF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Neck -->
+    <use href="#drg-neck" fill="#b3202e"/>
+    <g clip-path="url(#drg-cNeck)">
+      <path d="M380 249 C412 219 430 189 426 157 C422 127 440 103 466 91 L380 91 Z" fill="#7a1420"/>
+      <path d="M520 127 C498 139 488 159 494 185 C502 219 490 261 460 299 L440 289 C468 257 480 221 474 187 C470 159 484 135 506 119 Z" fill="#e89a4a"/>
+      <path d="M480 149 L500 155 M476 171 L496 175 M478 195 L498 197 M478 219 L498 225 M470 243 L490 251 M458 265 L476 277" stroke="#b86d2c" stroke-width="3"/>
+      <path d="M500 139 C490 149 484 161 486 177" fill="none" stroke="#f6c27a" stroke-width="4"/>
+    </g>
+    <use href="#drg-neck" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M444 199 Q450 207 456 199 Q462 207 468 199 M440 225 Q446 233 452 225 Q458 233 464 225 M452 167 Q458 175 464 167" fill="none" stroke="#7a1420" stroke-width="2.5"/>
+    <g fill="#7a1420" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M400 233 L384 217 L406 217 Z"/><path d="M424 203 L406 193 L428 187 Z"/><path d="M434 167 L414 159 L434 149 Z"/><path d="M442 127 L426 115 L448 111 Z"/>
+    </g>
+
+    <!-- Horns -->
+    <path d="M498 83 C484 65 464 47 436 33 C450 55 466 75 486 95 Z" fill="#b3a98c" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M488 93 C470 79 450 67 420 59 C438 79 456 95 478 109 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M478 103 C462 93 446 85 430 69" fill="none" stroke="#b3a98c" stroke-width="2.5"/>
+
+    <!-- Open jaw + ember glow -->
+    <circle cx="566" cy="139" r="40" fill="url(#drg-ember)"/>
+    <path d="M512 135 C540 131 570 125 604 115 L604 135 C576 145 544 149 514 149 Z" fill="#5a101b"/>
+    <path d="M550 135 C566 133 584 129 598 125 L598 133 C582 139 566 141 552 141 Z" fill="#ffb347" fill-opacity="0.8"/>
+    <path d="M500 139 C530 141 566 141 600 133 C608 135 610 143 604 147 C582 157 546 163 518 161 C504 159 494 149 500 139 Z" fill="#b3202e" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M502 153 C530 159 566 157 600 147 L604 147 C582 157 546 163 518 161 C510 159 504 157 502 153 Z" fill="#7a1420"/>
+    <path d="M532 141 L536 131 L540 141 ZM552 140 L557 129 L561 139 ZM572 138 L577 127 L581 137 ZM590 135 L594 126 L597 134 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Head -->
+    <use href="#drg-head" fill="#b3202e"/>
+    <g clip-path="url(#drg-cHead)">
+      <path d="M470 89 L496 89 C492 111 498 129 516 145 L470 145 Z" fill="#7a1420"/>
+      <path d="M540 71 C566 75 588 87 606 99 L600 105 C584 93 562 83 538 79 Z" fill="#de4346"/>
+    </g>
+    <use href="#drg-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M524 121 L528 131 L532 121 ZM544 119 L548 130 L552 118 ZM564 117 L568 127 L572 116 ZM584 115 L588 124 L591 114 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+    <!-- brow ridge, eye, nostril -->
+    <path d="M510 89 C522 79 544 79 560 87 L552 95 C540 91 526 91 514 97 Z" fill="#7a1420" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M520 101 C528 95 540 95 548 101 C542 107 528 109 520 101 Z" fill="#ffd84a" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M535 96 L533 106" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M596 103 C600 99 606 101 606 105" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M482 121 L456 131 L476 135 L462 147 L488 139 Z" fill="#7a1420" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Smoke curl + embers -->
+    <path d="M602 99 C610 85 600 75 606 63 C612 51 628 53 628 65 C628 75 616 75 616 67 C612 75 622 85 614 97 Z" fill="#8a8494" fill-opacity="0.55"/>
+    <g fill="#ffb347"><circle cx="612" cy="131" r="2.5"/><circle cx="620" cy="119" r="2"/><circle cx="606" cy="145" r="1.6"/></g>
+  </g>
+</svg>

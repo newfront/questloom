@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Fenwick Quillsby, gnome Wizard (the Scholar). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="wiz-star" d="M0 -6 L1.5 -2.1 L5.7 -1.9 L2.5 0.8 L3.5 4.9 L0 2.6 L-3.5 4.9 L-2.5 0.8 L-5.7 -1.9 L-1.5 -2.1 Z"/>
+    <path id="wiz-robe" d="M118 184 C108 186 102 192 100 204 C96 230 90 260 84 286 C94 292 106 292 116 288 C128 293 142 293 152 288 C160 292 170 291 176 286 C172 262 166 232 162 206 C160 194 154 186 144 184 Z"/>
+    <path id="wiz-hat" d="M102 146 C104 122 110 100 116 80 C106 78 94 84 84 92 L72 100 C76 84 88 64 106 54 C120 46 136 48 141 62 C149 86 158 116 166 144 Z"/>
+    <path id="wiz-brim" d="M88 154 C100 142 120 136 136 136 C154 136 170 138 180 145 C182 149 179 153 174 152 C160 148 146 146 136 146 C120 146 104 150 94 157 C89 160 85 158 88 154 Z"/>
+    <path id="wiz-head" d="M108 156 C106 139 118 128 134 128 C150 128 162 137 164 151 C166 164 166 178 162 186 C158 193 148 197 136 195 C122 193 111 183 108 168 Z"/>
+    <path id="wiz-stache" d="M164 178 C158 175 150 176 144 179 C140 181 135 181 132 176 C129 183 134 190 142 190 C150 190 158 186 164 183 C168 186 174 187 179 184 C183 181 185 177 183 172 C180 177 176 178 172 177 C169 176 166 176 164 178 Z"/>
+    <path id="wiz-arm" d="M106 192 C98 194 92 202 91 214 L92 238 C98 243 109 243 115 237 L117 210 C116 200 112 194 106 192 Z"/>
+    <path id="wiz-fore" d="M94 244 C86 234 80 220 76 205 C84 199 96 198 104 202 C106 214 108 226 112 238 C106 244 100 246 94 244 Z"/>
+    <path id="wiz-sleeveFar" d="M150 198 C160 196 170 200 178 205 L190 201 C194 211 194 225 188 235 C178 237 168 233 161 227 C155 220 151 210 150 198 Z"/>
+    <path id="wiz-staff" d="M188 298 C187 260 189 220 188 180 C187 150 190 120 188 92 L196 92 C197 120 194 150 196 180 C197 220 195 260 198 298 Z"/>
+    <path id="wiz-crystal" d="M191 40 L202 61 L192 83 L181 61 Z"/>
+    <clipPath id="wiz-cRobe"><use href="#wiz-robe"/></clipPath>
+    <clipPath id="wiz-cHat"><use href="#wiz-hat"/></clipPath>
+    <clipPath id="wiz-cBrim"><use href="#wiz-brim"/></clipPath>
+    <clipPath id="wiz-cHead"><use href="#wiz-head"/></clipPath>
+    <clipPath id="wiz-cStache"><use href="#wiz-stache"/></clipPath>
+    <clipPath id="wiz-cArm"><use href="#wiz-arm"/></clipPath>
+    <clipPath id="wiz-cFore"><use href="#wiz-fore"/></clipPath>
+    <clipPath id="wiz-cSleeveFar"><use href="#wiz-sleeveFar"/></clipPath>
+    <clipPath id="wiz-cStaff"><use href="#wiz-staff"/></clipPath>
+    <clipPath id="wiz-cCrystal"><use href="#wiz-crystal"/></clipPath>
+    <radialGradient id="wiz-glow">
+      <stop offset="0" stop-color="#7cf0ff" stop-opacity="0.8"/>
+      <stop offset="0.45" stop-color="#7cf0ff" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7cf0ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Curl-toed shoes -->
+    <path d="M138 284 L158 283 C168 285 174 289 180 287 C184 283 189 285 187 290 C186 296 182 299 175 299 L138 299 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M144 294 L174 294" stroke="#55351e" stroke-width="3"/>
+    <path d="M118 284 L98 284 C90 286 84 289 78 287 C74 283 69 286 71 291 C72 296 76 299 83 299 L120 299 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M84 294 L114 294" stroke="#55351e" stroke-width="3"/>
+
+    <!-- Robe -->
+    <use href="#wiz-robe" fill="#33378f"/>
+    <g clip-path="url(#wiz-cRobe)">
+      <path d="M80 180 L114 180 C110 220 112 260 118 296 L80 296 Z" fill="#22225f"/>
+      <path d="M134 246 C138 262 138 278 136 296 L130 296 C132 280 132 262 128 246 Z" fill="#22225f"/>
+      <path d="M100 236 L170 236 L170 246 C150 250 120 250 100 246 Z" fill="#22225f"/>
+      <path d="M156 196 C160 222 166 254 172 288 L180 288 L180 196 Z" fill="#5059c4"/>
+      <path d="M80 280 C110 287 150 287 180 280 L180 300 L80 300 Z" fill="#e0b44c"/>
+      <path d="M80 280 C96 284 108 286 118 287 L118 300 L80 300 Z" fill="#a87d2a"/>
+    </g>
+    <use href="#wiz-robe" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#wiz-star" transform="translate(106 262) rotate(-12)" fill="#a87d2a"/>
+    <use href="#wiz-star" transform="translate(150 266) rotate(10)" fill="#e0b44c"/>
+    <use href="#wiz-star" transform="translate(134 210) scale(0.8)" fill="#e0b44c"/>
+    <use href="#wiz-star" transform="translate(160 254) scale(0.75) rotate(20)" fill="#f6dc8a"/>
+
+    <!-- Sash -->
+    <path d="M99 224 C120 231 146 231 165 223 L166 235 C146 243 120 243 98 236 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M100 230 C110 234 118 236 124 236 L124 241 C116 240 108 238 100 235 Z" fill="#a87d2a"/>
+    <path d="M140 230 C148 230 156 228 162 226" fill="none" stroke="#f6dc8a" stroke-width="2.5"/>
+
+    <!-- Spellbook hanging from the sash -->
+    <path d="M127 238 L128 247" stroke="#55351e" stroke-width="3"/>
+    <g transform="rotate(-6 128 260)">
+      <rect x="115" y="247" width="27" height="26" rx="3" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+      <rect x="115" y="247" width="7" height="26" rx="2" fill="#55351e" stroke="#1d1b2c" stroke-width="2.5"/>
+      <path d="M140 251 L144 251 L144 269 L140 269" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5"/>
+      <use href="#wiz-star" transform="translate(132 260) scale(0.8)" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.6"/>
+    </g>
+
+    <!-- Far sleeve reaching to the staff -->
+    <use href="#wiz-sleeveFar" fill="#33378f"/>
+    <g clip-path="url(#wiz-cSleeveFar)">
+      <path d="M148 214 C160 226 176 232 196 230 L196 240 L148 240 Z" fill="#22225f"/>
+      <path d="M184 198 L196 198 L196 240 L184 240 Z" fill="#e0b44c"/>
+    </g>
+    <use href="#wiz-sleeveFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- White hair tufts behind the ear -->
+    <path d="M116 146 C104 144 95 150 96 158 C91 164 94 172 100 174 C102 180 109 183 114 179 L120 160 Z" fill="#eeebf2" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M100 164 C103 166 106 166 109 165 M104 174 C107 175 110 174 112 172" fill="none" stroke="#b7b2c8" stroke-width="2.5"/>
+
+    <!-- Head -->
+    <use href="#wiz-head" fill="#d9a37a"/>
+    <g clip-path="url(#wiz-cHead)">
+      <path d="M100 126 L122 126 C118 146 120 170 128 194 L100 194 Z" fill="#a8754f"/>
+      <path d="M100 126 L170 126 L170 154 C150 153 130 155 100 160 Z" fill="#a8754f"/>
+    </g>
+    <use href="#wiz-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Ear -->
+    <path d="M119 155 C112 146 101 146 102 156 C103 165 110 171 119 168 Z" fill="#d9a37a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M114 154 C108 154 107 161 112 164" fill="none" stroke="#a8754f" stroke-width="2"/>
+    <!-- Rosy cheek -->
+    <ellipse cx="146" cy="172" rx="6.5" ry="4" fill="#e0786a" opacity="0.75"/>
+    <!-- Eyes -->
+    <ellipse cx="144" cy="160" rx="3.6" ry="4.5" fill="#1d1b2c"/>
+    <ellipse cx="159.5" cy="159" rx="2.6" ry="4" fill="#1d1b2c"/>
+    <circle cx="145.3" cy="158.4" r="1.4" fill="#f4f1e8"/>
+    <circle cx="160.3" cy="157.6" r="1" fill="#f4f1e8"/>
+    <!-- Big round nose -->
+    <circle cx="166" cy="170" r="8.5" fill="#d9a37a"/>
+    <path d="M158.5 172 C160 178 166 180 171 177 C166 178 161 176 158.5 172 Z" fill="#a8754f"/>
+    <circle cx="167" cy="171" r="5" fill="#e0786a" opacity="0.35"/>
+    <circle cx="168.5" cy="166.5" r="2" fill="#efc29c"/>
+    <circle cx="166" cy="170" r="8.5" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Spectacles -->
+    <circle cx="144" cy="160" r="7" fill="#dff3f7" opacity="0.3"/>
+    <ellipse cx="159.5" cy="159" rx="4.5" ry="6.5" fill="#dff3f7" opacity="0.3"/>
+    <path d="M137 159 L121 157 M151 159 C152.5 157 153.5 157 155 158.5" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="144" cy="160" r="7" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <ellipse cx="159.5" cy="159" rx="4.5" ry="6.5" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M146 155 C148 156 149 157 149.5 159 M161 155 C162 156 162.5 157 162.5 158" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    <!-- Mustache and smile -->
+    <path d="M146 186 C148 194 158 196 164 186 Z" fill="#5a2430" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M151 192 C154 189 158 189 160 191 C157 194 153 194 151 192 Z" fill="#e0786a"/>
+    <use href="#wiz-stache" fill="#eeebf2"/>
+    <g clip-path="url(#wiz-cStache)"><path d="M126 182 C140 186 152 186 166 180 L166 196 L126 196 Z" fill="#b7b2c8"/></g>
+    <use href="#wiz-stache" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Hat -->
+    <use href="#wiz-hat" fill="#33378f"/>
+    <g clip-path="url(#wiz-cHat)">
+      <path d="M60 40 L118 40 C116 66 118 104 124 150 L60 150 Z" fill="#22225f"/>
+      <path d="M68 100 C80 86 98 78 118 78 L118 90 C100 90 84 96 70 104 Z" fill="#1a1a4a"/>
+      <path d="M134 52 C142 60 150 92 168 146 L176 146 L176 52 Z" fill="#5059c4"/>
+      <path d="M96 128 C120 123 146 121 170 125 L170 137 C146 134 120 135 96 141 Z" fill="#e0b44c"/>
+      <path d="M96 128 C106 126 114 125 122 124 L122 136 C114 137 106 138 96 141 Z" fill="#a87d2a"/>
+    </g>
+    <use href="#wiz-hat" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#wiz-star" transform="translate(130 100) rotate(8)" fill="#e0b44c"/>
+    <use href="#wiz-star" transform="translate(104 70) scale(0.8) rotate(-15)" fill="#e0b44c"/>
+    <use href="#wiz-star" transform="translate(147 118) scale(0.65)" fill="#f6dc8a"/>
+    <use href="#wiz-star" transform="translate(71 102) scale(1.4) rotate(-20)" fill="#e0b44c" stroke="#1d1b2c" stroke-width="1.8"/>
+    <!-- Brim -->
+    <use href="#wiz-brim" fill="#33378f"/>
+    <g clip-path="url(#wiz-cBrim)">
+      <path d="M80 140 L120 140 L120 162 L80 162 Z" fill="#22225f"/>
+      <path d="M90 150 C110 144 150 142 182 149 L182 156 L90 156 Z" fill="#22225f"/>
+      <path d="M140 134 C156 135 170 138 182 144 L182 140 L140 130 Z" fill="#5059c4"/>
+    </g>
+    <use href="#wiz-brim" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Bushy raised eyebrows -->
+    <path d="M135 153 C133 148 137 144 141 146 C143 142 149 142 151 146 C155 145 158 149 155 152 C150 151 142 152 135 153 Z" fill="#eeebf2" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M157 151 C156 147 160 144 163 147 C166 146 169 149 167 152 C164 151 160 151 157 151 Z" fill="#eeebf2" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Staff with glowing crystal -->
+    <circle cx="191.5" cy="61" r="30" fill="url(#wiz-glow)"/>
+    <use href="#wiz-staff" fill="#8a5a34"/>
+    <g clip-path="url(#wiz-cStaff)">
+      <path d="M180 90 L191 90 L191 300 L180 300 Z" fill="#5e3b20"/>
+      <path d="M194 100 L198 100 L198 170 L194 170 Z" fill="#b07a4a"/>
+    </g>
+    <use href="#wiz-staff" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M188 150 C191 148 193 150 191 153 M190 250 C193 248 195 251 192 253" fill="none" stroke="#5e3b20" stroke-width="2.5"/>
+    <use href="#wiz-crystal" fill="#5ad8ea"/>
+    <g clip-path="url(#wiz-cCrystal)">
+      <path d="M180 40 L191 40 L192 84 L180 84 Z" fill="#2b9cc0"/>
+      <path d="M192 44 L200 60 L196 61 L191 48 Z" fill="#d4fbff"/>
+    </g>
+    <use href="#wiz-crystal" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M190 96 C178 92 172 80 176 66 C178 63 181 64 181 67 C180 77 184 85 193 89 Z" fill="#8a5a34" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M193 96 C204 90 207 78 202 66 C200 63 197 64 198 67 C201 77 197 85 189 89 Z" fill="#8a5a34" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Far hand gripping the staff -->
+    <path d="M186 202 C186 196 200 196 201 202 L201 214 C196 219 190 219 186 214 Z" fill="#d9a37a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M189 207 L199 207 M189 212 L198 212" stroke="#a8754f" stroke-width="2"/>
+
+    <!-- Near arm, finger raised: "Aha!" -->
+    <use href="#wiz-arm" fill="#33378f"/>
+    <g clip-path="url(#wiz-cArm)"><path d="M88 190 L100 190 L100 246 L88 246 Z" fill="#22225f"/></g>
+    <use href="#wiz-arm" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M83 203 C81 196 82 190 87 188 L87 176 C87 171 93 171 93 176 L93 189 C97 190 100 195 99 202 Z" fill="#d9a37a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M88 196 C92 194 96 196 97 199" fill="none" stroke="#a8754f" stroke-width="2"/>
+    <use href="#wiz-fore" fill="#33378f"/>
+    <g clip-path="url(#wiz-cFore)">
+      <path d="M70 200 L88 200 C88 220 92 236 100 250 L70 250 Z" fill="#22225f"/>
+      <path d="M70 196 L110 196 L110 207 C96 203 84 204 70 210 Z" fill="#e0b44c"/>
+    </g>
+    <use href="#wiz-fore" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M92 226 C96 232 100 236 104 238" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <!-- Sparkle at the fingertip -->
+    <path d="M78 159 L80 165 L86 167 L80 169 L78 175 L76 169 L70 167 L76 165 Z" fill="#f6dc8a" stroke="#1d1b2c" stroke-width="2"/>
+  </g>
+</svg>
