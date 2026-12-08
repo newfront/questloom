@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "@neon/realtime": "0.2.3",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "3.12.1",
     "pg": "^8.23.1",
     "phaser": "4.2.1"

@@ -1,7 +1,21 @@
 import "./styles.css";
+import { inject } from "@vercel/analytics";
 import { detectRuntime } from "./runtime";
 import { button, h, mount } from "./ui/dom";
 import { showGallery } from "./ui/gallery";
+
+// Vercel Web Analytics. Questloom isn't a React app, so this is the framework-agnostic inject()
+// rather than <Analytics /> from @vercel/analytics/react; it records the same page views. Table
+// and campaign codes are invitations, so they're blanked before anything leaves the browser.
+inject({
+  mode: import.meta.env.DEV ? "development" : "production",
+  beforeSend(event) {
+    const url = new URL(event.url);
+    for (const key of ["join", "share"])
+      if (url.searchParams.has(key)) url.searchParams.set(key, "");
+    return { ...event, url: url.toString() };
+  },
+});
 
 const root = document.getElementById("app");
 const params = new URLSearchParams(location.search);
