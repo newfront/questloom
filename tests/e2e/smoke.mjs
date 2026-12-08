@@ -124,8 +124,9 @@ async function main() {
   const watch = (page, who) => {
     page.on("pageerror", (e) => errors.push(`${who}: ${e.message}`));
     page.on("console", (m) => {
-      // The static host has no Questloom server, so the /api/health probe 404s by design.
-      if (m.type() === "error" && !/404|Failed to load resource/.test(m.text()))
+      // The static host has no Questloom server, so the /api/health probe 404s by design, and
+      // only Vercel deployments serve the Web Analytics script (/_vercel/insights/script.js).
+      if (m.type() === "error" && !/404|Failed to load resource|_vercel\/insights/.test(m.text()))
         errors.push(`${who}: ${m.text()}`);
     });
   };

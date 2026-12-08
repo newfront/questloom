@@ -87,6 +87,11 @@ the game from (the Vercel domain, `http://localhost:5174`, …) in the Realtime 
 to Neon's `us-east-1`), set the variables above for Production, and add the deployment's domain to
 the Realtime allowed origins.
 
+**Analytics:** `src/main.ts` loads Vercel Web Analytics (page views only). Turn it on in the
+project's Analytics tab; until then, and on other hosts, the script just fails to load. Table and
+campaign codes are blanked from the URLs it records, and in `npm run dev` it only logs to the
+console.
+
 ## How a session plays
 
 Campaign Designer (lobby) → weaving → briefing → scenes → epilogue.
