@@ -1,2 +1,168 @@
-# questloom
-This is a DnD-like game generator for LLM driven gaming
+# Questloom
+
+A DnD-like game generator for LLM-driven gaming. Roll a world, a dimension and a villain, and
+Questloom weaves a fantasy campaign (5E compatible) that you play together. One shared screen runs
+the 2.5D Phaser game, and everyone's phone or laptop is a controller.
+
+Code decides the structure: scenes, XP-budgeted encounters, clues and names. An LLM writes only
+the prose, which is validated and repaired against that structure. An offline storyteller is the
+fallback, so the game always works.
+
+## Quick start
+
+```sh
+npm install
+cp .env.example .env.local   # local multiplayer: set QUESTLOOM_DB_PASSWORD (any value) in it
+npm run db:up                # Postgres 18 in Docker
+npm run dev                  # then open http://localhost:5173/?host
+```
+
+Without Docker, skip the middle two lines: everything works, but tables only connect tabs of the
+same browser. Credentials live only in git-ignored `.env*` files; the tests make their own
+throwaway database with a random password.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server with hot reload, plus the game server's `/api` |
+| `npm run dev:neon` | The same, with rooms on Neon Postgres and Neon Realtime (`.env.neon.local`) |
+| `npm run db:up` / `db:down` | Start or stop local Postgres 18 (`compose.yaml`, port 54318) |
+| `npm run build` | Static site in `dist/`; uses relative URLs, so any static host or sub-folder works |
+| `npm test` | Rules, campaign, protocol, skill and game-server tests (seconds; Docker for the last) |
+| `npm run test:e2e` | Builds, then plays a whole campaign in headless Chrome: host plus phone (about 2 min) |
+| `npm run test:e2e:online` | The same through the game server, the phone in its own browser profile (Docker) |
+| `npm run test:e2e:neon` | The same on Neon Postgres and Neon Realtime (`.env.neon.local`) |
+| `npm run typecheck` | TypeScript check |
+
+URL parameters: `?host`, `?join=CODE` (join as a player), `?share=SHARE` (load a campaign), and
+`?speed=2` (animation speed, 0.5–6).
+
+## Where it runs
+
+| Runtime | Story writer | Multiplayer rooms | Voice |
+|---|---|---|---|
+| Any static host (`dist/`) | Offline storyteller | Same browser only (BroadcastChannel) | Browser speech |
+| Vercel, or `npm run dev` / `preview` | Offline storyteller | Game server: Postgres, with Neon Realtime when configured | Browser speech |
+| claude.ai artifact | Claude, on the viewer's account | claude.ai rooms | Claude voice |
+
+The page detects its runtime at load (`src/runtime.ts`) by asking `GET /api/health`. Remote play
+needs the game server, so deploy to Vercel (below) and share that URL.
+
+## Multiplayer server
+
+The game server is two Vercel functions (`api/health.ts`, `api/room.ts`) around one handler
+(`server/api.ts`); `npm run dev` serves the same handler through a Vite plugin. Room state is one
+Postgres table, `questloom_room_peers`, created on first use: a row per peer holding its latest
+presence JSON.
+
+- **Writes:** each browser saves its presence with `POST /api/room`, one request in flight at a
+  time, plus a heartbeat every 20 s. A peer quiet for 90 s is dropped, and closing the tab drops it
+  at once.
+- **Reads:** with Neon Realtime, each browser subscribes to its room's rows
+  (`select peer, presence … where room = $1`). The server seals that query into a 60-second
+  capability, and the browser renews it 10 s before it expires. Without Realtime, or whenever
+  Realtime has not been live for 8 s, the browser polls `/api/room` instead (every 0.7 s), and
+  retries Realtime with backoff.
+- **Trust:** the table code is the invitation. The server hands each peer a random ID and an HMAC
+  token, so nobody can write another peer's presence (the host's view included). Sealed queries
+  cover only their own room, the Realtime secret never leaves the server, and Realtime only
+  accepts browsers from its allowed origins. There is no rate limiting yet.
+
+Configuration is environment variables only (`.env.example`), so a release can point at any Neon
+project:
+
+| Variable | |
+|---|---|
+| `DATABASE_URL` | Postgres for rooms: local Docker, or Neon's pooled connection string |
+| `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET` | Push updates through Neon Realtime (same Neon branch) |
+| `NEON_REALTIME_DB` | Optional: database named in sealed queries (default: from `DATABASE_URL`) |
+| `QUESTLOOM_ROOM_SECRET` | Optional: signs peer tokens (default: derived from the secrets above) |
+
+**Neon:** Realtime (beta, free during the beta) needs Postgres 18 in `aws-us-east-1`, `us-east-2`,
+`eu-central-1` or `ap-southeast-1`. Enabling it permanently turns on logical replication for the
+project, so use a project of its own. Then `npx neon@latest env pull --service postgres --service
+realtime --file .env.neon.local` writes the three variables. List every origin that browsers load
+the game from (the Vercel domain, `http://localhost:5174`, …) in the Realtime allowed origins.
+
+**Vercel:** import the repository (the Vite preset; `vercel.json` pins functions to `iad1`, next
+to Neon's `us-east-1`), set the variables above for Production, and add the deployment's domain to
+the Realtime allowed origins.
+
+## How a session plays
+
+Campaign Designer (lobby) → weaving → briefing → scenes → epilogue.
+
+- **Scenes:** players vote on an approach, then the best-suited hero rolls a skill check. The d20
+  rolls on the big screen, and the result (on the TV and the phones) appears when it lands.
+  Failures tick the doom clock; successes find clues.
+- **Fights:** turn-based. Heroes plan, then each side resolves; enemy intents are shown before you
+  commit. While you pick a target, the valid ones glow (hover one to single it out), and every
+  attack roll and save shows its d20.
+- **The boss:** sized to the party, with phases, legendary actions and summons. At 3 doom the
+  villain gains a minion; at full doom the villain ambushes you. Find two of the three lair clues
+  and you ambush the villain instead.
+
+Heroes nobody claims are played from the host screen, or by autopilot.
+
+## Layout
+
+```
+api/           Vercel functions: /api/health, /api/room
+server/        the game server: HTTP API, Postgres room store, Neon Realtime sealing, Vite plugin
+src/core/      deterministic engine, no browser APIs (runs in Node tests)
+  campaign/    seed → blueprint → storyline (offline grammar, schema, digest, validator)
+  rules/       SRD 5.2.1 dice, checks, statuses, encounter budgets, CombatEngine
+  data/        classes, species, heroes, monsters, bosses, factions, worlds, dimensions, story
+  ai/          LLM providers, the weaver (prompting + repair), bundled skills
+src/session/   HostSession (game state machine), HostView builder, TableHost (players)
+src/net/       Room interface + transports (game server, BroadcastChannel, claude.ai), wire protocol
+src/game/      Phaser 4: StageScene, actors, backdrops, atmosphere
+src/ui/        host screen, phone controller, gallery (DOM)
+skills/        campaign-weaver and table-narrator prompts (Agent Skills format)
+assets/        character SVGs
+tests/         Vitest suites, plus e2e/smoke.mjs and e2e/online.mjs
+docs/          recovery notes
+```
+
+## Multiplayer protocol
+
+The host is authoritative, and sync works through presence. The host publishes
+`{ h: HostView }`, a compact snapshot capped at about 3.9 KB. Each phone publishes
+`{ p: PlayerPresence }`: name, hero claim, ready flag, vote, and sequence-numbered commands. Any
+backend that implements `Room` (`src/net/room.ts`) can carry a game.
+`tests/helpers/memory-room.ts` is a reference implementation, and `tests/protocol.test.ts`
+exercises the whole flow against it. The game server's transport is `src/net/api-room.ts`;
+`tests/api-room.test.ts` runs it against the real handler and Postgres.
+
+## Balance
+
+Campaign win rates in simulation: 100 campaigns per cell, autopilot heroes, the first approach in
+every scene.
+
+| Heroes | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|
+| 2 | 76% | 59% | 68% | 81% | 85% |
+| 3 | 76% | 68% | 85% | 73% | 71% |
+| 4 | 73% | 85% | 85% | 77% | 83% |
+| 5 | 88% | 97% | 90% | 97% | 95% |
+
+The target is about 3 in 4 for every party size. XP budgets alone made small parties far too
+hard: 2 heroes won 12–28% and 3 heroes 38–67%. Swarms like goblins focus-fire, and bosses keep
+their full minions, summons and legendary actions. Parties of two or three now get smaller
+encounter budgets, one boss minion, fewer summons and, for two heroes, a legendary action about
+every other round. These are the `PARTY_SIZE_FACTOR` tables in `src/core/rules/scaling.ts`.
+Four or more heroes play exactly as before; five is the easy end.
+
+## Roadmap
+
+1. **Claude outside claude.ai:** a `POST /api/llm` function holding the API key, next to the
+   room functions; the contract is in `src/core/ai/providers.ts`.
+2. **Remote-play view:** stream the host screen over the call, or give each player a spectator
+   stage.
+3. **Rate limits and reconnects:** per-IP limits on `/api/room` (Vercel Firewall), and keeping a
+   phone's hero across a page reload.
+4. **Phaser-first game:** real scenes, in-canvas combat UI, keyboard and gamepad input, audio.
+
+## License
+
+Code: Apache-2.0 (`LICENSE`). Content attributions (SRD 5.2.1, monster tables, art, Phaser):
+`NOTICE.md`. Questloom is not affiliated with or endorsed by Wizards of the Coast.

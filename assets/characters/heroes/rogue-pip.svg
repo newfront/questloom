@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Pip Thistlewood, halfling Rogue (the Roguish Charmer). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="rog-cloak" d="M122 186 C104 192 88 206 74 228 C80 236 88 238 96 232 C94 242 100 248 110 246 L128 204 Z"/>
+    <path id="rog-legFar" d="M136 236 L154 234 C164 242 172 250 176 260 C176 270 174 278 172 286 L158 286 C160 278 162 272 160 266 C152 258 142 252 136 246 Z"/>
+    <path id="rog-legNear" d="M116 236 L134 238 C132 250 126 262 120 270 C116 278 110 284 106 290 L92 288 C96 280 100 272 104 266 C108 256 112 246 116 236 Z"/>
+    <path id="rog-torso" d="M118 192 C128 184 154 184 164 192 C166 210 162 228 154 244 L114 244 C110 228 112 208 118 192 Z"/>
+    <path id="rog-head" d="M117 156 C116 140 127 132 140 132 C154 132 163 142 163 156 C163 166 160 174 154 178 C149 182 141 183 134 181 C125 179 119 171 117 164 Z"/>
+    <path id="rog-hair" d="M118 174 C110 170 108 160 112 152 C106 146 108 136 116 134 C117 128 126 125 132 128 C137 123 146 123 150 128 C156 125 165 130 164 137 C170 140 168 150 162 150 C160 146 156 144 152 145 C150 150 144 150 142 146 C138 150 132 150 130 146 C128 152 126 160 126 168 C124 172 121 174 118 174 Z"/>
+    <path id="rog-hood" d="M106 196 C98 186 100 172 110 167 C117 164 124 168 128 175 C136 181 150 183 164 179 C170 183 170 192 164 196 C148 202 124 202 106 196 Z"/>
+    <clipPath id="rog-cCloak"><use href="#rog-cloak"/></clipPath>
+    <clipPath id="rog-cLegFar"><use href="#rog-legFar"/></clipPath>
+    <clipPath id="rog-cLegNear"><use href="#rog-legNear"/></clipPath>
+    <clipPath id="rog-cTorso"><use href="#rog-torso"/></clipPath>
+    <clipPath id="rog-cHead"><use href="#rog-head"/></clipPath>
+    <clipPath id="rog-cHair"><use href="#rog-hair"/></clipPath>
+    <clipPath id="rog-cHood"><use href="#rog-hood"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Short cloak (behind), swept back -->
+    <use href="#rog-cloak" fill="#7a8a3c"/>
+    <g clip-path="url(#rog-cCloak)" fill="#4f6230">
+      <path d="M66 220 L104 196 L106 214 L70 250 Z"/>
+      <path d="M112 200 L128 200 L118 250 L104 250 Z" opacity=".6"/>
+    </g>
+    <use href="#rog-cloak" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Far arm thrust forward -->
+    <path d="M156 192 C164 190 172 196 180 204 L172 216 C166 212 160 208 154 206 Z" fill="#5a4540" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M172 200 L192 194 L196 208 L178 214 Z" fill="#d9a37a" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M174 203 L182 201 L184 210 L178 212 Z" fill="#7a4e2d"/>
+
+    <!-- Far leg (forward) -->
+    <use href="#rog-legFar" fill="#3a3350"/>
+    <g clip-path="url(#rog-cLegFar)" fill="#252036"><path d="M134 244 L150 236 L164 290 L156 290 Z"/></g>
+    <use href="#rog-legFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M156 280 L174 280 C183 285 190 291 192 299 L156 299 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M158 286 L174 286" stroke="#55351e" stroke-width="3"/>
+
+    <!-- Near leg (back) -->
+    <use href="#rog-legNear" fill="#3a3350"/>
+    <g clip-path="url(#rog-cLegNear)" fill="#252036"><path d="M112 236 L122 238 L100 292 L90 290 Z"/></g>
+    <use href="#rog-legNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M91 283 L108 285 L110 299 L74 299 C74 292 81 286 91 283 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M92 289 L108 290" stroke="#55351e" stroke-width="3"/>
+
+    <!-- Leather jerkin -->
+    <use href="#rog-torso" fill="#5a4540"/>
+    <g clip-path="url(#rog-cTorso)">
+      <path d="M108 186 L128 186 L124 248 L108 248 Z" fill="#3c2c2a"/>
+      <path d="M150 188 C158 190 162 196 164 204 L159 205 C158 199 155 194 149 192 Z" fill="#7a5f55"/>
+    </g>
+    <use href="#rog-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M142 192 L140 228" fill="none" stroke="#3c2c2a" stroke-width="2.5" stroke-dasharray="3 4"/>
+    <!-- Belt with pouches -->
+    <path d="M113 230 C126 235 144 235 157 229 L156 240 C144 245 126 245 112 241 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+    <rect x="137" y="231" width="9" height="9" rx="1.5" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M110 238 L124 241 L123 254 C119 256 113 255 109 252 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M110 242 L124 245" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M149 239 L159 236 L161 248 C157 250 152 250 149 248 Z" fill="#9c6a40" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Bandolier of throwing knives -->
+    <path d="M120 194 L158 232" stroke="#1d1b2c" stroke-width="9"/>
+    <path d="M120 194 L158 232" stroke="#7a4e2d" stroke-width="4"/>
+    <path d="M131 198 L134 190 M140 207 L143 199 M149 216 L152 208" stroke="#1d1b2c" stroke-width="7"/>
+    <path d="M131 198 L134 190 M140 207 L143 199 M149 216 L152 208" stroke="#a9b4c2" stroke-width="3"/>
+
+    <!-- Hood bunched on shoulders, peak hanging down the back -->
+    <path d="M112 186 C104 196 98 208 92 220 C102 216 112 208 120 196 Z" fill="#4f6230" stroke="#1d1b2c" stroke-width="3.5"/>
+    <use href="#rog-hood" fill="#7a8a3c"/>
+    <g clip-path="url(#rog-cHood)">
+      <path d="M96 166 L118 166 L118 204 L96 204 Z" fill="#4f6230"/>
+      <path d="M140 181 C150 182 158 181 164 179 L166 184 C158 186 148 187 140 186 Z" fill="#a7b35a"/>
+      <path d="M104 168 C116 165 124 172 130 178 C140 184 154 184 168 178" fill="none" stroke="#4f6230" stroke-width="7"/>
+    </g>
+    <use href="#rog-hood" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M112 176 C118 182 122 188 124 196" fill="none" stroke="#4f6230" stroke-width="2.5"/>
+
+    <!-- Head -->
+    <use href="#rog-head" fill="#d9a37a"/>
+    <g clip-path="url(#rog-cHead)">
+      <path d="M110 130 L130 130 C126 148 126 166 134 186 L110 186 Z" fill="#a8754f"/>
+      <path d="M134 170 C142 178 154 178 163 168 L165 186 L132 186 Z" fill="#a8754f" opacity=".6"/>
+      <path d="M154 140 C159 145 161 150 161 156 L157 155 C156 150 154 146 151 143 Z" fill="#efc29c"/>
+    </g>
+    <use href="#rog-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Curly hair -->
+    <use href="#rog-hair" fill="#8f4a26"/>
+    <g clip-path="url(#rog-cHair)">
+      <path d="M100 120 L120 120 C116 136 116 156 120 178 L100 178 Z" fill="#5f2e18"/>
+      <path d="M136 126 C144 125 152 126 156 131 L152 133 C148 130 142 129 136 130 Z M158 130 C162 132 165 135 165 139 L161 139 C161 136 159 133 156 132 Z" fill="#b86a3a"/>
+    </g>
+    <use href="#rog-hair" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M122 140 C126 136 132 136 134 140 M140 134 C144 130 150 131 151 135 M118 156 C120 152 124 151 126 154" fill="none" stroke="#5f2e18" stroke-width="2.5"/>
+    <!-- Pointed ear -->
+    <path d="M130 160 C125 154 120 151 116 150 C116 157 120 165 128 169 Z" fill="#d9a37a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M125 158 C122 157 120 158 120 160" fill="none" stroke="#a8754f" stroke-width="2"/>
+    <!-- Sly face -->
+    <path d="M141 151 Q146 149 151 151" fill="none" stroke="#5f2e18" stroke-width="3"/>
+    <path d="M155 148 Q158 145 162 146" fill="none" stroke="#5f2e18" stroke-width="2.5"/>
+    <ellipse cx="147" cy="160" rx="3.4" ry="3.8" fill="#1d1b2c"/>
+    <ellipse cx="159" cy="160" rx="2.4" ry="3.4" fill="#1d1b2c"/>
+    <path d="M142 154 L152 154 L152 158.5 Q147 156.5 142 158.5 Z M156 154 L162 154 L162 158 Q159 156.5 156 158 Z" fill="#d9a37a"/>
+    <path d="M142.5 158.5 Q147 156.5 151.5 158 M156.3 158 Q159 156.6 161.8 157.6" fill="none" stroke="#1d1b2c" stroke-width="2.2"/>
+    <circle cx="148.2" cy="160.4" r="1.1" fill="#f4f1e8"/>
+    <circle cx="159.6" cy="160.4" r="0.8" fill="#f4f1e8"/>
+    <path d="M162 160 C166 162 166 166 162 167" fill="#d9a37a" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M147 171 C151 175 157 175 162 169 L163 166.5" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M144.5 169.5 L146 172" stroke="#a8754f" stroke-width="2"/>
+
+    <!-- Near arm with reversed dagger along the forearm -->
+    <path d="M110 196 C116 192 124 194 124 202 L112 228 L98 222 Z" fill="#5a4540" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M100.7 216.4 L124.7 202.4 L131.3 213.6 L107.3 227.6 Z" fill="#d9a37a" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M104 214.5 L118 206.3 L122.5 214 L108.5 222.2 Z" fill="#7a4e2d"/>
+    <path d="M122.1 212.1 L100.7 226.6 L95.4 233.4 L103.7 231.4 L125.9 217.9 Z" fill="#e3e9f0" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M122 216 L99 231" stroke="#a9b4c2" stroke-width="2"/>
+    <path d="M120.8 210 L127.2 220" stroke="#1d1b2c" stroke-width="6.5"/>
+    <path d="M120.8 210 L127.2 220" stroke="#e0b44c" stroke-width="2.5"/>
+    <path d="M121 204 C124 199 134 199 136 205 L136 213 C132 217 125 217 122 213 Z" fill="#d9a37a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M124 209 L133 207" stroke="#a8754f" stroke-width="2"/>
+    <circle cx="136" cy="201" r="3.5" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Far dagger (forward grip) -->
+    <path d="M199 193 L217.2 180.6 L225.4 178.2 L220.8 185.4 L203.8 199.4 Z" fill="#e3e9f0" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M202.5 196 L222 181" stroke="#a9b4c2" stroke-width="2"/>
+    <path d="M196.6 189.8 L206.2 202.6" stroke="#1d1b2c" stroke-width="6.5"/>
+    <path d="M196.6 189.8 L206.2 202.6" stroke="#e0b44c" stroke-width="2.5"/>
+    <circle cx="187.8" cy="206.4" r="3.5" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M187 196 C190 191 201 191 203 197 L203 205 C199 209 191 209 188 205 Z" fill="#d9a37a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M190 200 L200 199" stroke="#a8754f" stroke-width="2"/>
+  </g>
+</svg>

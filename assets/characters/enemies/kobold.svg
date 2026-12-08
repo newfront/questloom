@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom enemy: Kobold slinger (dragon-cult skirmisher). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="kob-arc" d="M118 111 A45 45 0 0 0 58.5 165 A41 41 0 0 1 114.4 118.3 Z"/>
+    <path id="kob-tail" d="M114 248 C100 258 84 276 72 290 C64 298 52 300 44 296 C36 292 32 282 36 272 C38 280 44 288 52 289 C60 290 66 284 72 276 C82 262 94 248 106 236 Z"/>
+    <path id="kob-thighF" d="M136 248 C144 242 158 244 164 254 C168 262 166 270 158 272 C150 272 142 266 136 258 Z"/>
+    <path id="kob-shinF" d="M162 262 C167 267 165 274 158 278 L151 283 C157 288 165 293 171 296 L173 300 L153 300 C148 296 142 292 139 288 C137 283 140 278 144 275 L153 265 Z"/>
+    <path id="kob-thighN" d="M110 248 C118 242 132 244 138 254 C142 262 140 270 132 272 C124 272 116 266 110 258 Z"/>
+    <path id="kob-shinN" d="M136 262 C141 267 139 274 132 278 L125 283 C131 288 139 293 145 296 L147 300 L127 300 C122 296 116 292 113 288 C111 283 114 278 118 275 L127 265 Z"/>
+    <path id="kob-torso" d="M116 210 C122 202 142 200 152 207 C160 217 163 234 157 246 C151 256 124 258 114 252 C106 240 107 220 116 210 Z"/>
+    <path id="kob-belly" d="M138 204 C150 206 160 220 161 234 C161 246 155 254 145 256 C135 254 131 240 131 226 C131 215 133 208 138 204 Z"/>
+    <path id="kob-head" d="M116 184 C113 167 125 156 141 156 C154 156 162 163 167 172 C175 176 185 180 191 187 C194 191 193 197 187 199 C177 202 165 203 155 205 C143 207 127 203 120 197 C117 193 116 189 116 184 Z"/>
+    <path id="kob-armN" d="M118 210 C110 202 98 194 92 188 C88 184 82 186 81 191 C82 197 88 200 94 204 C100 210 106 218 110 222 C116 222 120 216 118 210 Z"/>
+    <path id="kob-foreN" d="M80 190 C82 178 88 166 92 158 L101 161 C98 170 94 182 92 194 C90 198 82 198 80 190 Z"/>
+    <clipPath id="kob-cTail"><use href="#kob-tail"/></clipPath>
+    <clipPath id="kob-cThighF"><use href="#kob-thighF"/></clipPath>
+    <clipPath id="kob-cShinF"><use href="#kob-shinF"/></clipPath>
+    <clipPath id="kob-cThighN"><use href="#kob-thighN"/></clipPath>
+    <clipPath id="kob-cShinN"><use href="#kob-shinN"/></clipPath>
+    <clipPath id="kob-cTorso"><use href="#kob-torso"/></clipPath>
+    <clipPath id="kob-cBelly"><use href="#kob-belly"/></clipPath>
+    <clipPath id="kob-cHead"><use href="#kob-head"/></clipPath>
+    <clipPath id="kob-cArmN"><use href="#kob-armN"/></clipPath>
+    <clipPath id="kob-cForeN"><use href="#kob-foreN"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Sling motion arc -->
+    <use href="#kob-arc" fill="#fbf7ea" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M110 124 A33 33 0 0 0 68 146" fill="none" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Tail -->
+    <use href="#kob-tail" fill="#c8642a"/>
+    <g clip-path="url(#kob-cTail)">
+      <path d="M118 250 C102 262 88 280 76 294 C66 304 48 304 38 296 L30 304 L120 304 Z" fill="#edc993"/>
+      <path d="M106 234 C94 246 82 260 72 272 C64 282 56 286 48 284 L46 280 C54 282 62 278 70 268 C80 256 92 244 104 232 Z" fill="#e88a48"/>
+    </g>
+    <use href="#kob-tail" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Far horn -->
+    <path d="M143 159 C137 153 128 150 118 152 C124 156 128 160 131 165 Z" fill="#b3a98c" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Far arm holding a stone -->
+    <path d="M146 212 C152 207 160 210 162 216 L170 236 C168 242 160 242 158 238 L148 220 Z" fill="#c8642a" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M160 240 C164 232 172 224 178 218 L186 224 C180 232 174 238 168 244 C164 246 160 244 160 240 Z" fill="#c8642a" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M162 241 C168 236 174 230 180 225 L184 227 C178 234 172 240 166 244 Z" fill="#8c3f1f"/>
+    <circle cx="184" cy="216" r="6.5" fill="#8e8a96" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M181 213 C183 211 186 211 188 213" fill="none" stroke="#b5b1bc" stroke-width="2"/>
+    <path d="M176 220 C178 226 186 228 190 222 L189 219 C186 224 180 223 178 218 Z" fill="#c8642a" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M189 219 L192 216 M184 223 L187 221" stroke="#e8e0c8" stroke-width="2.5"/>
+
+    <!-- Far leg (digitigrade) -->
+    <use href="#kob-thighF" fill="#c8642a"/>
+    <path clip-path="url(#kob-cThighF)" d="M130 256 C142 266 152 274 166 272 L168 280 L130 280 Z" fill="#8c3f1f"/>
+    <use href="#kob-thighF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#kob-shinF" fill="#c8642a"/>
+    <path clip-path="url(#kob-cShinF)" d="M134 284 C142 290 150 296 160 300 L176 302 L134 302 Z M134 270 L146 270 L138 290 L134 290 Z" fill="#8c3f1f"/>
+    <use href="#kob-shinF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M168 293 L178 297 L171 300 Z M160 291 L168 294 L162 298 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Near leg (digitigrade) -->
+    <use href="#kob-thighN" fill="#c8642a"/>
+    <path clip-path="url(#kob-cThighN)" d="M104 256 C116 266 126 274 140 272 L142 280 L104 280 Z" fill="#8c3f1f"/>
+    <path clip-path="url(#kob-cThighN)" d="M120 246 C128 246 134 250 137 256 L133 258 C131 254 126 250 120 249 Z" fill="#e88a48"/>
+    <use href="#kob-thighN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#kob-shinN" fill="#c8642a"/>
+    <path clip-path="url(#kob-cShinN)" d="M108 284 C116 290 124 296 134 300 L150 302 L108 302 Z M108 270 L120 270 L112 290 L108 290 Z" fill="#8c3f1f"/>
+    <path clip-path="url(#kob-cShinN)" d="M132 264 C137 266 139 270 137 274 L134 273 C135 270 134 268 131 267 Z" fill="#e88a48"/>
+    <use href="#kob-shinN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M142 293 L152 297 L145 300 Z M134 291 L142 294 L136 298 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Torso with pale belly -->
+    <use href="#kob-torso" fill="#c8642a"/>
+    <path clip-path="url(#kob-cTorso)" d="M100 204 L124 204 C116 220 116 240 126 260 L100 260 Z" fill="#8c3f1f"/>
+    <use href="#kob-belly" fill="#edc993"/>
+    <g clip-path="url(#kob-cBelly)">
+      <path d="M128 204 L138 204 C132 222 132 240 138 258 L128 258 Z" fill="#c39a68"/>
+      <path d="M130 222 C140 224 152 224 162 220 M130 234 C140 236 152 236 162 232 M130 246 C140 248 150 248 160 244" fill="none" stroke="#c39a68" stroke-width="2.5"/>
+      <path d="M148 208 C155 212 159 220 160 228 L156 228 C155 221 152 215 146 211 Z" fill="#fbe4b8"/>
+    </g>
+    <use href="#kob-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Bone-and-cord harness -->
+    <path d="M152 210 L116 248" stroke="#1d1b2c" stroke-width="6"/>
+    <path d="M152 210 L116 248" stroke="#9c6a40" stroke-width="2.5"/>
+    <rect x="125" y="228" width="10" height="5" rx="2.5" transform="rotate(-47 130 230.5)" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+    <rect x="141" y="211" width="10" height="5" rx="2.5" transform="rotate(-47 146 213.5)" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Crimson cult sash and stone pouch -->
+    <path d="M110 242 C126 246 146 245 159 239 L160 251 C146 257 126 258 110 254 Z" fill="#b3263a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M112 244 C126 248 146 247 158 242 L158 246 C146 250 126 251 112 248 Z" fill="#db4a55"/>
+    <path d="M108 250 C100 256 94 264 86 272 L92 273 L89 280 C98 272 106 264 114 256 Z" fill="#7a1a2e" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M110 252 C106 262 102 272 100 284 L105 279 L109 285 C110 274 113 264 117 254 Z" fill="#b3263a" stroke="#1d1b2c" stroke-width="3"/>
+    <circle cx="111" cy="250" r="5" fill="#b3263a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M144 256 C142 264 144 272 152 273 C160 273 164 265 162 257 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M146 262 C148 268 152 270 158 269" fill="none" stroke="#55351e" stroke-width="2.5"/>
+    <circle cx="149" cy="254" r="3.5" fill="#8e8a96" stroke="#1d1b2c" stroke-width="2"/>
+    <circle cx="156" cy="253" r="3.5" fill="#b5b1bc" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Egg amulet on a bone-bead cord -->
+    <path d="M126 206 C132 214 146 214 152 206" fill="none" stroke="#1d1b2c" stroke-width="5"/>
+    <path d="M126 206 C132 214 146 214 152 206" fill="none" stroke="#9c6a40" stroke-width="2"/>
+    <circle cx="130" cy="210" r="2.5" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="1.5"/>
+    <circle cx="148" cy="210" r="2.5" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="1.5"/>
+    <path d="M140 216 C146 216 149 223 149 228 C149 234 145 237 140 237 C135 237 131 234 131 228 C131 223 134 216 140 216 Z" fill="#b3263a" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M134 225 L137 228 L140 225 L143 228 L146 225 M135 231 L138 234 L141 231 L144 234" fill="none" stroke="#7a1a2e" stroke-width="1.8"/>
+    <path d="M143 220 C145 221 147 224 147 226" fill="none" stroke="#db4a55" stroke-width="2"/>
+    <path d="M136 214 L144 214 L143 218 L137 218 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Head -->
+    <use href="#kob-head" fill="#c8642a"/>
+    <g clip-path="url(#kob-cHead)">
+      <path d="M110 154 L128 154 C122 170 122 188 132 210 L110 210 Z" fill="#8c3f1f"/>
+      <path d="M140 195 C156 197 172 197 194 195 L194 210 L136 210 Z" fill="#edc993"/>
+      <path d="M140 195 C150 199 160 201 170 201 L170 210 L140 210 Z" fill="#c39a68"/>
+      <path d="M150 160 C158 162 165 168 169 173 C177 177 185 181 189 186 L185 187 C177 182 167 178 161 173 C157 168 153 164 148 163 Z" fill="#e88a48"/>
+    </g>
+    <use href="#kob-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Mouth, nostril, teeth -->
+    <path d="M152 189 C164 193 177 194 190 192 L188 198 C176 200 164 198 155 194 Z" fill="#4b1d27" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M152 189 C150 187 150 185 151 183" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M160 191.5 L162 195.5 L164 192.5 Z M168 193 L170 197 L172 193.5 Z M176 193.5 L178 197.5 L180 193.5 Z M184 193 L185.5 196.5 L187 193 Z" fill="#fbf7ea" stroke="#1d1b2c" stroke-width="1.5"/>
+    <path d="M165 197.5 L167 194.5 L169 198 Z M179 198.5 L181 195.5 L183 198.5 Z" fill="#fbf7ea" stroke="#1d1b2c" stroke-width="1.5"/>
+    <path d="M183 186 L186 185" stroke="#1d1b2c" stroke-width="2.5"/>
+    <!-- Near horn -->
+    <path d="M142 162 C133 155 122 156 109 165 C116 167 122 171 127 177 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M115 163 C122 160 130 159 136 161" fill="none" stroke="#fbf7ea" stroke-width="2"/>
+    <path d="M124 163 L126 169 M117 165 L119 169" stroke="#b3a98c" stroke-width="2"/>
+    <!-- Big amber eyes -->
+    <ellipse cx="149" cy="177" rx="8.5" ry="9.5" fill="#ffb52e" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M141.5 173 C145 168 153 168 157 173 L157 176 C153 172 145 172 141.5 176 Z" fill="#d9851a"/>
+    <ellipse cx="151.5" cy="178" rx="2.3" ry="5.8" fill="#1d1b2c"/>
+    <circle cx="153.5" cy="174" r="1.9" fill="#f4f1e8"/>
+    <path d="M167 171 C171 169 175 171 176 175 C173 177 169 177 167 175 Z" fill="#ffb52e" stroke="#1d1b2c" stroke-width="2"/>
+    <ellipse cx="172" cy="173.5" rx="1.2" ry="2.2" fill="#1d1b2c"/>
+    <path d="M138 169 C145 165 153 166 161 171" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Head spines -->
+    <path d="M118 174 L109 172 L116 180 L107 183 L117 189" fill="#c8642a" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Near arm raised, whirling the sling -->
+    <use href="#kob-armN" fill="#c8642a"/>
+    <path clip-path="url(#kob-cArmN)" d="M76 194 C90 202 102 214 110 226 L104 230 C96 218 86 206 74 198 Z" fill="#8c3f1f"/>
+    <use href="#kob-armN" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <use href="#kob-foreN" fill="#c8642a"/>
+    <path clip-path="url(#kob-cForeN)" d="M76 190 C78 178 84 166 88 156 L91 157 C87 168 84 182 84 198 Z" fill="#8c3f1f"/>
+    <path clip-path="url(#kob-cForeN)" d="M96 158 L102 160 C99 170 96 182 94 192 L91 190 C93 180 95 168 96 158 Z" fill="#e88a48"/>
+    <use href="#kob-foreN" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M97 147 L121.8 119.2 M99 149 L128.8 126.2" stroke="#55351e" stroke-width="2.5"/>
+    <path d="M119 117 C122 112 130 112 134 117 C136 122 134 127 130 129 L126 126 C128 123 128 119 125 118 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="126.5" cy="121.5" r="4.5" fill="#8e8a96" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M89 151 C89 144 99 141 104 147 C107 152 104 159 97 160 C92 160 89 156 89 151 Z" fill="#c8642a" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M91 155 C94 158 98 158 101 156" fill="none" stroke="#8c3f1f" stroke-width="2"/>
+    <path d="M104 149 L108 147 M103 154 L107 154" stroke="#e8e0c8" stroke-width="2.5"/>
+  </g>
+</svg>

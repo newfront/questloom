@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384">
+  <!-- Questloom enemy: Troll (large giant, the Hungering Lurcher). Original art, CC BY 4.0. Faces screen-right, feet on y=364. -->
+  <defs>
+    <path id="trl-armF" d="M212 99 C234 95 254 109 258 131 C262 151 268 169 274 185 C284 203 294 221 300 239 C306 251 310 259 312 267 L276 273 C272 261 266 249 260 237 C252 221 242 205 236 191 C228 171 218 149 212 129 C208 119 208 109 212 99 Z"/>
+    <path id="trl-legF" d="M170 235 C188 221 218 229 228 253 C236 269 240 285 236 299 L230 345 L204 347 L210 309 C206 297 198 289 190 283 C176 271 168 255 170 235 Z"/>
+    <path id="trl-legN" d="M116 235 C130 221 168 223 176 247 C182 265 180 281 174 295 C166 313 150 329 140 347 L112 349 C118 331 130 313 138 299 C122 285 112 261 116 235 Z"/>
+    <path id="trl-torso" d="M120 239 C110 209 108 167 118 127 C128 87 154 55 190 51 C218 49 242 65 250 91 C258 117 256 147 244 167 C234 185 220 205 206 237 Z"/>
+    <path id="trl-armN" d="M148 85 C174 79 194 93 190 119 C186 143 168 163 152 179 C144 189 140 197 138 205 C140 227 126 249 106 267 L72 261 C78 239 88 219 98 199 C102 187 108 179 112 171 C126 145 134 115 148 85 Z"/>
+    <path id="trl-mane" d="M288 49 C280 41 266 37 252 39 Q238 31 222 39 Q204 33 190 45 Q172 41 160 55 Q142 55 132 71 Q116 79 112 97 Q102 107 102 123 Q92 139 90 157 Q100 149 108 147 Q104 165 108 181 Q116 169 122 165 Q124 181 130 195 Q134 179 140 173 Q146 185 154 193 Q152 175 156 163 C168 139 184 117 206 105 C222 97 238 93 250 95 C248 81 252 69 260 61 C270 55 280 53 288 49 Z"/>
+    <path id="trl-head" d="M242 95 C238 69 252 49 274 47 C292 45 308 55 314 67 C320 71 324 77 320 85 C316 89 314 93 316 99 C320 111 318 125 310 135 C300 145 278 147 264 141 C250 135 242 115 242 95 Z"/>
+    <path id="trl-jaw" d="M258 123 C278 129 308 131 328 123 C334 133 330 149 318 155 C300 163 272 159 260 151 C252 143 252 131 258 123 Z"/>
+    <clipPath id="trl-cArmF"><use href="#trl-armF"/></clipPath>
+    <clipPath id="trl-cLegF"><use href="#trl-legF"/></clipPath>
+    <clipPath id="trl-cLegN"><use href="#trl-legN"/></clipPath>
+    <clipPath id="trl-cTorso"><use href="#trl-torso"/></clipPath>
+    <clipPath id="trl-cArmN"><use href="#trl-armN"/></clipPath>
+    <clipPath id="trl-cHead"><use href="#trl-head"/></clipPath>
+    <clipPath id="trl-cJaw"><use href="#trl-jaw"/></clipPath>
+    <clipPath id="trl-cMane"><use href="#trl-mane"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Far arm reaching forward -->
+    <use href="#trl-armF" fill="#6b8a3e"/>
+    <g clip-path="url(#trl-cArmF)">
+      <path d="M202 109 C220 159 244 219 268 289 L242 289 L198 199 Z" fill="#4a6328"/>
+      <path d="M258 195 C264 193 270 197 270 203 C270 209 262 211 258 207 C254 203 254 197 258 195 Z" fill="#4a6328"/>
+    </g>
+    <use href="#trl-armF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <g transform="translate(294 269) scale(0.92)">
+      <g fill="#6b8a3e" stroke="#1d1b2c" stroke-width="3.5">
+        <path d="M-16 28 C-18 42 -18 54 -16 66 L-6 66 C-6 54 -6 42 -6 32 Z"/>
+        <path d="M-4 32 C-2 46 0 58 0 70 L10 70 C10 58 8 44 6 32 Z"/>
+        <path d="M8 30 C14 42 18 52 20 62 L28 58 C26 48 22 38 18 28 Z"/>
+        <path d="M-16 -4 C-10 -10 10 -10 16 -4 L20 28 C14 36 -12 38 -18 30 Z" stroke-width="4"/>
+        <path d="M14 6 C22 12 26 20 28 30 L20 32 C18 24 14 18 10 14 Z"/>
+      </g>
+      <path d="M-16 -2 C-20 10 -18 22 -12 32 L-3 34 C-10 24 -12 12 -8 -5 Z M-15 34 L-7 36 L-7 64 L-15 64 Z" fill="#4a6328"/>
+      <path d="M-12 30 C-4 33 6 33 16 28" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+      <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5">
+        <path d="M-16 64 L-6 64 C-4 72 -6 80 -12 86 C-12 78 -14 72 -16 64 Z"/>
+        <path d="M0 68 L10 68 C12 76 10 84 4 90 C4 82 2 76 0 68 Z"/>
+        <path d="M20 60 L28 56 C32 62 34 70 30 78 C28 72 24 66 20 60 Z"/>
+        <path d="M20 30 L28 28 C32 34 32 40 28 46 C26 40 24 36 20 30 Z"/>
+      </g>
+    </g>
+
+    <!-- Far leg -->
+    <use href="#trl-legF" fill="#6b8a3e"/>
+    <g clip-path="url(#trl-cLegF)" fill="#4a6328"><path d="M158 229 L190 229 C198 269 208 309 214 351 L158 351 Z"/></g>
+    <use href="#trl-legF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M202 343 C218 337 240 339 256 347 C268 351 274 357 276 363 L200 363 C198 355 198 349 202 343 Z" fill="#6b8a3e" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M204 347 L218 343 L216 361 L202 361 Z" fill="#4a6328"/>
+    <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M260 353 C268 353 276 357 280 363 L264 363 Z"/>
+      <path d="M270 349 C278 349 286 355 290 363 L274 363 Z"/>
+    </g>
+
+    <!-- Near leg -->
+    <use href="#trl-legN" fill="#6b8a3e"/>
+    <g clip-path="url(#trl-cLegN)">
+      <path d="M106 229 L134 229 C130 267 148 291 134 319 L122 353 L106 353 Z" fill="#4a6328"/>
+      <path d="M164 235 C176 247 182 265 178 287 L172 285 C174 267 170 251 160 239 Z" fill="#8fae5a"/>
+      <path d="M152 255 C158 249 168 251 168 259 C168 267 158 271 152 265 C148 261 148 257 152 255 Z" fill="#4a6328"/>
+      <path d="M148 317 C152 313 158 315 158 319 C158 325 150 325 148 321 Z" fill="#4a6328"/>
+    </g>
+    <use href="#trl-legN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M158 295 C166 291 174 293 176 297" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M108 343 C126 337 148 339 164 347 C176 351 182 357 184 363 L106 363 C104 355 104 349 108 343 Z" fill="#6b8a3e" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M110 347 L126 343 L124 361 L108 361 Z" fill="#4a6328"/>
+    <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M168 353 C176 353 184 357 188 363 L172 363 Z"/>
+      <path d="M178 349 C186 349 194 355 198 363 L182 363 Z"/>
+    </g>
+
+    <!-- Torso -->
+    <use href="#trl-torso" fill="#6b8a3e"/>
+    <g clip-path="url(#trl-cTorso)">
+      <path d="M102 49 L158 49 C142 119 146 189 172 249 L102 249 Z" fill="#4a6328"/>
+      <path d="M230 79 C244 99 252 123 250 149 L242 149 C244 125 238 103 224 85 Z" fill="#8fae5a"/>
+      <path d="M194 123 C200 115 214 117 218 125 C220 135 210 141 200 139 C192 137 190 129 194 123 Z" fill="#4a6328"/>
+      <path d="M214 161 C218 157 226 159 226 165 C226 171 218 173 214 169 Z" fill="#4a6328"/>
+      <path d="M206 149 C218 151 228 157 234 165 M200 165 C212 167 220 173 224 181 M194 181 C204 183 212 189 214 197" fill="none" stroke="#4a6328" stroke-width="3"/>
+    </g>
+    <use href="#trl-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Loincloth with bone trinkets -->
+    <path d="M118 239 L158 243 L156 283 L146 275 L138 289 L128 275 L120 283 C118 269 118 255 118 239 Z" fill="#55351e" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M158 241 L208 237 C212 257 214 277 212 295 L202 287 L194 301 L186 289 L176 303 L168 291 L160 299 C158 279 158 259 158 241 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M160 243 L174 243 L174 295 L162 299 Z" fill="#55351e"/>
+    <path d="M118 227 C142 237 184 239 212 229 L214 243 C186 253 142 251 118 241 Z" fill="#9c6a40" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M126 235 L134 239 M146 239 L154 243 M168 243 L178 243 M192 241 L202 237" stroke="#55351e" stroke-width="2.5"/>
+    <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M180 251 L185 251 L185 269 L180 269 Z"/>
+      <circle cx="179" cy="251" r="3.5"/><circle cx="186" cy="251" r="3.5"/>
+      <circle cx="179" cy="270" r="3.5"/><circle cx="186" cy="270" r="3.5"/>
+      <path d="M194 247 L204 245 L200 265 Z"/>
+      <path d="M162 249 L170 249 L166 265 Z"/>
+      <path d="M134 245 L142 247 L137 261 Z"/>
+    </g>
+
+    <!-- Near arm swung back -->
+    <use href="#trl-armN" fill="#6b8a3e"/>
+    <g clip-path="url(#trl-cArmN)">
+      <path d="M122 89 L148 89 C140 149 112 209 86 279 L62 279 L92 179 Z" fill="#4a6328"/>
+      <path d="M174 91 C184 99 188 111 184 125 L178 123 C180 111 176 101 168 95 Z" fill="#8fae5a"/>
+      <path d="M158 119 C164 113 174 117 174 125 C174 133 164 135 158 131 C154 127 154 123 158 119 Z" fill="#4a6328"/>
+    </g>
+    <use href="#trl-armN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M122 191 C128 193 132 199 132 205" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <g transform="translate(89 263)">
+      <g fill="#6b8a3e" stroke="#1d1b2c" stroke-width="3.5">
+        <path d="M-16 28 C-18 42 -18 54 -16 66 L-6 66 C-6 54 -6 42 -6 32 Z"/>
+        <path d="M-4 32 C-2 46 0 58 0 70 L10 70 C10 58 8 44 6 32 Z"/>
+        <path d="M8 30 C14 42 18 52 20 62 L28 58 C26 48 22 38 18 28 Z"/>
+        <path d="M-16 -4 C-10 -10 10 -10 16 -4 L20 28 C14 36 -12 38 -18 30 Z" stroke-width="4"/>
+        <path d="M14 6 C22 12 26 20 28 30 L20 32 C18 24 14 18 10 14 Z"/>
+      </g>
+      <path d="M-16 -2 C-20 10 -18 22 -12 32 L-3 34 C-10 24 -12 12 -8 -5 Z M-15 34 L-7 36 L-7 64 L-15 64 Z" fill="#4a6328"/>
+      <path d="M-12 30 C-4 33 6 33 16 28" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+      <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.5">
+        <path d="M-16 64 L-6 64 C-4 72 -6 80 -12 86 C-12 78 -14 72 -16 64 Z"/>
+        <path d="M0 68 L10 68 C12 76 10 84 4 90 C4 82 2 76 0 68 Z"/>
+        <path d="M20 60 L28 56 C32 62 34 70 30 78 C28 72 24 66 20 60 Z"/>
+        <path d="M20 30 L28 28 C32 34 32 40 28 46 C26 40 24 36 20 30 Z"/>
+      </g>
+    </g>
+
+    <!-- Matted mane -->
+    <use href="#trl-mane" fill="#2f2a26"/>
+    <g clip-path="url(#trl-cMane)">
+      <path d="M82 39 L162 39 C142 79 122 139 132 209 L82 209 Z" fill="#1e1a18"/>
+      <path d="M224 43 C250 39 274 43 292 55 L280 59 C262 51 244 49 224 51 Z" fill="#4d4239"/>
+    </g>
+    <use href="#trl-mane" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M222 43 C202 55 184 71 172 95 M190 49 C168 61 152 79 142 103 M160 59 C142 73 128 95 122 123" fill="none" stroke="#1e1a18" stroke-width="3"/>
+    <path d="M248 45 C228 53 210 67 198 87 M212 47 C194 57 178 71 166 91 M130 83 C122 97 116 113 114 129 M114 139 C112 149 112 159 114 169" fill="none" stroke="#4d4239" stroke-width="3"/>
+    <!-- matted locks hanging over the shoulder -->
+    <path d="M194 103 C190 117 188 131 190 145 Q196 135 198 129 Q202 139 208 145 C206 129 206 115 210 103 ZM220 97 C218 107 218 117 220 127 Q224 119 228 115 C228 107 230 99 234 95 Z" fill="#2f2a26" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M200 109 C198 119 198 127 200 135" fill="none" stroke="#4d4239" stroke-width="2.5"/>
+
+    <!-- Ear (near) -->
+    <path d="M254 87 C240 79 226 71 206 65 C214 79 228 95 250 103 Z" fill="#6b8a3e" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M246 91 C236 85 228 81 220 77" fill="none" stroke="#4a6328" stroke-width="3"/>
+
+    <!-- Head -->
+    <use href="#trl-head" fill="#6b8a3e"/>
+    <g clip-path="url(#trl-cHead)">
+      <path d="M234 39 L260 39 C254 79 260 119 278 149 L234 149 Z" fill="#4a6328"/>
+      <path d="M266 75 C280 77 294 81 306 89 C312 85 318 81 324 79 L324 99 C306 103 284 101 266 97 Z" fill="#4a6328"/>
+      <path d="M290 51 C304 55 312 63 316 71 L310 73 C306 65 300 59 288 57 Z" fill="#8fae5a"/>
+      <path d="M262 111 C266 107 272 109 272 115 C272 121 264 121 262 117 Z" fill="#4a6328"/>
+    </g>
+    <use href="#trl-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M266 73 C280 75 294 79 306 87 C312 83 318 79 322 77" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M268 69 C280 70 292 73 302 79" fill="none" stroke="#8fae5a" stroke-width="3"/>
+    <!-- Small fierce eyes in shadowed sockets -->
+    <path d="M280 87 C284 86 290 88 293 91 C289 94 283 94 280 91 Z" fill="#ffd84a"/>
+    <circle cx="287" cy="90.5" r="1.8" fill="#1d1b2c"/>
+    <ellipse cx="312" cy="89" rx="3.2" ry="3" fill="#ffd84a"/>
+    <circle cx="313" cy="89" r="1.4" fill="#1d1b2c"/>
+    <!-- Underbite jaw -->
+    <use href="#trl-jaw" fill="#6b8a3e"/>
+    <g clip-path="url(#trl-cJaw)">
+      <path d="M250 129 C262 145 286 153 334 143 L334 165 L250 165 Z" fill="#4a6328"/>
+    </g>
+    <use href="#trl-jaw" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M262 135 C266 129 270 127 276 128 C292 132 310 132 326 127" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M320 131 C320 119 324 109 332 101 C336 111 336 121 334 131 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Long drooping nose -->
+    <path d="M302 85 C314 87 324 99 330 113 C336 127 332 139 322 141 C314 141 310 135 310 127 C306 113 300 101 302 85 Z" fill="#6b8a3e" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M302 87 C306 99 310 113 312 127 C308 117 304 103 302 87 Z" fill="#4a6328"/>
+    <path d="M314 95 C322 103 328 115 330 127" fill="none" stroke="#8fae5a" stroke-width="3"/>
+    <path d="M312 131 C314 135 318 137 322 135" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <!-- Tusks flanking the nose -->
+    <path d="M272 133 C271 123 274 113 282 105 C286 115 286 125 284 133 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M274 129 C274 121 276 115 280 111" fill="none" stroke="#b3a98c" stroke-width="2.5"/>
+  </g>
+</svg>

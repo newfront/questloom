@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom enemy: Goblin skirmisher (sneaky blade-and-buckler raider). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="gob-tails" d="M108 154 C100 146 92 140 82 136 L86 143 L78 145 C88 150 96 156 104 162 Z M104 162 C96 160 88 160 78 162 L84 166 L79 171 C88 169 96 167 106 166 Z"/>
+    <path id="gob-earF" d="M142 160 C158 155 174 149 192 142 C185 154 174 164 158 172 Z"/>
+    <path id="gob-armF" d="M140 206 C148 202 158 206 162 213 L182 221 L178 235 L158 229 C150 225 142 218 140 206 Z"/>
+    <path id="gob-legF" d="M128 250 L148 248 C160 252 170 258 173 267 C174 277 171 286 168 294 L154 294 C155 286 156 279 154 273 C146 269 136 264 128 258 Z"/>
+    <path id="gob-footF" d="M150 289 C158 285 170 286 178 290 C185 293 189 296 191 300 L148 300 C147 296 148 292 150 289 Z"/>
+    <path id="gob-legN" d="M106 249 L123 255 C118 266 112 276 109 285 C107 289 103 291 99 290 L78 288 L77 277 L96 275 C99 266 103 257 106 249 Z"/>
+    <path id="gob-footN" d="M70 277 C76 273 84 276 87 283 C89 289 93 295 98 300 L82 300 C77 294 73 288 70 282 Z"/>
+    <path id="gob-torso" d="M102 216 C110 206 134 202 148 208 C152 222 150 238 146 252 L108 254 C102 242 100 228 102 216 Z"/>
+    <path id="gob-skirt" d="M102 248 C118 252 138 250 152 246 L154 258 L148 264 L150 272 L142 268 L138 276 L132 268 L124 276 L120 268 L112 274 L108 266 L100 270 L102 260 Z"/>
+    <path id="gob-head" d="M105 180 C103 163 114 152 130 152 C145 152 155 160 157 172 C159 180 161 188 160 194 C158 201 151 206 142 207 C132 208 121 204 114 198 C108 193 105 187 105 180 Z"/>
+    <path id="gob-earN" d="M112 174 C94 169 68 162 43 157 C55 170 70 182 86 190 L90 186 L93 192 C100 195 107 196 113 196"/>
+    <path id="gob-rag" d="M103 180 C98 162 112 149 130 149 C148 149 159 159 160 172 C152 168 142 167 132 169 C123 171 116 174 111 178 L109 175 L106 183 Z"/>
+    <path id="gob-nose" d="M144 176 C153 179 166 185 176 195 C170 198 160 197 152 194"/>
+    <circle id="gob-buck" cx="180" cy="228" r="18"/>
+    <circle id="gob-buckIn" cx="180" cy="228" r="13"/>
+    <path id="gob-paul" d="M96 216 C94 206 100 200 106 199 L110 204 L114 199 C124 199 130 207 128 215 C122 221 106 223 96 218 Z"/>
+    <path id="gob-armN" d="M103 210 C108 206 116 210 117 218 C112 228 106 238 102 245 C98 249 92 248 90 243 C94 232 98 220 103 210 Z"/>
+    <path id="gob-blade" d="M0 4.5 C14 4.5 28 5.5 39 8.5 L51 12.5 C48 3.5 42 -3 35 -6.5 L32.5 -7 L31 -3.2 L29 -7.3 C25 -7.8 21 -7.6 18 -7.2 L16 -7 L14.5 -3.4 L12.5 -6.6 C8 -6.4 4 -6 0 -5.5 Z"/>
+    <clipPath id="gob-cEarF"><use href="#gob-earF"/></clipPath>
+    <clipPath id="gob-cLegF"><use href="#gob-legF"/></clipPath>
+    <clipPath id="gob-cLegN"><use href="#gob-legN"/></clipPath>
+    <clipPath id="gob-cTorso"><use href="#gob-torso"/></clipPath>
+    <clipPath id="gob-cSkirt"><use href="#gob-skirt"/></clipPath>
+    <clipPath id="gob-cHead"><use href="#gob-head"/></clipPath>
+    <clipPath id="gob-cEarN"><use href="#gob-earN"/></clipPath>
+    <clipPath id="gob-cRag"><use href="#gob-rag"/></clipPath>
+    <clipPath id="gob-cNose"><use href="#gob-nose"/></clipPath>
+    <clipPath id="gob-cBuck"><use href="#gob-buck"/></clipPath>
+    <clipPath id="gob-cBuckIn"><use href="#gob-buckIn"/></clipPath>
+    <clipPath id="gob-cPaul"><use href="#gob-paul"/></clipPath>
+    <clipPath id="gob-cArmN"><use href="#gob-armN"/></clipPath>
+    <clipPath id="gob-cBlade"><use href="#gob-blade"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Bandana tails (behind head) -->
+    <use href="#gob-tails" fill="#a8432b" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M100 152 C94 148 90 146 86 144 M100 164 C94 164 88 164 84 165" stroke="#72291f" stroke-width="2.5"/>
+
+    <!-- Far ear -->
+    <use href="#gob-earF" fill="#94a046"/>
+    <g clip-path="url(#gob-cEarF)">
+      <path d="M152 162 C164 158 174 154 184 149 C178 156 170 162 158 168 Z" fill="#657233"/>
+      <path d="M162 152 L192 140 L190 146 L164 156 Z" fill="#bcc56a"/>
+    </g>
+    <use href="#gob-earF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Far arm (behind buckler) -->
+    <use href="#gob-armF" fill="#94a046" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M146 220 C152 226 158 229 166 231 L166 236 C156 234 148 230 144 224 Z" fill="#657233"/>
+
+    <!-- Far leg -->
+    <use href="#gob-legF" fill="#94a046"/>
+    <g clip-path="url(#gob-cLegF)">
+      <path d="M126 258 C138 266 150 272 156 276 L158 296 L148 296 L148 280 C140 274 132 268 126 264 Z" fill="#657233"/>
+      <path d="M152 250 C162 254 170 260 172 268 L167 268 C164 262 158 257 150 254 Z" fill="#bcc56a"/>
+    </g>
+    <use href="#gob-legF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M152 278 L171 278 L171 282 L152 282 Z" fill="#a8432b" stroke="#1d1b2c" stroke-width="2.5"/>
+    <use href="#gob-footF" fill="#94a046" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M151 296 L172 296" stroke="#657233" stroke-width="3"/>
+    <path d="M180 291 L189 290 L186 297 Z M171 288 L179 285 L178 292 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Near leg (pounce, heel up) -->
+    <use href="#gob-footN" fill="#94a046" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M74 282 C77 288 81 294 85 298" stroke="#657233" stroke-width="3" fill="none"/>
+    <path d="M91 293 L100 296 L94 300 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2"/>
+    <use href="#gob-legN" fill="#94a046"/>
+    <g clip-path="url(#gob-cLegN)">
+      <path d="M100 248 L108 248 C104 262 100 274 98 282 L74 282 L74 292 L110 292 L110 284 L92 284 C94 272 96 260 100 248 Z" fill="#657233"/>
+      <path d="M118 254 L124 256 C119 266 114 276 110 284 L106 282 C109 274 114 264 118 254 Z" fill="#bcc56a"/>
+    </g>
+    <use href="#gob-legN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M77 276 L83 275 L85 289 L79 290 Z" fill="#a8432b" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Torso: patched leather jerkin -->
+    <use href="#gob-torso" fill="#7a4e2d"/>
+    <g clip-path="url(#gob-cTorso)">
+      <path d="M96 200 L116 200 C110 220 110 240 116 260 L96 260 Z" fill="#55351e"/>
+      <path d="M134 206 C142 208 148 212 150 220 L146 224 C144 216 140 212 132 210 Z" fill="#9c6a40"/>
+      <path d="M120 203 L142 202 L133 218 Z" fill="#657233" stroke="#1d1b2c" stroke-width="2.5"/>
+      <path d="M113 226 L129 224 L131 240 L115 242 Z" fill="#9c6a40" stroke="#1d1b2c" stroke-width="2.5"/>
+      <path d="M116 229 L127 228 M117 238 L128 237" stroke="#55351e" stroke-width="2" stroke-dasharray="2 3"/>
+      <path d="M118 212 L144 246" stroke="#55351e" stroke-width="7"/>
+      <path d="M118 212 L144 246" stroke="#9c6a40" stroke-width="2"/>
+    </g>
+    <use href="#gob-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Rag kilt and belt -->
+    <use href="#gob-skirt" fill="#a8432b"/>
+    <g clip-path="url(#gob-cSkirt)">
+      <path d="M96 246 L116 248 L112 280 L96 280 Z" fill="#72291f"/>
+      <path d="M138 250 L152 246 L154 260 L146 262 Z" fill="#d06a42"/>
+      <path d="M126 258 L138 257 L137 268 L127 268 Z" fill="#72291f"/>
+    </g>
+    <use href="#gob-skirt" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M102 244 C118 248 138 247 152 242 L153 251 C138 256 118 257 102 253 Z" fill="#55351e" stroke="#1d1b2c" stroke-width="3"/>
+    <rect x="133" y="245" width="10" height="10" rx="2" fill="#6f7b8e" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Head -->
+    <use href="#gob-head" fill="#94a046"/>
+    <g clip-path="url(#gob-cHead)">
+      <path d="M100 150 L122 150 C116 170 118 192 132 212 L100 212 Z" fill="#657233"/>
+      <path d="M122 200 C134 206 148 206 160 196 L162 212 L120 212 Z" fill="#657233" opacity="0.8"/>
+      <path d="M148 178 C154 182 158 188 158 196 L154 194 C154 188 152 184 148 180 Z" fill="#bcc56a"/>
+    </g>
+    <use href="#gob-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Near ear -->
+    <use href="#gob-earN" fill="#94a046"/>
+    <g clip-path="url(#gob-cEarN)">
+      <path d="M106 178 C90 174 72 168 56 163 C68 172 80 181 94 188 C100 190 105 190 108 189 Z" fill="#657233"/>
+      <path d="M43 155 C68 159 92 164 114 170 L114 175 C92 169 68 164 48 160 Z" fill="#bcc56a"/>
+    </g>
+    <use href="#gob-earN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M80 174 L86 182" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Rag bandana with knot -->
+    <use href="#gob-rag" fill="#a8432b"/>
+    <g clip-path="url(#gob-cRag)">
+      <path d="M96 150 L116 150 C110 160 108 172 110 190 L96 190 Z" fill="#72291f"/>
+      <path d="M132 151 C144 151 154 158 158 168 L152 167 C149 160 142 155 132 155 Z" fill="#d06a42"/>
+      <path d="M120 156 L130 155 L131 163 L121 164 Z" fill="#72291f" stroke="#1d1b2c" stroke-width="2"/>
+    </g>
+    <use href="#gob-rag" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M101 155 C98 161 102 167 108 166 C112 163 112 157 107 153 Z" fill="#72291f" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Face: eyes, brows, grin, nose -->
+    <path d="M122 177 C126 172 135 172 142 179 C136 183 127 182 122 177 Z" fill="#ffd84a" stroke="#1d1b2c" stroke-width="2.5"/>
+    <ellipse cx="135" cy="178.3" rx="2.2" ry="3.2" fill="#1d1b2c"/>
+    <circle cx="136.2" cy="176.6" r="1.1" fill="#f4f1e8"/>
+    <path d="M147 177 C150 174 154 174 158 178 C155 181 151 181 147 177 Z" fill="#ffd84a" stroke="#1d1b2c" stroke-width="2"/>
+    <ellipse cx="154.3" cy="177.8" rx="1.4" ry="2.3" fill="#1d1b2c"/>
+    <path d="M119 173 C127 170 136 172 144 178" fill="none" stroke="#1d1b2c" stroke-width="4.5"/>
+    <path d="M147 174 C150 172 154 171 159 172" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M119 186 C125 193 140 197 160 194 C156 202 148 206 138 205 C127 204 121 196 119 186 Z" fill="#4b1d27" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M122 190 L126 197 L129 193 L133 200 L136 195 L140 201.5 L143 196 L147 201.5 L150 196 L153 200 L156 195" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="1.8"/>
+    <path d="M130 205 L132 199 L135 205 Z M146 204.5 L149 199 L151 204 Z" fill="#e8e0c8" stroke="#1d1b2c" stroke-width="1.8"/>
+    <path d="M115 181 C117 185 118 188 120 189" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <use href="#gob-nose" fill="#94a046"/>
+    <g clip-path="url(#gob-cNose)">
+      <path d="M142 186 C154 190 166 192 178 194 L178 200 L142 200 Z" fill="#657233"/>
+      <path d="M146 175 C156 178 166 184 176 194 L170 192 C162 186 154 181 146 178 Z" fill="#bcc56a"/>
+    </g>
+    <use href="#gob-nose" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M160 191 C162 193 164 193 166 192" fill="none" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Buckler (far arm) -->
+    <use href="#gob-buck" fill="#a9b4c2"/>
+    <path clip-path="url(#gob-cBuck)" d="M158 212 C164 230 176 242 198 248 L158 250 Z" fill="#6f7b8e"/>
+    <use href="#gob-buck" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#gob-buckIn" fill="#8a5a34"/>
+    <g clip-path="url(#gob-cBuckIn)">
+      <path d="M164 216 C168 230 178 238 194 242 L164 244 Z" fill="#5e3b20"/>
+      <path d="M174 214 L174 242 M186 214 L186 242" stroke="#5e3b20" stroke-width="2"/>
+      <path d="M184 216 C188 218 191 221 192 225 L189 226 C188 222 186 220 183 219 Z" fill="#b07a4a"/>
+    </g>
+    <use href="#gob-buckIn" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="180" cy="228" r="5" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="181.5" cy="226.5" r="1.5" fill="#e3e9f0"/>
+    <path d="M166 215 L170 218 L167 220" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Near arm -->
+    <use href="#gob-armN" fill="#94a046"/>
+    <path clip-path="url(#gob-cArmN)" fill="#657233" d="M96 206 L104 206 C98 222 94 238 92 252 L84 252 Z"/>
+    <use href="#gob-armN" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M102 241 C98 234 94 228 90 222 L82 227 C85 233 88 240 92 247 C96 250 101 247 102 241 Z" fill="#94a046" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M83 234 L96 227.5 L98.5 232.5 L85.5 239 Z" fill="#a8432b" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Dented pauldron (near shoulder) -->
+    <use href="#gob-paul" fill="#a9b4c2"/>
+    <g clip-path="url(#gob-cPaul)">
+      <path d="M92 208 L106 208 C104 214 106 220 110 226 L92 226 Z" fill="#6f7b8e"/>
+      <path d="M114 201 C121 202 125 206 126 211 L122 212 C121 208 118 205 113 204 Z" fill="#e3e9f0"/>
+    </g>
+    <use href="#gob-paul" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M106 203 L110 209 L115 204" fill="none" stroke="#6f7b8e" stroke-width="2.5"/>
+    <circle cx="102" cy="214" r="1.6" fill="#1d1b2c"/>
+    <circle cx="120" cy="214" r="1.6" fill="#1d1b2c"/>
+
+    <!-- Notched scimitar (cocked back) and fist -->
+    <g transform="translate(75 219) rotate(172)">
+      <use href="#gob-blade" fill="#a9b4c2"/>
+      <g clip-path="url(#gob-cBlade)">
+        <path d="M-2 0.5 C15 0.5 32 0.5 47 5 L54 -12 L-2 -12 Z" fill="#6f7b8e"/>
+        <path d="M4 2 C16 2 28 3 38 6 L40 9 C28 6 16 5 4 5 Z" fill="#e3e9f0"/>
+      </g>
+      <use href="#gob-blade" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+      <rect x="-3.5" y="-11" width="7" height="23" rx="3" fill="#6f7b8e" stroke="#1d1b2c" stroke-width="2.5"/>
+      <rect x="-19" y="-3.5" width="16" height="7" rx="2" fill="#55351e" stroke="#1d1b2c" stroke-width="2.5"/>
+      <circle cx="-22" cy="0" r="4" fill="#6f7b8e" stroke="#1d1b2c" stroke-width="2.5"/>
+      <path d="M-19 -8 C-19 -11 -4 -11 -3 -8 L-2 8 C-2 12 -5 12.5 -7 11 C-9 13 -12 13 -13.5 11 C-15 13 -19 12 -19.5 8 Z" fill="#94a046" stroke="#1d1b2c" stroke-width="3"/>
+      <path d="M-18 -8 L-18 4 C-14 5 -8 5 -4 4 L-4 -8 Z" fill="#657233"/>
+      <path d="M-7.5 4 L-7.5 10 M-13 4 L-13 10" stroke="#1d1b2c" stroke-width="2"/>
+      <path d="M-17 8 C-13 9 -8 9 -4 8" stroke="#bcc56a" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+</svg>

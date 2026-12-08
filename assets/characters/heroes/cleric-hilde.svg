@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Questloom hero: Hilde Brightforge, dwarf Cleric (the Steadfast). Original art, CC BY 4.0. Faces screen-right, feet on y=300. -->
+  <defs>
+    <path id="cle-cloak" d="M102 170 C88 192 80 236 76 284 C90 290 106 288 118 282 L122 178 Z"/>
+    <path id="cle-legFar" d="M136 240 L161 240 C162 256 162 270 162 284 L141 284 C140 270 138 256 136 240 Z"/>
+    <path id="cle-legNear" d="M104 240 L132 240 C131 256 129 270 127 284 L104 284 C103 270 103 256 104 240 Z"/>
+    <path id="cle-torso" d="M98 172 C108 164 156 162 168 172 C174 194 172 222 168 248 L98 248 C93 222 92 194 98 172 Z"/>
+    <path id="cle-tabard" d="M113 170 L156 168 C159 196 160 224 162 254 L146 260 L135 253 L116 260 C112 228 111 198 113 170 Z"/>
+    <path id="cle-head" d="M112 130 C111 112 124 104 137 104 C151 105 160 115 160 131 C160 142 157 150 151 155 C146 159 138 161 130 159 C121 157 114 149 112 140 Z"/>
+    <path id="cle-hair" d="M108 148 C100 144 96 134 98 124 C96 116 100 108 106 104 C110 98 118 95 128 96 C136 93 148 94 154 98 C162 100 167 106 166 113 C168 119 167 125 165 130 C162 125 157 121 151 120 C153 124 152 129 148 132 C147 126 142 121 135 121 C130 123 127 128 126 135 C125 141 123 146 119 150 C115 152 111 151 108 148 Z"/>
+    <path id="cle-braidN" d="M107 148 Q103 156 108 161 Q103 168 108 173 Q103 180 108 185 Q104 192 109 197 L114 201 L119 197 Q123 191 120 185 Q125 179 120 173 Q125 167 120 161 Q125 155 121 148 Z"/>
+    <path id="cle-braidF" d="M150 150 Q148 158 151 162 Q148 169 152 173 Q149 180 153 184 Q150 191 154 196 L158 200 L162 196 Q165 190 162 184 Q166 178 162 173 Q165 167 161 162 Q164 156 160 150 Z"/>
+    <path id="cle-armNear" d="M88 176 C88 168 96 164 106 166 L110 176 C110 188 108 198 106 208 L90 208 C88 196 87 186 88 176 Z"/>
+    <path id="cle-hammer" d="M87.4 130.3 L97.8 158.4 L85.2 158.8 L66.5 165.8 L56.6 173.7 L46.2 145.6 L58.8 145.2 L77.5 138.2 Z"/>
+    <radialGradient id="cle-glow">
+      <stop offset="0" stop-color="#fff3c0" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ffd76a" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cle-cCloak"><use href="#cle-cloak"/></clipPath>
+    <clipPath id="cle-cLegFar"><use href="#cle-legFar"/></clipPath>
+    <clipPath id="cle-cLegNear"><use href="#cle-legNear"/></clipPath>
+    <clipPath id="cle-cTorso"><use href="#cle-torso"/></clipPath>
+    <clipPath id="cle-cTabard"><use href="#cle-tabard"/></clipPath>
+    <clipPath id="cle-cHead"><use href="#cle-head"/></clipPath>
+    <clipPath id="cle-cHair"><use href="#cle-hair"/></clipPath>
+    <clipPath id="cle-cBraidN"><use href="#cle-braidN"/></clipPath>
+    <clipPath id="cle-cArmNear"><use href="#cle-armNear"/></clipPath>
+    <clipPath id="cle-cHammer"><use href="#cle-hammer"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Teal cloak (behind) -->
+    <use href="#cle-cloak" fill="#23998e"/>
+    <g clip-path="url(#cle-cCloak)" fill="#176a68">
+      <path d="M70 180 L96 180 C92 220 90 250 90 292 L70 292 Z"/>
+      <path d="M104 200 C106 236 108 260 110 290 L120 290 L120 200 Z" opacity=".6"/>
+    </g>
+    <use href="#cle-cloak" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Far arm raised (upper arm + forearm) -->
+    <path d="M160 170 L178 172 C186 176 192 182 195 188 L184 199 C178 193 170 189 160 187 Z" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M164 180 C172 182 180 186 186 192" fill="none" stroke="#6f7b8e" stroke-width="2.5"/>
+    <path d="M181 188 L192.5 160 L210 167 L198.5 195 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M184 188 L195 162 L200 164 L189 191 Z" fill="#55351e"/>
+    <path d="M191.5 164 L209 171" stroke="#23998e" stroke-width="5"/>
+
+    <!-- Far leg -->
+    <use href="#cle-legFar" fill="#3a3350"/>
+    <g clip-path="url(#cle-cLegFar)" fill="#252036"><path d="M132 238 L146 238 L150 288 L136 288 Z"/></g>
+    <use href="#cle-legFar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M140 278 L164 278 C174 281 181 289 181 299 L140 299 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M142 284 L164 284" stroke="#55351e" stroke-width="3"/>
+
+    <!-- Near leg -->
+    <use href="#cle-legNear" fill="#3a3350"/>
+    <g clip-path="url(#cle-cLegNear)" fill="#252036"><path d="M100 238 L114 238 L110 288 L98 288 Z"/></g>
+    <use href="#cle-legNear" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M100 278 L129 278 L131 299 L83 299 C83 290 90 283 100 278 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M101 284 L129 284" stroke="#55351e" stroke-width="3"/>
+
+    <!-- Chain mail -->
+    <use href="#cle-torso" fill="#a9b4c2"/>
+    <g clip-path="url(#cle-cTorso)">
+      <path d="M90 166 L114 166 L112 252 L90 252 Z" fill="#6f7b8e"/>
+      <path d="M94 236 q3 4 6 0 q3 4 6 0 q3 4 6 0 q3 4 6 0 M152 236 q3 4 6 0 q3 4 6 0 q3 4 6 0 M94 244 q3 4 6 0 q3 4 6 0 q3 4 6 0 q3 4 6 0 M152 244 q3 4 6 0 q3 4 6 0 q3 4 6 0" fill="none" stroke="#55606f" stroke-width="1.8"/>
+    </g>
+    <use href="#cle-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- White tabard with teal border -->
+    <use href="#cle-tabard" fill="#e7e5df"/>
+    <g clip-path="url(#cle-cTabard)">
+      <path d="M108 166 L124 166 L122 262 L108 262 Z" fill="#aaabbd"/>
+      <path d="M150 168 L157 168 L161 254 L155 256 Z" fill="#fdfcf7"/>
+      <use href="#cle-tabard" fill="none" stroke="#23998e" stroke-width="10"/>
+      <path d="M108 166 L118 166 L118 262 L108 262 Z" fill="#176a68" opacity=".5"/>
+    </g>
+    <use href="#cle-tabard" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Anvil-and-sun emblem -->
+    <path d="M138 175 L140.5 181 L146.5 178.5 L145 184.5 L151 186 L146 189.5 L130 189.5 L125 186 L131 184.5 L129.5 178.5 L135.5 181 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M131 190 A7 7 0 0 1 145 190 Z" fill="#f6dc8a" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M124 190 L148 190 Q156 191 159 194 L147 196 L144 196 L144 200 L149 205 L127 205 L132 200 L132 196 L127 196 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M128 202 L146 202" stroke="#a87d2a" stroke-width="2"/>
+
+    <!-- Teal sash -->
+    <path d="M97 214 C118 220 148 220 171 212 L171 226 C148 234 118 234 96 228 Z" fill="#23998e" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M98 217 L112 220 L112 231 L97 228 Z" fill="#176a68"/>
+    <path d="M128 222 C140 223 154 221 168 216" fill="none" stroke="#4cc2ac" stroke-width="2.5"/>
+    <rect x="135" y="217" width="12" height="12" rx="2" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Neck -->
+    <path d="M128 154 L148 154 L147 170 L129 170 Z" fill="#c99a78" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Far braid (frames the face) -->
+    <use href="#cle-braidF" fill="#c2512b" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M151 162 Q156 166 161 162 M152 173 Q157 177 162 173 M153 184 Q158 188 162 184" fill="none" stroke="#8a3420" stroke-width="2"/>
+    <path d="M152 194 L162 194" stroke="#23998e" stroke-width="4"/>
+
+    <!-- Head -->
+    <use href="#cle-head" fill="#f1c7a3"/>
+    <g clip-path="url(#cle-cHead)">
+      <path d="M106 102 L126 102 C122 122 122 142 130 164 L106 164 Z" fill="#c99a78"/>
+      <path d="M130 148 C138 156 150 156 160 146 L162 166 L128 166 Z" fill="#c99a78" opacity=".6"/>
+      <path d="M150 112 C156 118 159 124 159 132 L154 130 C153 124 151 119 148 116 Z" fill="#ffe0c6"/>
+    </g>
+    <use href="#cle-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <!-- Hair -->
+    <use href="#cle-hair" fill="#c2512b"/>
+    <g clip-path="url(#cle-cHair)">
+      <path d="M94 96 L116 96 C110 114 110 132 116 154 L94 154 Z" fill="#8a3420"/>
+      <path d="M132 99 C146 98 158 103 163 113 L158 115 C153 107 144 103 132 103 Z" fill="#e07a45"/>
+    </g>
+    <use href="#cle-hair" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M137 95 C135 89 139 85 145 86 C141 88 140 91 141 95" fill="#c2512b" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M126 98 C130 103 137 106 146 108 M110 120 C114 111 122 106 130 105 M156 108 C160 112 162 116 162 121" fill="none" stroke="#8a3420" stroke-width="2.5"/>
+    <!-- Face -->
+    <path d="M133 125 L145 128" stroke="#8a3420" stroke-width="3.5"/>
+    <path d="M151 128 L158 126" stroke="#8a3420" stroke-width="3"/>
+    <ellipse cx="140" cy="135" rx="3.6" ry="4.2" fill="#1d1b2c"/>
+    <ellipse cx="154.5" cy="135" rx="2.6" ry="3.8" fill="#1d1b2c"/>
+    <circle cx="141.2" cy="133.6" r="1.2" fill="#f4f1e8"/>
+    <circle cx="155.2" cy="133.6" r="0.9" fill="#f4f1e8"/>
+    <ellipse cx="141" cy="145" rx="5.5" ry="3.2" fill="#e8806f" opacity=".5"/>
+    <ellipse cx="158" cy="144" rx="2.4" ry="2.6" fill="#e8806f" opacity=".5"/>
+    <path d="M136 143 h.1 M139 141 h.1 M143 142 h.1" stroke="#b5694a" stroke-width="1.6"/>
+    <path d="M157 136 C162 139 162 143 157 145" fill="#f1c7a3" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M143 149 C147 153.5 153 153.5 157 148" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Near arm (mail sleeve + glove) -->
+    <use href="#cle-armNear" fill="#a9b4c2"/>
+    <g clip-path="url(#cle-cArmNear)"><path d="M86 166 L97 166 L96 210 L86 210 Z" fill="#6f7b8e"/></g>
+    <use href="#cle-armNear" fill="none" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M90 204 L108 204 L109 220 L92 222 Z" fill="#7a4e2d" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M89 203 L109 203" stroke="#23998e" stroke-width="4"/>
+
+    <!-- Warhammer -->
+    <path d="M65 133.3 L103 235" stroke="#1d1b2c" stroke-width="12"/>
+    <path d="M65 133.3 L103 235" stroke="#8a5a34" stroke-width="6"/>
+    <path d="M90 200 L101 230" stroke="#23998e" stroke-width="6"/>
+    <circle cx="103.6" cy="236.5" r="5" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <use href="#cle-hammer" fill="#a9b4c2"/>
+    <g clip-path="url(#cle-cHammer)">
+      <path d="M43.9 162.4 L100.1 141.6 L107.1 160.3 L50.9 181.1 Z" fill="#6f7b8e"/>
+      <path d="M86 128 L100 160 L94 162 L80 130 Z" fill="#e3e9f0"/>
+    </g>
+    <use href="#cle-hammer" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M82.5 136.4 L90.5 158.5 M57.9 145.5 L65.9 167.6" stroke="#e0b44c" stroke-width="4"/>
+    <path d="M62 128 L68.5 126 L70.5 138.5 L64 140 Z" fill="#a9b4c2" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Near fist on the haft -->
+    <path d="M89 218 C91 212 105 211 108 217 L109 229 C104 234 94 234 90 229 Z" fill="#f1c7a3" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M92 223 L106 222" stroke="#c99a78" stroke-width="2"/>
+
+    <!-- Near braid (in front of shoulder) -->
+    <use href="#cle-braidN" fill="#c2512b"/>
+    <g clip-path="url(#cle-cBraidN)"><path d="M100 146 L112 146 L112 216 L100 216 Z" fill="#8a3420"/></g>
+    <use href="#cle-braidN" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M108 161 Q114 166 120 161 M108 173 Q114 178 120 173 M108 185 Q114 190 120 185" fill="none" stroke="#8a3420" stroke-width="2"/>
+    <path d="M108 195 L120 195" stroke="#23998e" stroke-width="5"/>
+    <path d="M110 199 L113.5 209 L117 199" fill="#c2512b" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Holy symbol with warm glow -->
+    <circle cx="207" cy="138" r="32" fill="url(#cle-glow)"/>
+    <path d="M207 121 L210 129 L218 126 L215 134 L224 138 L215 142 L218 150 L210 147 L207 155 L204 147 L196 150 L199 142 L190 138 L199 134 L196 126 L204 129 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="207" cy="138" r="8" fill="#f6dc8a" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M201 136 L211 136 Q215 136 216 138 L211 139 L210 141 L212 143 L202 143 L204 141 L203 139 Z" fill="#a87d2a"/>
+    <path d="M196 151 C199 146 210 146 212 152 L211 161 C206 165 199 164 196 160 Z" fill="#f1c7a3" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M199 155 L210 154" stroke="#c99a78" stroke-width="2"/>
+  </g>
+</svg>

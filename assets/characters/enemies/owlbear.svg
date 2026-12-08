@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384">
+  <!-- Questloom enemy: Owlbear (large monstrosity, the Rearing Brute). Original art, CC BY 4.0. Faces screen-right, feet on y=364. -->
+  <defs>
+    <path id="owl-armF" d="M248 161 C272 165 288 175 296 187 C304 167 308 147 312 127 L354 135 C350 165 340 193 326 213 C310 231 284 231 264 221 C248 213 238 201 234 189 Z"/>
+    <path id="owl-pawF" d="M314 133 C306 119 310 101 324 95 C338 89 356 95 360 109 C364 121 358 135 348 139 C336 145 320 143 314 133 Z"/>
+    <path id="owl-legF" d="M198 249 C230 239 262 253 266 283 C268 305 260 323 254 341 L214 345 C208 325 196 291 198 249 Z"/>
+    <path id="owl-legN" d="M86 247 C112 231 162 233 184 251 C200 267 200 295 186 313 C178 323 170 331 166 341 L106 345 C100 335 94 325 90 315 Q80 313 70 315 Q78 305 80 299 Q72 291 66 285 Q76 283 82 279 C80 269 82 255 86 247 Z"/>
+    <path id="owl-torso" d="M90 185 C100 147 144 125 190 125 C232 125 264 141 276 169 C288 199 286 237 274 261 Q272 277 260 285 Q256 295 244 295 Q234 305 220 301 Q208 311 194 303 Q180 311 168 301 Q152 307 144 295 Q128 297 122 285 Q106 285 100 271 Q86 267 76 257 Q84 251 86 243 Q78 235 72 225 Q82 223 86 217 Q80 207 78 197 Q86 195 90 185 Z"/>
+    <path id="owl-chest" d="M186 155 C218 147 258 155 272 179 C282 205 280 237 268 261 C256 281 232 291 208 289 C190 261 180 205 186 155 Z"/>
+    <path id="owl-armN" d="M156 187 C126 195 78 187 60 167 Q48 169 38 175 Q42 161 42 155 Q32 149 28 147 Q38 141 40 133 C36 121 34 109 36 99 L90 91 C90 103 92 111 100 117 C112 127 132 129 154 129 Z"/>
+    <path id="owl-pawN" d="M34 105 C22 89 26 65 44 55 C60 47 84 49 96 61 C106 73 104 91 94 103 C80 113 48 115 34 105 Z"/>
+    <path id="owl-ruffO" d="M129 126 Q111 126 105 136 Q116 147 124 151 Q108 157 108 169 Q124 175 133 175 Q121 187 127 198 Q145 198 155 194 Q149 209 160 219 Q177 212 185 205 Q186 221 201 227 Q214 215 218 206 Q227 220 241 221 Q249 206 249 197 Q263 207 276 203 Q276 187 272 179 Q290 183 298 174 Q290 161 283 155 Q301 153 304 141 Q290 132 281 130 C282 95 130 95 126 127 Z"/>
+    <path id="owl-ruffI" d="M153 130 Q137 130 130 138 Q142 147 151 149 Q136 155 136 165 Q151 169 161 167 Q151 178 157 188 Q173 185 181 180 Q179 193 189 201 Q203 193 208 185 Q213 198 226 202 Q234 190 235 181 Q246 191 259 190 Q260 177 257 169 Q272 175 282 169 Q276 157 269 152 Q285 151 290 142 Q278 134 268 133 C276 103 146 103 142 133 Z"/>
+    <path id="owl-head" d="M162 109 C158 75 184 51 220 51 C256 51 282 73 282 107 C282 137 262 161 224 163 C186 163 164 141 162 109 Z"/>
+    <path id="owl-disc" d="M172 109 C170 83 188 69 210 77 C222 67 250 65 266 81 C278 95 278 123 266 139 C252 155 222 159 202 153 C184 145 172 129 172 109 Z"/>
+    <path id="owl-beak" d="M226 111 C248 99 274 105 284 123 C292 139 290 157 278 173 C278 161 274 151 267 146 C256 141 243 139 231 139 C226 131 224 121 226 111 Z"/>
+    <clipPath id="owl-cArmF"><use href="#owl-armF"/></clipPath>
+    <clipPath id="owl-cPawF"><use href="#owl-pawF"/></clipPath>
+    <clipPath id="owl-cLegF"><use href="#owl-legF"/></clipPath>
+    <clipPath id="owl-cLegN"><use href="#owl-legN"/></clipPath>
+    <clipPath id="owl-cTorso"><use href="#owl-torso"/></clipPath>
+    <clipPath id="owl-cChest"><use href="#owl-chest"/></clipPath>
+    <clipPath id="owl-cArmN"><use href="#owl-armN"/></clipPath>
+    <clipPath id="owl-cPawN"><use href="#owl-pawN"/></clipPath>
+    <clipPath id="owl-cRuffO"><use href="#owl-ruffO"/></clipPath>
+    <clipPath id="owl-cRuffI"><use href="#owl-ruffI"/></clipPath>
+    <clipPath id="owl-cHead"><use href="#owl-head"/></clipPath>
+    <clipPath id="owl-cDisc"><use href="#owl-disc"/></clipPath>
+    <clipPath id="owl-cBeak"><use href="#owl-beak"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Far arm reaching forward (behind body) -->
+    <use href="#owl-armF" fill="#7a4a2c"/>
+    <g clip-path="url(#owl-cArmF)">
+      <path d="M226 193 C262 207 302 203 326 171 L366 179 L356 249 L226 249 Z" fill="#5f3a24"/>
+      <path d="M338 135 L352 137 C348 159 340 179 330 195 L324 189 C332 173 336 155 338 135 Z" fill="#a06a40"/>
+    </g>
+    <use href="#owl-armF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#owl-pawF" fill="#7a4a2c"/>
+    <g clip-path="url(#owl-cPawF)">
+      <path d="M306 103 L320 103 C322 119 330 131 344 145 L306 145 Z" fill="#5f3a24"/>
+    </g>
+    <use href="#owl-pawF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <g fill="#2a2633" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M318 101 C312 87 314 73 324 65 C324 77 326 87 332 97 Z"/>
+      <path d="M332 95 C332 81 340 69 354 65 C348 75 346 85 346 95 Z"/>
+      <path d="M346 103 C348 93 354 87 362 85 C358 93 356 101 356 109 Z"/>
+    </g>
+
+    <!-- Far leg -->
+    <use href="#owl-legF" fill="#7a4a2c"/>
+    <g clip-path="url(#owl-cLegF)" fill="#5f3a24"><path d="M186 249 L226 249 C220 279 224 319 234 349 L186 349 Z"/></g>
+    <use href="#owl-legF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M206 337 C228 331 254 333 268 341 C278 347 284 355 286 363 L204 363 C202 353 202 345 206 337 Z" fill="#7a4a2c" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M208 341 C216 338 224 337 230 337 L228 361 L206 361 C204 353 205 346 208 341 Z" fill="#5f3a24"/>
+    <g fill="#2a2633" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M260 351 C270 349 280 355 282 363 L262 363 Z"/>
+      <path d="M274 347 C286 345 296 353 300 363 L278 363 Z"/>
+    </g>
+
+    <!-- Near leg -->
+    <use href="#owl-legN" fill="#8a5634"/>
+    <g clip-path="url(#owl-cLegN)">
+      <path d="M60 239 L116 239 C110 271 116 311 136 351 L60 351 Z" fill="#5f3a24"/>
+      <path d="M158 243 C178 249 194 263 196 283 L188 285 C184 267 172 257 156 251 Z" fill="#b07546"/>
+    </g>
+    <use href="#owl-legN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M96 337 C118 329 156 329 176 337 C190 343 198 353 200 363 L84 363 C82 351 86 343 96 337 Z" fill="#8a5634" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M88 343 C98 338 108 336 116 336 L114 361 L86 361 C84 353 85 348 88 343 Z" fill="#5f3a24"/>
+    <path d="M146 333 C160 333 172 337 180 343 L176 347 C168 343 158 339 146 338 Z" fill="#b07546"/>
+    <path d="M172 347 L174 361 M184 345 L188 359" stroke="#4a2c1a" stroke-width="3" fill="none"/>
+    <g fill="#2a2633" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M176 351 C188 349 198 355 202 363 L180 363 Z"/>
+      <path d="M190 345 C204 343 214 351 218 363 L194 363 Z"/>
+    </g>
+
+    <!-- Torso with shaggy belly fringe -->
+    <use href="#owl-torso" fill="#8a5634"/>
+    <g clip-path="url(#owl-cTorso)">
+      <path d="M66 119 L136 119 C122 179 126 249 156 319 L66 319 Z" fill="#5f3a24"/>
+      <path d="M116 273 C156 289 222 291 276 255 L286 319 L116 319 Z" fill="#5f3a24"/>
+    </g>
+    <use href="#owl-torso" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M94 227 L106 235 M90 257 L102 261 M112 199 L122 207 M136 269 L142 281 M164 277 L168 289" stroke="#4a2c1a" stroke-width="3" fill="none"/>
+
+    <!-- Tan feathered chest -->
+    <use href="#owl-chest" fill="#d6ad74"/>
+    <g clip-path="url(#owl-cChest)">
+      <path d="M176 139 L208 139 C200 199 206 249 222 309 L176 309 Z" fill="#a8804e"/>
+      <path d="M258 175 C270 199 274 227 268 253 L260 251 C266 227 262 201 250 181 Z" fill="#efd09c"/>
+      <path d="M220 225 L228 233 L236 225 M244 225 L252 233 L260 225 M232 247 L240 255 L248 247 M212 247 L220 255 L228 247 M222 269 L230 277 L238 269 M244 267 L252 275 L260 267" fill="none" stroke="#a8804e" stroke-width="3"/>
+    </g>
+    <use href="#owl-chest" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Near arm (raised high, winding up) -->
+    <use href="#owl-armN" fill="#8a5634"/>
+    <g clip-path="url(#owl-cArmN)">
+      <path d="M16 79 L66 79 C66 129 96 163 156 175 L156 209 L16 209 Z" fill="#5f3a24"/>
+      <path d="M78 87 L90 85 C90 99 92 111 100 119 L92 123 C84 113 80 101 78 87 Z" fill="#b07546"/>
+    </g>
+    <use href="#owl-armN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#owl-pawN" fill="#8a5634"/>
+    <g clip-path="url(#owl-cPawN)">
+      <path d="M16 57 L40 57 C42 81 54 99 78 117 L16 117 Z" fill="#5f3a24"/>
+      <path d="M78 53 C90 57 98 65 100 77 L94 77 C92 69 86 63 76 59 Z" fill="#b07546"/>
+    </g>
+    <use href="#owl-pawN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M54 55 L56 69 M72 51 L72 65 M88 57 L84 69" stroke="#4a2c1a" stroke-width="3" fill="none"/>
+    <g fill="#2a2633" stroke="#1d1b2c" stroke-width="2.5">
+      <path d="M36 67 C28 51 32 35 46 25 C44 39 46 51 52 61 Z"/>
+      <path d="M52 57 C50 41 58 27 76 21 C70 33 68 45 70 55 Z"/>
+      <path d="M72 53 C74 39 86 27 104 25 C96 35 90 47 90 57 Z"/>
+      <path d="M90 61 C96 49 108 41 124 41 C114 49 106 59 104 69 Z"/>
+    </g>
+    <path d="M40 53 C38 45 40 37 44 33 M58 45 C58 37 62 31 68 27 M78 41 C82 35 88 31 94 29" fill="none" stroke="#5e586c" stroke-width="2"/>
+
+    <!-- Feather ruff: dark outer layer, tan inner layer -->
+    <use href="#owl-ruffO" fill="#6e4428"/>
+    <g clip-path="url(#owl-cRuffO)">
+      <path d="M96 109 L156 109 C146 149 152 189 176 239 L96 239 Z" fill="#4e2f1c"/>
+      <path d="M282 149 C292 155 300 163 302 171 L294 175 C290 167 284 161 276 157 Z" fill="#93613b"/>
+    </g>
+    <use href="#owl-ruffO" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <use href="#owl-ruffI" fill="#d6ad74"/>
+    <g clip-path="url(#owl-cRuffI)">
+      <path d="M116 109 L170 109 C160 149 166 179 190 219 L116 219 Z" fill="#a8804e"/>
+      <path d="M266 143 C278 149 286 157 288 167 L280 169 C278 161 272 155 262 151 Z" fill="#efd09c"/>
+    </g>
+    <use href="#owl-ruffI" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Ear tufts swept back -->
+    <path d="M176 75 C164 61 150 53 134 49 C142 45 152 45 160 47 C152 39 144 33 132 29 C152 25 182 35 198 57 Z" fill="#5f3a24" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M242 55 C248 41 260 31 276 27 C274 35 272 41 268 47 C276 43 284 41 292 43 C286 55 278 65 266 73 Z" fill="#8a5634" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Head -->
+    <use href="#owl-head" fill="#8a5634"/>
+    <g clip-path="url(#owl-cHead)">
+      <path d="M150 45 L188 45 C174 89 178 129 206 175 L150 175 Z" fill="#5f3a24"/>
+      <path d="M226 55 C252 57 272 71 278 95 L270 97 C264 77 248 65 226 61 Z" fill="#b07546"/>
+    </g>
+    <use href="#owl-head" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Face disc -->
+    <use href="#owl-disc" fill="#ecd8b0"/>
+    <g clip-path="url(#owl-cDisc)">
+      <path d="M166 69 L186 69 C180 99 186 129 208 163 L166 163 Z" fill="#c9ab7c"/>
+      <path d="M248 69 C262 73 272 83 274 97 L268 97 C266 87 258 79 246 75 Z" fill="#fbefd2"/>
+    </g>
+    <use href="#owl-disc" fill="none" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Eyes -->
+    <circle cx="200" cy="105" r="19" fill="#1d1b2c"/>
+    <circle cx="200" cy="105" r="15" fill="#f39a2b"/>
+    <path d="M185 107 A15 15 0 0 0 215 107 A17 13 0 0 1 185 107 Z" fill="#c86a16"/>
+    <circle cx="201" cy="105" r="6" fill="#1d1b2c"/>
+    <circle cx="205" cy="100" r="3" fill="#f4f1e8"/>
+    <ellipse cx="254" cy="97" rx="12" ry="17" fill="#1d1b2c"/>
+    <ellipse cx="254" cy="97" rx="9" ry="13.5" fill="#f39a2b"/>
+    <ellipse cx="255" cy="97" rx="4" ry="6" fill="#1d1b2c"/>
+    <circle cx="257" cy="92" r="2.2" fill="#f4f1e8"/>
+    <!-- Scowling feather brows -->
+    <path d="M172 81 C192 79 212 87 228 103 C210 99 190 97 174 93 Z" fill="#5f3a24" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M278 75 C266 79 252 87 242 99 C254 95 266 91 278 89 Z" fill="#5f3a24" stroke="#1d1b2c" stroke-width="3"/>
+
+    <!-- Open roaring beak -->
+    <path d="M231 139 C245 140 258 143 269 148 C267 159 265 169 264 179 C252 169 241 157 233 147 Z" fill="#7a2733" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M240 159 C249 165 257 172 263 179 C252 178 244 171 240 159 Z" fill="#d0607a"/>
+    <path d="M232 145 C245 158 259 171 272 185 C266 189 256 189 248 185 C240 177 234 163 232 145 Z" fill="#38333f" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M238 157 C248 167 258 175 266 183" fill="none" stroke="#6a6478" stroke-width="2.5"/>
+    <use href="#owl-beak" fill="#4d4858"/>
+    <g clip-path="url(#owl-cBeak)">
+      <path d="M222 129 C248 133 270 139 292 175 L222 175 Z" fill="#35303f"/>
+      <path d="M242 107 C262 105 278 113 285 129 L279 132 C273 119 260 112 242 112 Z" fill="#8f88a0"/>
+    </g>
+    <use href="#owl-beak" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M218 103 C228 105 236 109 242 117 C234 117 226 119 220 123 ZM220 125 C228 127 234 131 238 139 C232 139 226 141 222 145 Z" fill="#ecd8b0" stroke="#1d1b2c" stroke-width="2.5"/>
+  </g>
+</svg>

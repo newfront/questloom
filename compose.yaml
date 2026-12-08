@@ -1,0 +1,24 @@
+# Local Postgres 18 for the game server's rooms: `npm run db:up`, then `npm run dev`.
+# Port 54318 on localhost only, to stay clear of other Postgres instances. The password comes from
+# QUESTLOOM_DB_PASSWORD in .env.local (the db:* scripts pass --env-file .env.local), so no
+# credential is ever committed.
+name: questloom
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: questloom
+      POSTGRES_PASSWORD: ${QUESTLOOM_DB_PASSWORD:?set QUESTLOOM_DB_PASSWORD in .env.local (see .env.example)}
+      POSTGRES_DB: questloom
+    ports:
+      - "127.0.0.1:54318:5432"
+    volumes:
+      # Postgres 18 images keep data under /var/lib/postgresql/18/docker: mount the parent.
+      - questloom-pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U questloom -d questloom"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  questloom-pg:

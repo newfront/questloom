@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 384" width="320" height="384">
+  <!-- Questloom enemy: Lich (undead archmage, the Crowned Deathless). Original art, CC BY 4.0. Faces screen-right, feet on y=364 (robe hem). -->
+  <defs>
+    <radialGradient id="lic-glow">
+      <stop offset="0" stop-color="#c8ffd8" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#5dff8f" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#2fd46a" stop-opacity="0"/>
+    </radialGradient>
+    <path id="lic-collar" d="M108 165 C98 135 90 109 82 81 C100 91 116 103 130 117 C144 107 180 105 194 113 C204 101 218 91 234 83 C230 111 218 139 202 161 Z"/>
+    <path id="lic-robe" d="M112 149 C132 139 176 137 196 147 C202 189 206 239 214 289 C220 319 226 343 232 363 L222 349 L216 363 L204 345 L196 363 L184 351 L172 363 L162 343 L154 363 L142 349 L132 363 L120 347 L110 363 L100 351 L90 363 L84 345 L74 363 C80 329 88 289 94 249 C100 209 104 175 112 149 Z"/>
+    <path id="lic-sleeveN" d="M108 149 C92 153 84 169 80 187 C76 199 72 205 66 209 L52 217 C48 239 52 261 60 281 L68 269 L78 287 L86 271 L100 283 C106 251 112 223 118 195 C122 177 120 159 108 149 Z"/>
+    <path id="lic-sleeveF" d="M190 149 C208 151 222 161 230 173 C238 181 246 183 254 181 L262 197 C256 215 248 231 236 247 L230 233 L218 251 L212 231 L200 241 C196 215 194 179 190 149 Z"/>
+    <path id="lic-skull" d="M140 115 C138 95 150 83 166 83 C184 83 194 97 192 115 C191 123 188 129 184 133 L184 145 C176 151 160 151 152 147 L150 137 C144 133 140 125 140 115 Z"/>
+    <clipPath id="lic-cCollar"><use href="#lic-collar"/></clipPath>
+    <clipPath id="lic-cRobe"><use href="#lic-robe"/></clipPath>
+    <clipPath id="lic-cSleeveN"><use href="#lic-sleeveN"/></clipPath>
+    <clipPath id="lic-cSleeveF"><use href="#lic-sleeveF"/></clipPath>
+    <clipPath id="lic-cSkull"><use href="#lic-skull"/></clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Floating necrotic wisps (back) -->
+    <g fill="#5dff8f" fill-opacity="0.35">
+      <path d="M30 333 C20 313 34 299 30 283 C44 295 46 315 38 333 Z"/>
+      <path d="M264 329 C258 311 270 299 268 285 C280 297 280 317 272 331 Z"/>
+      <path d="M222 69 C216 57 224 49 222 39 C232 47 232 59 226 71 Z"/>
+    </g>
+
+    <!-- High collar (behind head) -->
+    <use href="#lic-collar" fill="#4f2878"/>
+    <g clip-path="url(#lic-cCollar)">
+      <path d="M114 119 C130 109 182 107 200 115 L204 169 L110 169 Z" fill="#252036"/>
+      <path d="M70 69 L102 69 L116 169 L70 169 Z" fill="#33174f"/>
+    </g>
+    <use href="#lic-collar" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M87 87 C101 97 116 107 130 119 M230 89 C216 97 204 105 194 115" fill="none" stroke="#e0b44c" stroke-width="4"/>
+
+    <!-- Robe -->
+    <use href="#lic-robe" fill="#4f2878"/>
+    <g clip-path="url(#lic-cRobe)">
+      <path d="M50 139 L126 139 C116 219 108 289 112 369 L50 369 Z" fill="#33174f"/>
+      <path d="M140 199 C138 249 140 299 144 349 L136 349 C132 299 132 249 136 199 Z" fill="#33174f"/>
+      <path d="M190 149 C200 199 208 259 224 319 L216 321 C202 263 192 203 184 151 Z" fill="#7444a6"/>
+      <path d="M162 159 L186 157 C194 219 204 289 220 369 L174 369 C172 299 166 229 162 159 Z" fill="#252036"/>
+      <path d="M180 199 C184 249 190 299 196 349 L190 349 C184 299 178 249 176 199 Z" fill="#3a3350"/>
+      <path d="M162 159 L168 159 C172 229 178 299 180 369 L174 369 C172 299 166 229 162 159 Z" fill="#e0b44c"/>
+      <path d="M182 157 L188 157 C196 219 206 289 222 369 L216 369 C202 289 190 219 182 157 Z" fill="#e0b44c"/>
+      <path d="M50 321 C110 329 190 329 260 317 L260 331 C190 343 110 343 50 335 Z" fill="#e0b44c"/>
+      <path d="M50 335 C110 343 190 343 260 331 L260 369 L50 369 Z" fill="#33174f"/>
+    </g>
+    <g clip-path="url(#lic-cRobe)">
+      <path d="M168 161 C172 229 178 299 180 339 M182 159 C194 219 204 289 216 337" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+      <path d="M76 333 C110 340 190 340 234 330 M78 319 C110 326 190 326 230 316" fill="none" stroke="#1d1b2c" stroke-width="2.5"/>
+    </g>
+    <use href="#lic-robe" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+
+    <!-- Shoulder mantle -->
+    <path d="M102 151 C124 139 176 137 204 149 C208 161 210 171 210 183 L198 173 L188 191 L176 175 L162 193 L152 177 L140 191 L130 175 L118 189 L104 175 C100 167 100 159 102 151 Z" fill="#4f2878" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M104 159 L126 153 L122 183 L118 189 L104 175 Z" fill="#33174f"/>
+    <path d="M186 147 C196 151 202 157 204 165 L198 167 C196 161 192 155 184 151 Z" fill="#7444a6"/>
+    <path d="M108 157 C130 147 176 145 200 155" fill="none" stroke="#e0b44c" stroke-width="4"/>
+    <!-- Brooch -->
+    <path d="M168 159 L178 149 L188 159 L178 171 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M174 159 L178 154 L182 159 L178 165 Z" fill="#5dff8f"/>
+
+    <!-- Staff (near hand) -->
+    <path d="M48 361 L50 83 L58 83 L58 361 Z" fill="#3a3350" stroke="#1d1b2c" stroke-width="3.5"/>
+    <path d="M50 93 L52 93 L52 359 L50 359 Z" fill="#252036"/>
+    <path d="M46 131 L60 131 L60 141 L46 141 ZM46 261 L60 261 L60 271 L46 271 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="53" cy="57" r="32" fill="url(#lic-glow)"/>
+    <path d="M53 41 L64 57 L53 75 L42 57 Z" fill="#5dff8f" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M53 41 L42 57 L53 75 L50 57 Z" fill="#23b25a"/>
+    <path d="M54 47 L60 57 L56 57 Z" fill="#c8ffd8"/>
+    <path d="M44 85 C30 73 32 47 48 31 L54 23 L58 31 C74 47 76 73 62 85 M53 27 L53 39 M53 77 L53 85" fill="none" stroke="#1d1b2c" stroke-width="7"/>
+    <path d="M44 85 C30 73 32 47 48 31 L54 23 L58 31 C74 47 76 73 62 85 M53 27 L53 39 M53 77 L53 85" fill="none" stroke="#e0b44c" stroke-width="3.5"/>
+    <path d="M40 83 L66 83 L64 93 L42 93 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+
+    <!-- Near sleeve -->
+    <use href="#lic-sleeveN" fill="#4f2878"/>
+    <g clip-path="url(#lic-cSleeveN)">
+      <path d="M40 149 L94 149 C86 199 80 239 86 289 L40 289 Z" fill="#33174f"/>
+      <path d="M50 241 C66 251 86 255 106 251 L106 289 L50 289 Z" fill="#252036"/>
+    </g>
+    <use href="#lic-sleeveN" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M66 207 L52 215 L50 229 L70 221 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <!-- Bony grip: finger bones wrapped over the staff -->
+    <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.2">
+      <path d="M58 195 L74 197 L72 213 L58 211 Z"/>
+      <rect x="44" y="189" width="20" height="6" rx="3"/>
+      <rect x="43" y="196.5" width="21" height="6" rx="3"/>
+      <rect x="43" y="204" width="21" height="6" rx="3"/>
+      <rect x="45" y="211.5" width="18" height="5.5" rx="2.75"/>
+    </g>
+    <path d="M50 190 L50 216 M56 190 L56 216" stroke="#b3a98c" stroke-width="1.8"/>
+
+    <!-- Skull -->
+    <use href="#lic-skull" fill="#e8e0c8"/>
+    <g clip-path="url(#lic-cSkull)">
+      <path d="M134 79 L154 79 C148 105 152 129 168 155 L134 155 Z" fill="#b3a98c"/>
+      <path d="M176 87 C186 91 192 101 192 111 L186 111 C186 103 182 95 174 91 Z" fill="#fbf7ea"/>
+    </g>
+    <use href="#lic-skull" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M152 107 C158 103 166 105 172 111 C172 121 166 125 160 123 C154 121 150 115 152 107 Z" fill="#1d1b2c"/>
+    <path d="M180 109 C184 105 188 103 190 105 C190 115 188 121 184 121 C180 119 178 115 180 109 Z" fill="#1d1b2c"/>
+    <circle cx="162" cy="115" r="13" fill="url(#lic-glow)"/>
+    <circle cx="185" cy="113" r="9" fill="url(#lic-glow)"/>
+    <ellipse cx="163" cy="115" rx="3.2" ry="3" fill="#c8ffd8"/>
+    <ellipse cx="185.5" cy="113" rx="2" ry="2.6" fill="#c8ffd8"/>
+    <path d="M180 125 L186 133 L178 133 Z" fill="#1d1b2c"/>
+    <path d="M156 140 L184 138 M162 136 L162 146 M170 136 L170 146 M178 135 L178 144" stroke="#1d1b2c" stroke-width="2"/>
+    <path d="M146 123 C150 129 154 131 160 131" fill="none" stroke="#b3a98c" stroke-width="2.5"/>
+
+    <!-- Jagged gold circlet -->
+    <path d="M140 103 C154 97 178 95 194 99 L194 107 C178 103 154 105 140 111 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M142 101 L144 85 L152 97 L158 77 L166 95 L174 69 L182 93 L188 79 L194 99 C178 95 154 97 142 101 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <path d="M144 101 L146 91 L150 99 ZM158 97 L158 83 L162 96 Z" fill="#a87d2a"/>
+    <path d="M176 77 L180 93 L176 94 ZM188 85 L191 97 L188 97 Z" fill="#f6dc8a"/>
+    <path d="M170 99 L176 93 L182 99 L176 105 Z" fill="#5dff8f" stroke="#1d1b2c" stroke-width="2"/>
+
+    <!-- Far sleeve with necrotic hand -->
+    <use href="#lic-sleeveF" fill="#4f2878"/>
+    <g clip-path="url(#lic-cSleeveF)">
+      <path d="M186 149 L204 149 C204 189 208 219 216 251 L186 251 Z" fill="#33174f"/>
+      <path d="M212 201 C226 211 242 211 264 199 L264 255 L212 255 Z" fill="#252036"/>
+      <path d="M222 169 C232 179 244 183 256 181 L258 187 C244 189 230 185 218 175 Z" fill="#7444a6"/>
+    </g>
+    <use href="#lic-sleeveF" fill="none" stroke="#1d1b2c" stroke-width="4"/>
+    <path d="M252 179 L260 197 L272 193 L264 175 Z" fill="#e0b44c" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="280" cy="149" r="40" fill="url(#lic-glow)"/>
+    <path d="M280 111 C272 123 290 127 282 139 C294 133 290 123 296 119 C300 131 294 145 286 151 C276 155 266 147 268 137 C270 127 278 121 280 111 Z" fill="#5dff8f" fill-opacity="0.85"/>
+    <path d="M281 127 C278 135 286 139 282 147 C276 145 274 137 281 127 Z" fill="#e9fff0"/>
+    <g fill="#e8e0c8" stroke="#1d1b2c" stroke-width="2.2">
+      <path d="M262 177 C266 169 278 167 284 173 L286 185 C280 193 268 193 262 185 Z"/>
+      <path d="M266 171 L260 159 L258 149 L262 147 L266 157 L272 169 Z"/>
+      <path d="M274 169 L272 155 L274 143 L279 143 L278 155 L280 168 Z"/>
+      <path d="M282 171 L286 157 L292 149 L296 152 L292 161 L287 173 Z"/>
+      <path d="M286 179 L296 171 L304 167 L306 171 L299 177 L288 185 Z"/>
+      <path d="M266 185 L256 189 L252 195 L256 197 L262 193 L270 191 Z"/>
+    </g>
+    <path d="M260 147 L266 135 L260 125 L268 111 M296 149 L304 139 L298 131 L302 117 M252 165 L242 155 L246 145" fill="none" stroke="#5dff8f" stroke-width="3"/>
+    <path d="M260 147 L266 135 L260 125 L268 111 M296 149 L304 139 L298 131 L302 117" fill="none" stroke="#e9fff0" stroke-width="1.2"/>
+
+    <!-- Front wisps -->
+    <g fill="#5dff8f" fill-opacity="0.45">
+      <path d="M98 303 C90 289 100 279 96 267 C108 277 108 293 102 305 Z"/>
+      <path d="M216 289 C212 279 218 271 216 263 C224 269 224 281 220 291 Z"/>
+    </g>
+  </g>
+</svg>
