@@ -247,6 +247,22 @@ const RECIPES = {
     ],
   },
 };
+/**
+ * Phaser lights a pixel as color × (ambient + Σ light × intensity × falloff), uncapped. Past 1 the
+ * colors clip toward white and dark outlines lift to grey, so art looks washed out instead of lit.
+ * Lights therefore share the headroom the ambient leaves: at a light's center, a surface is at most
+ * this much brighter than its own color.
+ */
+const PEAK = 1.15;
+/** Relative luminance (0–1) and brightest channel (0–1) of a hex color. */
+function luma(hex) {
+  const n = hexToInt(hex);
+  return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+}
+function peakChannel(hex) {
+  const n = hexToInt(hex);
+  return Math.max((n >> 16) & 255, (n >> 8) & 255, n & 255, 1) / 255;
+}
 export class Atmosphere {
   scene;
   palette;
@@ -254,6 +270,8 @@ export class Atmosphere {
   objects = [];
   lightsOn = false;
   partyLight;
+  /** What the lights may add on top of the ambient (PEAK minus the ambient's luminance). */
+  headroom = 0;
   constructor(scene, palette, spec) {
     this.scene = scene;
     this.palette = palette;
@@ -322,22 +340,31 @@ export class Atmosphere {
         spec.dark ? (spec.vignette ?? 0.45) : 0.18,
       );
     if (spec.dark && fx.lights !== false) {
+      const ambient = spec.ambient ?? mix(lighten(p.skyBottom, 0.35), "#6a6c88", 0.5);
       scene.lights.enable();
-      scene.lights.setAmbientColor(
-        hexToInt(spec.ambient ?? mix(lighten(p.skyBottom, 0.35), "#6a6c88", 0.5)),
+      scene.lights.setAmbientColor(hexToInt(ambient));
+      this.headroom = Math.max(0.15, PEAK - luma(ambient));
+      // Held high (z), so its light spreads evenly over the whole party rather than a hot spot.
+      this.partyLight = scene.lights.addLight(
+        200,
+        600,
+        620,
+        hexToInt(p.light),
+        this.headroom / peakChannel(p.light),
+        320,
       );
-      this.partyLight = scene.lights.addLight(200, 600, 560, hexToInt(p.light), 2.4, 140);
       this.lightsOn = true;
     } else scene.lights.disable();
   }
   get dark() {
     return this.lightsOn;
   }
-  /** Small accent lights (crystals, windows, braziers) along the lane. */
-  addAccentLights(xs, intensity = 1.6) {
+  /** Small accent lights (crystals, windows, braziers) along the lane, at `share` of the headroom. */
+  addAccentLights(xs, share = 0.9) {
     if (!this.lightsOn) return;
-    for (const x of xs)
-      this.scene.lights.addLight(x, 560, 260, hexToInt(this.palette.accent), intensity, 90);
+    const { accent } = this.palette;
+    const intensity = (this.headroom * share) / peakChannel(accent);
+    for (const x of xs) this.scene.lights.addLight(x, 560, 260, hexToInt(accent), intensity, 90);
   }
   destroy() {
     for (const o of this.objects) o.destroy();
@@ -346,5 +373,6 @@ export class Atmosphere {
     this.partyLight = undefined;
     if (this.lightsOn) this.scene.lights.disable();
     this.lightsOn = false;
+    this.headroom = 0;
   }
 }
