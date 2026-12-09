@@ -3,5 +3,6 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "regions": ["iad1"]
+  "regions": ["iad1"],
+  "functions": { "api/*.ts": { "includeFiles": "skills/*/SKILL.md" } }
 }

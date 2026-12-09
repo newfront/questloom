@@ -25,11 +25,13 @@ class FakeSubscription implements LiveSubscription {
   renewals = 0;
   status = "connecting";
   expiresAt: number;
+  stopped = false;
   timer: ReturnType<typeof setInterval>;
   constructor(store: RoomStore, query: SealedQuery) {
     this.expiresAt = query.expiresAt;
     this.timer = setInterval(async () => {
       const rows = await store.list(query.capability);
+      if (this.stopped) return;
       this.status = Date.now() < this.expiresAt ? "live" : "stale";
       this.emit({
         status: this.status,
@@ -49,10 +51,12 @@ class FakeSubscription implements LiveSubscription {
     this.expiresAt = query.expiresAt;
   }
   unsubscribe() {
+    this.stopped = true;
     clearInterval(this.timer);
     this.status = "closed";
   }
   fail(code: string) {
+    this.stopped = true;
     clearInterval(this.timer);
     this.emit({ status: "error", error: { code, message: code } });
   }

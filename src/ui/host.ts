@@ -69,6 +69,8 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
   let flourish = null;
   /** The skill check whose d20 is still rolling on the stage; its result waits until it lands. */
   let rolling = null;
+  /** Who writes the story: Claude for Claude models (claude.ai, or the gateway's default), else neutral. */
+  const writer = () => (/claude/i.test(runtime.llm?.label ?? "") ? "Claude" : "The storyteller");
   let table = null;
   const room = await runtime.openRoom(session.tableCode).catch(() => null);
   if (room)
@@ -270,7 +272,7 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
           {
             class: `chip ${runtime.llm ? "good" : ""}`,
             title: runtime.llm
-              ? "Storylines are written by Claude"
+              ? `Storylines are written by ${writer()}`
               : "No LLM connected: the offline storyteller writes the story",
           },
           runtime.llm ? `✦ ${runtime.llm.label}` : "Offline storyteller",
@@ -463,7 +465,7 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
           { class: "dim" },
           runtime.llm
             ? `Storyteller: ${runtime.llm.label}. Weaving takes a minute or so.`
-            : "Storyteller: offline. Open Questloom on claude.ai, or run the optional server with an API key, for Claude-written stories.",
+            : "Storyteller: offline. For Claude-written stories, give the game server a Neon AI Gateway credential (NEON_AI_GATEWAY_BASE_URL and NEON_AI_GATEWAY_TOKEN), or open Questloom on claude.ai.",
         ),
         h(
           "div",
@@ -500,7 +502,7 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
     });
     const w = session.weave;
     if (w?.error && session.phase === "briefing" && !w.error.startsWith("Skipped"))
-      toast("Claude was unavailable, so the offline storyteller wrote this one.");
+      toast(`${writer()} was unavailable, so the offline storyteller wrote this one.`);
   }
   function renderWeaving() {
     const bp = session.bp;
@@ -517,7 +519,7 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
         "div",
         { class: "panel weave" },
         h("div", { class: "spinner", role: "progressbar", "aria-label": "Weaving" }),
-        h("h2", null, runtime.llm ? "Claude is weaving your story" : "Weaving your story"),
+        h("h2", null, runtime.llm ? `${writer()} is weaving your story` : "Weaving your story"),
         h("p", { class: "muted" }, labels[weaveStage] ?? "Weaving…"),
         bp
           ? h(
@@ -554,7 +556,7 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
     const w = session.weave;
     const source =
       w?.source === "llm"
-        ? `Written by Claude in ${Math.round(w.ms / 1000)} s${w.attempts > 1 ? " (one repair pass)" : ""}`
+        ? `Written by ${writer()} in ${Math.round(w.ms / 1000)} s${w.attempts > 1 ? " (one repair pass)" : ""}`
         : "Written by the offline storyteller";
     return h(
       "div",
