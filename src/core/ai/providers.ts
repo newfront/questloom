@@ -42,13 +42,14 @@ export function artifactSampleProvider(sample: ArtifactSample): LlmProvider {
   };
 }
 /**
- * The optional Questloom server (`npm run server`): POST /api/llm. The server holds the
- * Anthropic API key, picks the model for the tier, and applies JSON structured outputs.
+ * The game server's POST /api/llm (server/api.ts, on Vercel through Neon AI Gateway). The
+ * server holds the credential, picks the model for the tier, and asks for JSON structured
+ * output where the model supports it. `label` names the model, as /api/health reports it.
  */
-export function serverProvider(baseUrl = ""): LlmProvider {
+export function serverProvider(baseUrl = "", label = "Claude (Questloom server)"): LlmProvider {
   return {
     id: "server",
-    label: "Claude (Questloom server)",
+    label,
     async complete(req) {
       const res = await fetch(`${baseUrl}/api/llm`, {
         method: "POST",
@@ -75,8 +76,10 @@ export function serverProvider(baseUrl = ""): LlmProvider {
 /** What GET /api/health reports. */
 export interface ServerStatus {
   up: boolean;
-  /** Claude is available through POST /api/llm. */
+  /** A storyteller model is available through POST /api/llm. */
   llm: boolean;
+  /** Its name for the host screen, e.g. "Claude Sonnet 5.5 · Neon AI Gateway". */
+  llmLabel?: string;
   /**
    * The server's rooms: "neon" (Neon Realtime) or "poll" for POST /api/room, null for none.
    * Undefined means a server that predates the field: the original WebSocket relay at /ws.
@@ -98,7 +101,8 @@ export async function serverStatus(baseUrl = ""): Promise<ServerStatus> {
       : typeof body.rooms === "string"
         ? body.rooms
         : null;
-    return { up: body.ok === true, llm: !!body.llm, rooms };
+    const llmLabel = typeof body.llmLabel === "string" ? body.llmLabel.slice(0, 80) : undefined;
+    return { up: body.ok === true, llm: !!body.llm, llmLabel, rooms };
   } catch {
     return { up: false, llm: false };
   }

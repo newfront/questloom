@@ -4,6 +4,13 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { createRealtime, rawSql } from "@neon/realtime/server";
 import pg from "pg";
+import {
+  bundledPrompts,
+  neonGateway,
+  pgLimiter,
+  type CallLimiter,
+  type LlmGateway,
+} from "./llm.js";
 
 /** One peer's latest presence, as stored. */
 export interface PeerRow {
@@ -46,13 +53,24 @@ export interface RoomBackend {
   /** Signs peer tokens, so a peer can only write its own presence. */
   secret: string;
   pool?: pg.Pool;
+  /** Null when Neon AI Gateway isn't configured: the offline storyteller writes the story. */
+  llm?: LlmGateway | null;
+  /** The only system prompts /api/llm accepts: the game's bundled skills. */
+  prompts?: Set<string>;
+  /** Caps /api/llm calls per visitor and per day; null without a database (local dev). */
+  limiter?: CallLimiter | null;
 }
 
 export const PEERS_TABLE = "questloom_room_peers";
 /** A peer that hasn't written for this long (heartbeats are every 20 s) has left. */
 export const QUIET_SECONDS = 90;
 
-const SCHEMA = `
+/**
+ * Run as one query, which Postgres runs as one transaction; the advisory lock serializes the
+ * first requests of several instances, as concurrent `create … if not exists` can otherwise fail.
+ */
+export const SCHEMA_LOCK = "select pg_advisory_xact_lock(hashtext('questloom-schema'));";
+const SCHEMA = `${SCHEMA_LOCK}
 create table if not exists ${PEERS_TABLE} (
   room text not null,
   peer text not null,
@@ -168,11 +186,13 @@ type Env = Record<string, string | undefined>;
 const read = (env: Env, key: string) => env[key]?.trim() || undefined;
 
 /**
- * Builds the rooms from environment variables:
+ * Builds the game server from environment variables:
  * - `DATABASE_URL`: Postgres for room state (local Docker, or Neon's pooled connection string)
  * - `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`: push updates through Neon Realtime
  * - `NEON_REALTIME_DB`: database for sealed queries (default: the one in `DATABASE_URL`)
  * - `QUESTLOOM_ROOM_SECRET`: signs peer tokens (default: derived from the secrets above)
+ * - `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN`: story writing through Neon AI Gateway
+ * - `QUESTLOOM_LLM_MODEL`, `QUESTLOOM_LLM_QUICK_MODEL`: which catalog models it uses
  */
 export function roomBackend(env: Env): RoomBackend {
   const databaseUrl = read(env, "DATABASE_URL");
@@ -204,7 +224,30 @@ export function roomBackend(env: Env): RoomBackend {
   const secret = root
     ? createHmac("sha256", root).update("questloom-room-tokens-v1").digest("base64url")
     : randomBytes(32).toString("base64url");
-  return { store, live, secret, pool };
+  const backend: RoomBackend = { store, live, secret, pool, llm: null, limiter: null };
+
+  const gatewayUrl = read(env, "NEON_AI_GATEWAY_BASE_URL");
+  const gatewayToken = read(env, "NEON_AI_GATEWAY_TOKEN");
+  if (gatewayUrl && gatewayToken)
+    try {
+      backend.prompts = bundledPrompts();
+      backend.llm = neonGateway({
+        baseUrl: gatewayUrl,
+        token: gatewayToken,
+        models: {
+          default: read(env, "QUESTLOOM_LLM_MODEL"),
+          quick: read(env, "QUESTLOOM_LLM_QUICK_MODEL"),
+        },
+      });
+      backend.limiter = pool ? pgLimiter(pool) : null;
+    } catch (e) {
+      // Without the skill files there's nothing safe to send: the offline storyteller takes over.
+      console.error(
+        `[questloom] story writing is off: ${e instanceof Error ? e.message : String(e)}`,
+      );
+      backend.llm = null;
+    }
+  return backend;
 }
 
 /** One line for logs: what kind of rooms this configuration serves. */
@@ -214,3 +257,9 @@ export const describeRooms = (b: RoomBackend) =>
     : b.live
       ? "Postgres + Neon Realtime"
       : "Postgres, polled (set NEON_REALTIME_URL and NEON_REALTIME_SECRET for push updates)";
+
+/** One line for logs: who writes the story. */
+export const describeStoryteller = (b: RoomBackend) =>
+  b.llm
+    ? `${b.llm.label} (stories: ${b.llm.models.default}, narration: ${b.llm.models.quick}${b.limiter ? "" : "; no call limits without DATABASE_URL"})`
+    : "offline (set NEON_AI_GATEWAY_BASE_URL and NEON_AI_GATEWAY_TOKEN for Claude)";

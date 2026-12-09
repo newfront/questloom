@@ -41,7 +41,7 @@ URL parameters: `?host`, `?join=CODE` (join as a player), `?share=SHARE` (load a
 | Runtime | Story writer | Multiplayer rooms | Voice |
 |---|---|---|---|
 | Any static host (`dist/`) | Offline storyteller | Same browser only (BroadcastChannel) | Browser speech |
-| Vercel, or `npm run dev` / `preview` | Offline storyteller | Game server: Postgres, with Neon Realtime when configured | Browser speech |
+| Vercel, or `npm run dev` / `preview` | Claude through Neon AI Gateway when configured, else offline | Game server: Postgres, with Neon Realtime when configured | Browser speech |
 | claude.ai artifact | Claude, on the viewer's account | claude.ai rooms | Claude voice |
 
 The page detects its runtime at load (`src/runtime.ts`) by asking `GET /api/health`. Remote play
@@ -49,7 +49,7 @@ needs the game server, so deploy to Vercel (below) and share that URL.
 
 ## Multiplayer server
 
-The game server is two Vercel functions (`api/health.ts`, `api/room.ts`) around one handler
+The game server is three Vercel functions (`api/health.ts`, `api/room.ts`, `api/llm.ts`) around one handler
 (`server/api.ts`); `npm run dev` serves the same handler through a Vite plugin. Room state is one
 Postgres table, `questloom_room_peers`, created on first use: a row per peer holding its latest
 presence JSON.
@@ -65,7 +65,7 @@ presence JSON.
 - **Trust:** the table code is the invitation. The server hands each peer a random ID and an HMAC
   token, so nobody can write another peer's presence (the host's view included). Sealed queries
   cover only their own room, the Realtime secret never leaves the server, and Realtime only
-  accepts browsers from its allowed origins. There is no rate limiting yet.
+  accepts browsers from its allowed origins. There is no rate limiting on rooms yet.
 
 Configuration is environment variables only (`.env.example`), so a release can point at any Neon
 project:
@@ -76,6 +76,8 @@ project:
 | `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET` | Push updates through Neon Realtime (same Neon branch) |
 | `NEON_REALTIME_DB` | Optional: database named in sealed queries (default: from `DATABASE_URL`) |
 | `QUESTLOOM_ROOM_SECRET` | Optional: signs peer tokens (default: derived from the secrets above) |
+| `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` | Story writing through Neon AI Gateway (below) |
+| `QUESTLOOM_LLM_MODEL`, `QUESTLOOM_LLM_QUICK_MODEL` | Optional: catalog models for storylines (default `claude-sonnet-5-5`) and quick work (default `claude-haiku-5-5`) |
 
 **Neon:** Realtime (beta, free during the beta) needs Postgres 18 in `aws-us-east-1`, `us-east-2`,
 `eu-central-1` or `ap-southeast-1`. Enabling it permanently turns on logical replication for the
@@ -91,6 +93,29 @@ the Realtime allowed origins.
 project's Analytics tab; until then, and on other hosts, the script just fails to load. Table and
 campaign codes are blanked from the URLs it records, and in `npm run dev` it only logs to the
 console.
+
+## Story writing (Neon AI Gateway)
+
+With a gateway credential, `POST /api/llm` (`api/llm.ts`) writes storylines, narrates rolls and
+turns players' ideas into options, so the host screen shows the model instead of "Offline
+storyteller". It calls the gateway's OpenAI-compatible chat completions (`/v1/chat/completions`),
+so any model in [the catalog](https://neon.com/models) works: set `QUESTLOOM_LLM_MODEL` (storylines)
+and `QUESTLOOM_LLM_QUICK_MODEL` (narration and ideas) to swap them. It asks for JSON structured
+output, and retries without it for models that don't take a schema; the game validates and
+repairs the reply either way. If the gateway fails, the offline storyteller takes over.
+
+- **Guardrails:** `/api/llm` only accepts the game's own system prompts (`skills/*/SKILL.md`),
+  caps request size and output tokens, and, with `DATABASE_URL` set, limits calls per visitor
+  (hashed IP) and per day: 6 storylines per visitor per 10 minutes and 60 a day, 60 quick calls per
+  visitor per 10 minutes and 1,500 a day (`CALL_LIMITS` in `server/llm.ts`). The gateway adds its
+  own per-minute token limits and a daily spend cap ($20 by default), and answers 429 past them.
+- **Local:** `npx neon@latest env pull --project-id <project-id> --service ai-gateway --file
+  .env.neon.local`, then `npm run dev:neon`. The dev server logs which models it uses.
+- **Production:** create a named credential for Vercel (the Neon Console's **Settings** >
+  **Credentials**, scope `ai_gateway:invoke`, or `npx neon@latest credentials create --scope
+  ai_gateway:invoke --name questloom-vercel`), and set it as `NEON_AI_GATEWAY_TOKEN`, with the
+  branch's `NEON_AI_GATEWAY_BASE_URL`, for Production. Rotate or revoke it on its own, without
+  touching your local credential.
 
 ## How a session plays
 
@@ -111,8 +136,8 @@ Heroes nobody claims are played from the host screen, or by autopilot.
 ## Layout
 
 ```
-api/           Vercel functions: /api/health, /api/room
-server/        the game server: HTTP API, Postgres room store, Neon Realtime sealing, Vite plugin
+api/           Vercel functions: /api/health, /api/room, /api/llm
+server/        the game server: HTTP API, Postgres rooms, Neon Realtime sealing, AI Gateway, Vite plugin
 src/core/      deterministic engine, no browser APIs (runs in Node tests)
   campaign/    seed → blueprint → storyline (offline grammar, schema, digest, validator)
   rules/       SRD 5.2.1 dice, checks, statuses, encounter budgets, CombatEngine
@@ -159,13 +184,11 @@ Four or more heroes play exactly as before; five is the easy end.
 
 ## Roadmap
 
-1. **Claude outside claude.ai:** a `POST /api/llm` function holding the API key, next to the
-   room functions; the contract is in `src/core/ai/providers.ts`.
-2. **Remote-play view:** stream the host screen over the call, or give each player a spectator
+1. **Remote-play view:** stream the host screen over the call, or give each player a spectator
    stage.
-3. **Rate limits and reconnects:** per-IP limits on `/api/room` (Vercel Firewall), and keeping a
+2. **Rate limits and reconnects:** per-IP limits on `/api/room` (Vercel Firewall), and keeping a
    phone's hero across a page reload.
-4. **Phaser-first game:** real scenes, in-canvas combat UI, keyboard and gamepad input, audio.
+3. **Phaser-first game:** real scenes, in-canvas combat UI, keyboard and gamepad input, audio.
 
 ## License
 

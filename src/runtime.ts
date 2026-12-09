@@ -106,7 +106,7 @@ export function detectRuntime(): RuntimeDetection {
         if (status.up)
           return {
             host: "server",
-            llm: status.llm ? serverProvider() : null,
+            llm: status.llm ? serverProvider("", status.llmLabel) : null,
             narrator: webSpeechNarrator(),
             openRoom: (code) => serverRoom(code, status.rooms),
           };

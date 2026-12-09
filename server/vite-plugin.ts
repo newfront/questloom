@@ -4,7 +4,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { loadEnv, type Plugin, type PreviewServer, type ViteDevServer } from "vite";
 import { handleApi } from "./api.js";
-import { describeRooms, roomBackend, type RoomBackend } from "./rooms.js";
+import { describeRooms, describeStoryteller, roomBackend, type RoomBackend } from "./rooms.js";
 
 export function questloomApi(): Plugin {
   let backend: RoomBackend | undefined;
@@ -14,6 +14,7 @@ export function questloomApi(): Plugin {
     const env = loadEnv(mode, typeof envDir === "string" ? envDir : root, "");
     const rooms = (backend ??= roomBackend(env));
     logger.info(`  questloom rooms: ${describeRooms(rooms)}`);
+    logger.info(`  questloom storyteller: ${describeStoryteller(rooms)}`);
     server.httpServer?.on("close", () => {
       rooms.pool?.end().catch(() => undefined);
     });
