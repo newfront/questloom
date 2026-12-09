@@ -34,8 +34,25 @@ throwaway database with a random password.
 | `npm run typecheck` | TypeScript check |
 
 URL parameters: `?host`, `?join=CODE` (join as a player), `?share=SHARE` (load a campaign),
-`?speed=2` (animation speed, 0.5–6), and `?art=classic` or `?art=painted` (character art; also a
-toggle in **Meet the heroes**, remembered for the next game).
+`?speed=2` (animation speed, 0.5–6), and `?art=classic` or `?art=painted` (character art and
+backdrops; also a toggle in **Meet the heroes**, remembered for the next game).
+
+`?viewer` opens the backdrop viewer: each painted scene on the stage, with its weather, fog,
+lights, aurora and vignette switched on or off, at any time of day or in any dimension, and the
+camera panning or held. The URL keeps the view, for example
+`?viewer&scene=frostmarch/wilds-night&dim=silver-expanse&off=fog&cam=640`.
+
+## Painted backdrops
+
+With the painted art style, a scene with painted art (`assets/backdrops/<world>/<location>-<time>/`)
+replaces the procedural backdrop. Each scene is one WebP per parallax band, sized to the band:
+`sky` (1280×720), `far`, `mid` and `near` (transparent above their treeline), `ground` (from the
+horizon down) and `fg` (props in front of the party), plus light painted on black (`aurora`)
+that the stage screen-blends over the sky. `src/game/render/painted.ts` picks a scene for a
+world, location and time: the location's own scene at the nearest time, else (outdoors) the
+world's wilds. Other times of day and dimensions are color-graded from the painting. Weather,
+fog, lights and the vignette stay the engine's, on top. Frostmarch has three scenes so far:
+Shiverpine Valley by day and by night (with the aurora), and Rimehold at dusk.
 
 ## Where it runs
 
@@ -147,9 +164,10 @@ src/core/      deterministic engine, no browser APIs (runs in Node tests)
 src/session/   HostSession (game state machine), HostView builder, TableHost (players)
 src/net/       Room interface + transports (game server, BroadcastChannel, claude.ai), wire protocol
 src/game/      Phaser 4: StageScene, actors, backdrops, atmosphere
-src/ui/        host screen, phone controller, gallery (DOM)
+src/ui/        host screen, phone controller, gallery, backdrop viewer (DOM)
 skills/        campaign-weaver and table-narrator prompts (Agent Skills format)
-assets/        character art: gouache/ (painted 2× WebP, the default) and characters/ (classic SVG)
+assets/        character art: gouache/ (painted 2× WebP, the default) and characters/ (classic SVG);
+               backdrops/ (painted parallax layers per world and scene)
 tests/         Vitest suites, plus e2e/smoke.mjs and e2e/online.mjs
 docs/          recovery notes
 ```

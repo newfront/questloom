@@ -8,7 +8,15 @@ import { ART } from "./assets";
 import { DiceTray, type CheckRoll } from "./dice";
 import { Atmosphere } from "./render/atmosphere";
 import { Backdrop, VIEW_W } from "./render/backdrop";
-import { hexToInt } from "./render/palette";
+import {
+  PAINTED_MOODS,
+  PAINTED_SETS,
+  paintedGrade,
+  paintedKey,
+  paintedSetFor,
+  type PaintedSet,
+} from "./render/painted";
+import { hexToInt, mix } from "./render/palette";
 
 /**
  * The Stage: a single Phaser 4 scene that renders the campaign as a 2.5D side-view diorama.
@@ -23,7 +31,15 @@ export interface StageEnv {
   time: string;
   location?: string;
   seed: string;
+  /**
+   * The backdrop: a painted scene's ID (painted.ts PAINTED_SETS) or "procedural". By default, the
+   * best painted scene with the painted art style, else procedural.
+   */
+  backdrop?: string;
+  /** Effects to switch off (all are on by default); the backdrop viewer's toggles. */
+  fx?: Partial<Record<StageEffect, boolean>>;
 }
+export type StageEffect = "weather" | "fog" | "lights" | "aurora" | "vignette";
 
 const WORLD_W = 2560;
 const HERO_SLOTS = [
@@ -97,20 +113,28 @@ class StageScene extends Phaser.Scene {
   focusTarget(id: string | null) {
     for (const t of this.targets) this.actors.get(t)?.setTargetFocus(t === id, id !== null);
   }
+  /** Bumped by every setEnvironment call, so only the latest one builds. */
+  envToken = 0;
   async setEnvironment(env: StageEnv, transition = true) {
     await this.ready;
     if (this.env && JSON.stringify(this.env) === JSON.stringify(env)) return;
+    const token = ++this.envToken;
+    const world = WORLD_BY_ID[env.worldId];
+    const dim = DIMENSION_BY_ID[env.dimensionId];
+    // Load a painted scene's layers while the old scene still shows; if they fail, procedural.
+    let painted = this.paintedFor(env);
+    if (painted && !(await this.loadPainted(painted))) painted = null;
+    if (token !== this.envToken) return;
     const cam = this.cameras.main;
     if (transition && this.backdrop)
       await new Promise<void>((r) => {
         cam.fadeOut(220, 0, 0, 0);
         cam.once("camerafadeoutcomplete", () => r());
       });
+    if (token !== this.envToken) return;
     this.backdrop?.destroy();
     this.atmos?.destroy();
     this.env = env;
-    const world = WORLD_BY_ID[env.worldId];
-    const dim = DIMENSION_BY_ID[env.dimensionId];
     this.backdrop = new Backdrop(this, {
       world,
       dimension: dim,
@@ -118,9 +142,13 @@ class StageScene extends Phaser.Scene {
       location: env.location,
       seed: env.seed,
       worldWidth: WORLD_W,
+      painted,
+      grade: painted && paintedGrade(painted, env.time, dim?.visuals),
+      fx: env.fx,
     });
     this.backdrop.build();
-    const p = this.backdrop.palette;
+    const mood = (painted && PAINTED_MOODS[painted.id]) || {};
+    const p = { ...this.backdrop.palette, accent: mood.accent ?? this.backdrop.palette.accent };
     const dark =
       env.time === "night" ||
       env.time === "dusk" ||
@@ -128,18 +156,52 @@ class StageScene extends Phaser.Scene {
       env.location === "cavern" ||
       (dim?.visuals.brightness ?? 1) < 0.8;
     this.atmos = new Atmosphere(this, p, {
-      particles: [...(dim?.visuals.particles ?? []), ...world.weather],
+      particles: [...(dim?.visuals.particles ?? []), ...world.weather, ...(mood.particles ?? [])],
       fog: dim && dim.id !== "waking-world" ? p.fog : world.palette.fog,
       fogDensity: Math.max(dim?.visuals.fogDensity ?? 0.12, env.time === "dawn" ? 0.35 : 0.12),
       dark,
       worldWidth: WORLD_W,
+      // A painting already has its time's darkness: a near-white ambient and a softer vignette
+      // keep it as painted, so the lights only add.
+      ambient: painted ? mix("#e4e6f0", p.skyBottom, 0.15) : undefined,
+      vignette: painted ? 0.28 : undefined,
+      fx: env.fx,
     });
     this.atmos.build();
-    this.atmos.addAccentLights([400, 1150, 1900, 2350]);
-    for (const img of this.backdrop.litImages()) img.setLighting(dark);
-    for (const a of this.actors.values()) a.sprite.setLighting(dark);
+    if (!painted) this.atmos.addAccentLights([400, 1150, 1900, 2350]);
+    else if (mood.lights) this.atmos.addAccentLights(mood.lights, 0.8);
+    const lit = dark && env.fx?.lights !== false;
+    for (const img of this.backdrop.litImages()) img.setLighting(lit);
+    for (const a of this.actors.values()) a.sprite.setLighting(lit);
     cam.setBackgroundColor(hexToInt(p.skyBottom));
     if (transition) cam.fadeIn(320, 0, 0, 0);
+  }
+  /** The painted scene an environment asks for: by ID, or the best match for the art style. */
+  paintedFor(env: StageEnv): PaintedSet | null {
+    if (env.backdrop === "procedural") return null;
+    if (env.backdrop) return PAINTED_SETS[env.backdrop] ?? null;
+    return paintedSetFor(env.worldId, env.location, env.time);
+  }
+  /** Loads a painted scene's layers (once; textures stay cached). Resolves false if any fail. */
+  async loadPainted(set: PaintedSet) {
+    const urls = Object.values(set.layers);
+    const missing = urls.filter((url) => !this.textures.exists(paintedKey(url)));
+    if (missing.length) {
+      await new Promise<void>((resolve) => {
+        for (const url of missing) this.load.image(paintedKey(url), url);
+        this.load.once(Phaser.Loader.Events.COMPLETE, () => resolve());
+        this.load.start();
+      });
+    }
+    return urls.every((url) => this.textures.exists(paintedKey(url)));
+  }
+  /** Holds the camera at a scroll position (stops the designer's pan); the backdrop viewer's scrub. */
+  holdCamera(scrollX: number) {
+    this.panTween?.stop();
+    this.panTween = undefined;
+    const cam = this.cameras.main;
+    cam.stopFollow();
+    cam.scrollX = Phaser.Math.Clamp(scrollX, 0, WORLD_W - VIEW_W);
   }
   get palette() {
     return this.backdrop?.palette;

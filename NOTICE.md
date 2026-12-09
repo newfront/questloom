@@ -18,13 +18,17 @@ https://slyflourish.com/lazy_5e_monster_building_resource_document.html, license
 Creative Commons Attribution 4.0 International License
 (https://creativecommons.org/licenses/by/4.0/).
 
-## Character art
+## Character and backdrop art
 
 The painted hero and enemy art in `assets/gouache/` (the default style) was generated for
 Questloom with Google's Gemini image model (Nano Banana Pro, `gemini-3-pro-image`), from the
 game's own character descriptions and a gouache picture-book art direction, then cut out and
 fitted to the original sprites' frames. The images carry Google's invisible SynthID watermark.
 They depict Questloom's original characters and generic fantasy creatures.
+
+The painted backdrops in `assets/backdrops/` were generated the same way, from Questloom's own
+scene descriptions in the same art direction: a master painting per scene, then each parallax
+layer painted from it, keyed and fitted to the stage's bands. They carry SynthID too.
 
 The classic hero and enemy art in `assets/characters/` (`?art=classic`) is stylized vector art
 drawn for Questloom, licensed under the Creative Commons Attribution 4.0 International License

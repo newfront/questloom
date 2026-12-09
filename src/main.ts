@@ -98,8 +98,14 @@ function start() {
     ),
   );
 }
+/** The backdrop viewer: painted scenes on the stage, with their effects switchable. */
+async function viewer() {
+  const { startViewer } = await import("./ui/viewer");
+  await startViewer(root, params);
+}
 const join = params.get("join");
 const share = params.get("share") ?? undefined;
-if (join) player(join);
+if (params.has("viewer")) viewer();
+else if (join) player(join);
 else if (params.has("host") || share) host(share);
 else start();

@@ -222,6 +222,19 @@ const RECIPES = {
       { sf: 0.8, depth: -22, scale: [0.35, 0.1], alpha: [0.9, 0], quantity: 1, frequency: 260 },
     ],
   },
+  // Painted night skies (painted.ts PAINTED_MOODS): stars that fade in and out (`pulse`) where
+  // they are.
+  twinkle: {
+    tex: "p-spark",
+    tint: () => 0xf4f8ff,
+    blend: Phaser.BlendModes.ADD,
+    speedX: [0, 0],
+    speedY: [0, 0],
+    lifespan: 2600,
+    y: [14, 300],
+    pulse: true,
+    layers: [{ sf: 0, depth: -98, scale: [0.55, 0.3], alpha: [1, 0], quantity: 1, frequency: 240 }],
+  },
   wisps: {
     tex: "p-dot",
     tint: (p) => hexToInt(lighten(p.fog, 0.4)),
@@ -249,19 +262,25 @@ export class Atmosphere {
   build() {
     ensureParticleTextures(this.scene);
     const { scene, palette: p, spec } = this;
-    for (const kind of [...new Set<string>(spec.particles)].slice(0, 3)) {
+    // Effect switches (the backdrop viewer's): every effect is on unless switched off.
+    const fx = spec.fx ?? {};
+    const kinds = fx.weather === false ? [] : [...new Set<string>(spec.particles)].slice(0, 3);
+    for (const kind of kinds) {
       const r = RECIPES[kind];
       if (!r) continue;
       for (const layer of r.layers) {
         const w = bandWidth(layer.sf, spec.worldWidth);
+        const y = r.y ?? (r.fromBottom ? [720 * 0.55, 720] : [-40, 144]);
         const emitter = scene.add.particles(0, 0, r.tex, {
           x: { min: -60, max: w + 60 },
-          y: r.fromBottom ? { min: 720 * 0.55, max: 720 } : { min: -40, max: 144 },
+          y: { min: y[0], max: y[1] },
           speedX: { min: r.speedX[0], max: r.speedX[1] },
           speedY: { min: r.speedY[0], max: r.speedY[1] },
           lifespan: r.lifespan,
           scale: { start: layer.scale[0], end: layer.scale[1] },
-          alpha: { start: layer.alpha[0], end: layer.alpha[1] },
+          alpha: r.pulse
+            ? { values: [0, layer.alpha[0], 0] }
+            : { start: layer.alpha[0], end: layer.alpha[1] },
           rotate: r.rotate ? { min: 0, max: 360 } : 0,
           quantity: layer.quantity,
           frequency: layer.frequency,
@@ -274,7 +293,7 @@ export class Atmosphere {
       }
     }
     const fogAlpha = Math.min(0.5, 0.06 + spec.fogDensity * 0.6);
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < (fx.fog === false ? 0 : 3); i++) {
       const fog = scene.add
         .image(-200 + i * 600, 470 + i * 40, "fog-band")
         .setOrigin(0, 0.5)
@@ -295,10 +314,18 @@ export class Atmosphere {
     }
     const cam = scene.cameras.main;
     cam.filters.external.clear();
-    cam.filters.external.addVignette(0.5, 0.5, spec.dark ? 0.9 : 1.1, spec.dark ? 0.45 : 0.18);
-    if (spec.dark) {
+    if (fx.vignette !== false)
+      cam.filters.external.addVignette(
+        0.5,
+        0.5,
+        spec.dark ? 0.9 : 1.1,
+        spec.dark ? (spec.vignette ?? 0.45) : 0.18,
+      );
+    if (spec.dark && fx.lights !== false) {
       scene.lights.enable();
-      scene.lights.setAmbientColor(hexToInt(mix(lighten(p.skyBottom, 0.35), "#6a6c88", 0.5)));
+      scene.lights.setAmbientColor(
+        hexToInt(spec.ambient ?? mix(lighten(p.skyBottom, 0.35), "#6a6c88", 0.5)),
+      );
       this.partyLight = scene.lights.addLight(200, 600, 560, hexToInt(p.light), 2.4, 140);
       this.lightsOn = true;
     } else scene.lights.disable();
@@ -307,10 +334,10 @@ export class Atmosphere {
     return this.lightsOn;
   }
   /** Small accent lights (crystals, windows, braziers) along the lane. */
-  addAccentLights(xs) {
+  addAccentLights(xs, intensity = 1.6) {
     if (!this.lightsOn) return;
     for (const x of xs)
-      this.scene.lights.addLight(x, 560, 260, hexToInt(this.palette.accent), 1.6, 90);
+      this.scene.lights.addLight(x, 560, 260, hexToInt(this.palette.accent), intensity, 90);
   }
   destroy() {
     for (const o of this.objects) o.destroy();
