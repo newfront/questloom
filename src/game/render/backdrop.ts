@@ -1,4 +1,6 @@
+import Phaser from "phaser";
 import { createRng } from "../../core/rng";
+import { paintedKey, type Grade, type PaintedLayer, type PaintedSet } from "./painted";
 import { darken, gradeForDimension, gradeForTime, haze, hexToInt, lighten, mix } from "./palette";
 import { SILHOUETTES } from "./silhouettes";
 
@@ -12,6 +14,9 @@ const BANDS = [
 ];
 export const bandWidth = (sf, worldWidth) =>
   Math.ceil(VIEW_W + Math.max(0, worldWidth - VIEW_W) * sf) + 4;
+/** The ground's horizon on screen; painted grounds keep 6 transparent rows above it. */
+const HORIZON = 520;
+const PAINTED_GROUND_Y = HORIZON - 6;
 /** Location kinds swap in silhouettes so each scene in a world looks different. */
 function layersFor(world, location) {
   const l = { ...world.layers };
@@ -50,6 +55,8 @@ export class Backdrop {
   spec;
   palette;
   images = [];
+  /** The images on the lane plane (near, ground, foreground), which take the scene's lights. */
+  lit = [];
   keys = [];
   floatTweens = [];
   constructor(scene, spec) {
@@ -62,6 +69,7 @@ export class Backdrop {
     );
   }
   build() {
+    if (this.spec.painted) return this.buildPainted();
     const { spec, palette: p } = this;
     const rng = createRng(`${spec.seed}|backdrop|${spec.world.id}|${spec.location ?? ""}`);
     const layers = layersFor(spec.world, spec.location);
@@ -114,19 +122,123 @@ export class Backdrop {
         .setDepth(band.depth);
       if (band.id === "fg") img.setAlpha(0.92);
       this.images.push(img);
-      const float = spec.dimension?.visuals.float ?? 0;
-      if (float > 0 && (band.id === "far" || band.id === "mid"))
-        this.floatTweens.push(
-          this.scene.tweens.add({
-            targets: img,
-            y: y - float * (band.id === "far" ? 1 : 0.6),
-            duration: 3200 + rng.int(0, 1200),
-            yoyo: true,
-            repeat: -1,
-            ease: "Sine.easeInOut",
-          }),
-        );
+      if (band.sf >= 0.6) this.lit.push(img);
+      this.addFloat(img, band.id, rng);
     }
+  }
+  /** Dimensions with `float` bob the far and mid layers gently. */
+  addFloat(img, band, rng) {
+    const float = this.spec.dimension?.visuals.float ?? 0;
+    if (float > 0 && (band === "far" || band === "mid"))
+      this.floatTweens.push(
+        this.scene.tweens.add({
+          targets: img,
+          y: img.y - float * (band === "far" ? 1 : 0.6),
+          duration: 3200 + rng.int(0, 1200),
+          yoyo: true,
+          repeat: -1,
+          ease: "Sine.easeInOut",
+        }),
+      );
+  }
+  /**
+   * A painted scene (painted.ts): one image per band, its bottom edge on the band's bottom line
+   * (the ground's top on the horizon), and the aurora's light added over the sky.
+   */
+  buildPainted() {
+    const { scene, spec } = this;
+    const set: PaintedSet = spec.painted;
+    const rng = createRng(`${spec.seed}|painted|${set.id}`);
+    const add = (layer: PaintedLayer, y: number, originY: number, sf: number, depth: number) => {
+      const url = set.layers[layer];
+      if (!url || !scene.textures.exists(paintedKey(url))) return null;
+      const key = spec.grade ? this.graded(paintedKey(url), layer, spec.grade) : paintedKey(url);
+      const img = scene.add
+        .image(0, y, key)
+        .setOrigin(0, originY)
+        .setScrollFactor(sf, 0)
+        .setDepth(depth);
+      this.images.push(img);
+      return img;
+    };
+    add("sky", 0, 0, 0, -100)?.setDisplaySize(VIEW_W, 720);
+    if (spec.fx?.aurora !== false) {
+      const aurora = add("aurora", 0, 0, 0, -99);
+      if (aurora) {
+        // Light painted on black: screen-blended, it only ever brightens the sky behind it.
+        aurora.setDisplaySize(VIEW_W, 720).setBlendMode(Phaser.BlendModes.SCREEN).setAlpha(0.9);
+        const tween = (props, duration) =>
+          this.floatTweens.push(
+            scene.tweens.add({
+              targets: aurora,
+              ...props,
+              duration,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            }),
+          );
+        tween({ alpha: 0.5 }, 4600 + rng.int(0, 1400));
+        // A slow sway; the stretch keeps both side edges off screen.
+        tween(
+          { x: -24, scaleX: aurora.scaleX * 1.04, scaleY: aurora.scaleY * 1.06 },
+          9000 + rng.int(0, 2000),
+        );
+      }
+    }
+    for (const band of BANDS) {
+      const img =
+        band.id === "ground"
+          ? add("ground", PAINTED_GROUND_Y, 0, 1, band.depth)
+          : add(band.id as PaintedLayer, band.top + band.height, 1, band.sf, band.depth);
+      if (!img) continue;
+      // The lane's lights fall on the ground and foreground; the near layer's painting already
+      // has its own light (lit windows, moonlit boughs).
+      if (band.id === "ground" || band.id === "fg") this.lit.push(img);
+      this.addFloat(img, band.id, rng);
+    }
+  }
+  /** A graded copy of a painted layer, baked once into a canvas (no per-frame cost). */
+  graded(key: string, layer: PaintedLayer, g: Grade) {
+    const src = this.scene.textures.get(key).getSourceImage() as CanvasImageSource & {
+      width: number;
+      height: number;
+    };
+    const canvas = (w, h) => {
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      return c;
+    };
+    const { width: w, height: h } = src;
+    const a = canvas(w, h);
+    const ctx = a.getContext("2d");
+    ctx.drawImage(src, 0, 0);
+    // Tints mix into the paint only ("source-atop" keeps the alpha). The aurora is light on
+    // black, and tinting its black would light up the whole sky.
+    ctx.globalCompositeOperation = "source-atop";
+    if (layer !== "aurora")
+      for (const t of g.tints) {
+        ctx.globalAlpha = t.amount;
+        ctx.fillStyle = t.color;
+        ctx.fillRect(0, 0, w, h);
+      }
+    if (layer === "sky" && g.sky) {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, g.sky.top);
+      grad.addColorStop(1, g.sky.bottom);
+      ctx.globalAlpha = g.sky.amount;
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+    let out = a;
+    if (g.saturation !== 1 || g.brightness !== 1) {
+      out = canvas(w, h);
+      const octx = out.getContext("2d");
+      octx.filter = `saturate(${g.saturation}) brightness(${g.brightness})`;
+      octx.drawImage(a, 0, 0);
+    }
+    return this.addTexture(`bd-${layer}`, out);
   }
   addSky(rng, night) {
     const { palette: p, spec } = this;
@@ -349,13 +461,15 @@ export class Backdrop {
   }
   /** Images that sit on the lane plane and can receive lights. */
   litImages() {
-    return this.images.filter((_, i) => i >= 3);
+    return this.lit;
   }
   destroy() {
     for (const t of this.floatTweens) t.stop();
     for (const img of this.images) img.destroy();
     for (const k of this.keys) if (this.scene.textures.exists(k)) this.scene.textures.remove(k);
     this.images.length = 0;
+    this.lit = [];
+    this.floatTweens = [];
     this.keys = [];
   }
 }

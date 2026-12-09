@@ -195,6 +195,16 @@ button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); bac
 .card .sub { font-size: 0.8rem; color: var(--arcane); }
 .card p { font-size: 0.84rem; color: var(--muted); }
 
+/* ---------------------------------------------------------------- backdrop viewer (?viewer) */
+#app.viewer { display: flex; flex-direction: column; height: 100%; }
+.viewer-stage { flex: 1; min-height: 0; background: #000; }
+.viewer-stage canvas { display: block; }
+.viewer-bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 14px; background: var(--glass); border-top: 1px solid var(--line); }
+.viewer-bar .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.viewer-bar .label { color: var(--muted); font-size: 0.84rem; margin-right: 2px; }
+.viewer-bar select { min-height: 32px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--ink-3); font-size: 0.86rem; }
+.viewer-bar input[type='range'] { width: min(220px, 40vw); accent-color: var(--gold); }
+
 /* ---------------------------------------------------------------- phone controller */
 .phone { max-width: 560px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-height: 100%; }
 .phone .panel { padding: 14px; }
