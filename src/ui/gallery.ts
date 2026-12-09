@@ -2,10 +2,17 @@ import { BOSSES } from "../core/data/bosses";
 import { CLASS_BY_ID, SPECIES_BY_ID } from "../core/data/classes";
 import { HEROES } from "../core/data/heroes";
 import { MONSTERS } from "../core/data/monsters";
-import { ART } from "../game/assets";
+import {
+  ART,
+  ART_STYLE,
+  ART_STYLES,
+  artUrl,
+  rememberArtStyle,
+  type ArtStyle,
+} from "../game/assets";
 import { button, h } from "./dom";
 
-/** Character gallery: the 10 heroes and 10 enemies drawn for Questloom (assets/characters). */
+/** Character gallery: the 10 heroes and 10 enemies, in either art style (assets/gouache, assets/characters). */
 const ENEMY_ORDER = [
   "goblin",
   "kobold",
@@ -35,7 +42,12 @@ export function showGallery() {
         "div",
         { class: "art" },
         ART[hero.art]
-          ? h("img", { src: ART[hero.art].url, alt: hero.name, loading: "lazy" })
+          ? h("img", {
+              src: ART[hero.art].url,
+              alt: hero.name,
+              loading: "lazy",
+              "data-art": hero.art,
+            })
           : null,
       ),
       h("h3", null, hero.name),
@@ -59,7 +71,7 @@ export function showGallery() {
       h(
         "div",
         { class: "art" },
-        art ? h("img", { src: art.url, alt: name, loading: "lazy" }) : null,
+        art ? h("img", { src: art.url, alt: name, loading: "lazy", "data-art": art.id }) : null,
       ),
       h("h3", null, name),
       h(
@@ -75,6 +87,33 @@ export function showGallery() {
       h("p", null, blurb),
     );
   });
+  // The art style toggle swaps every picture here at once, and the stage uses the choice from
+  // the next game hosted (its textures load once per page).
+  const CREDITS: Record<ArtStyle, string> = {
+    painted:
+      "Painted in gouache for Questloom with Google's Gemini image model, from the game's own character descriptions. The stage uses this style from the next game you host.",
+    classic:
+      "Stylized vector art drawn for Questloom (CC BY 4.0). The stage uses this style from the next game you host.",
+  };
+  const LORE =
+    " Creatures follow common fantasy lore and the SRD 5.2.1; nothing here is product identity.";
+  let style: ArtStyle = ART_STYLE;
+  const credit = h("p", { class: "muted" }, CREDITS[style] + LORE);
+  const styleButtons = (Object.keys(ART_STYLES) as ArtStyle[]).map((s) =>
+    button(ART_STYLES[s], () => setStyle(s), {
+      class: "small",
+      "aria-pressed": String(s === style),
+    }),
+  );
+  function setStyle(next: ArtStyle) {
+    style = next;
+    rememberArtStyle(next);
+    for (const img of (overlay as HTMLElement).querySelectorAll<HTMLImageElement>("img[data-art]"))
+      img.src = artUrl(img.dataset.art, next);
+    for (const [i, s] of (Object.keys(ART_STYLES) as ArtStyle[]).entries())
+      styleButtons[i].setAttribute("aria-pressed", String(s === next));
+    credit.textContent = CREDITS[next] + LORE;
+  }
   const overlay = h(
     "div",
     {
@@ -94,11 +133,8 @@ export function showGallery() {
         h("h1", null, "Heroes & enemies"),
         button("Close ✕", close, { class: "small" }),
       ),
-      h(
-        "p",
-        { class: "muted" },
-        "Stylized vector art drawn for Questloom (CC BY 4.0). Creatures follow common fantasy lore and the SRD 5.2.1; nothing here is product identity.",
-      ),
+      h("div", { class: "row" }, ...styleButtons),
+      credit,
       h("h2", null, "Heroes"),
       h("div", { class: "gallery" }, heroes),
       h("h2", null, "Enemies"),

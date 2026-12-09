@@ -33,8 +33,9 @@ throwaway database with a random password.
 | `npm run test:e2e:neon` | The same on Neon Postgres and Neon Realtime (`.env.neon.local`) |
 | `npm run typecheck` | TypeScript check |
 
-URL parameters: `?host`, `?join=CODE` (join as a player), `?share=SHARE` (load a campaign), and
-`?speed=2` (animation speed, 0.5–6).
+URL parameters: `?host`, `?join=CODE` (join as a player), `?share=SHARE` (load a campaign),
+`?speed=2` (animation speed, 0.5–6), and `?art=classic` or `?art=painted` (character art; also a
+toggle in **Meet the heroes**, remembered for the next game).
 
 ## Where it runs
 
@@ -148,7 +149,7 @@ src/net/       Room interface + transports (game server, BroadcastChannel, claud
 src/game/      Phaser 4: StageScene, actors, backdrops, atmosphere
 src/ui/        host screen, phone controller, gallery (DOM)
 skills/        campaign-weaver and table-narrator prompts (Agent Skills format)
-assets/        character SVGs
+assets/        character art: gouache/ (painted 2× WebP, the default) and characters/ (classic SVG)
 tests/         Vitest suites, plus e2e/smoke.mjs and e2e/online.mjs
 docs/          recovery notes
 ```

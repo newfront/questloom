@@ -20,8 +20,14 @@ Creative Commons Attribution 4.0 International License
 
 ## Character art
 
-The hero and enemy art in `assets/characters/` is stylized vector art drawn for Questloom,
-licensed under the Creative Commons Attribution 4.0 International License
+The painted hero and enemy art in `assets/gouache/` (the default style) was generated for
+Questloom with Google's Gemini image model (Nano Banana Pro, `gemini-3-pro-image`), from the
+game's own character descriptions and a gouache picture-book art direction, then cut out and
+fitted to the original sprites' frames. The images carry Google's invisible SynthID watermark.
+They depict Questloom's original characters and generic fantasy creatures.
+
+The classic hero and enemy art in `assets/characters/` (`?art=classic`) is stylized vector art
+drawn for Questloom, licensed under the Creative Commons Attribution 4.0 International License
 (https://creativecommons.org/licenses/by/4.0/).
 
 Credit: **TODO: add the artist's name.** (The original notice was not in the build this source was
