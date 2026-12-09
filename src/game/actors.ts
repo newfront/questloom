@@ -48,6 +48,8 @@ export class Actor {
   glowTween: Phaser.Tweens.Tween | undefined;
   idle;
   baseScale;
+  /** The sprite's own scale: baseScale over the texture's resolution (2× painted art). */
+  spriteScale;
   facing;
   homeX;
   homeY;
@@ -58,6 +60,7 @@ export class Actor {
     const info = ART[opts.art];
     const key = info && scene.textures.exists(info.key) ? info.key : "__MISSING";
     this.baseScale = ART_SCALE * (opts.scale ?? 1);
+    this.spriteScale = this.baseScale / (info?.res ?? 1);
     this.facing = opts.facing;
     this.homeX = opts.x;
     this.homeY = opts.y;
@@ -80,7 +83,7 @@ export class Actor {
       .ellipse(0, 0, w * 0.56 * this.baseScale, 34 * this.baseScale)
       .setVisible(false);
     this.sprite = scene.add.image(0, 0, key).setOrigin(0.5, info ? info.originY : 1);
-    this.sprite.setScale(this.baseScale * opts.facing, this.baseScale);
+    this.sprite.setScale(this.spriteScale * opts.facing, this.spriteScale);
     if (opts.tint !== undefined) this.sprite.setTint(opts.tint);
     if (opts.lit) this.sprite.setLighting(true);
     const top = -(info ? info.h - 20 : 300) * this.baseScale;
@@ -129,10 +132,10 @@ export class Actor {
   }
   startIdle() {
     this.idle?.stop();
-    this.sprite.scaleY = this.baseScale;
+    this.sprite.scaleY = this.spriteScale;
     this.idle = this.scene.tweens.add({
       targets: this.sprite,
-      scaleY: this.baseScale * 1.018,
+      scaleY: this.spriteScale * 1.018,
       duration: 1100 + Math.random() * 500,
       yoyo: true,
       repeat: -1,
@@ -230,7 +233,9 @@ export class Actor {
     this.targetRing.setStrokeStyle(4, color, 0.95).setFillStyle(color, 0.14).setVisible(true);
     if (this.scene.renderer.type === Phaser.WEBGL) {
       if (!this.sprite.filters) this.sprite.enableFilters();
-      this.glow = this.sprite.filters.internal.addGlow(color, 3, 0, 1, false, 10, 14);
+      // The glow's reach is in texture pixels: scale it by the art's resolution (2× painted).
+      const reach = ART[this.opts.art]?.res ?? 1;
+      this.glow = this.sprite.filters.internal.addGlow(color, 3, 0, reach, false, 10, 14);
     }
     const pulse = { t: 0 };
     this.glowTween = this.scene.tweens.add({

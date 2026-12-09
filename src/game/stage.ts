@@ -67,7 +67,9 @@ class StageScene extends Phaser.Scene {
   }
   preload() {
     for (const info of Object.values(ART))
-      this.load.svg(info.key, info.url, { width: info.w, height: info.h });
+      if (info.format === "svg")
+        this.load.svg(info.key, info.url, { width: info.w, height: info.h });
+      else this.load.image(info.key, info.url);
   }
   create() {
     this.cameras.main.setBounds(0, 0, WORLD_W, 720);

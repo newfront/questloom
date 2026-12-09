@@ -190,6 +190,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .card { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
 .card .art { height: 170px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 85%, rgba(232, 176, 74, 0.16), transparent 60%); border-radius: 10px; }
 .card .art img { max-height: 160px; max-width: 100%; object-fit: contain; }
+/* The gallery's art style toggle: the pressed button is the style shown. */
+button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(232, 176, 74, 0.12); }
 .card .sub { font-size: 0.8rem; color: var(--arcane); }
 .card p { font-size: 0.84rem; color: var(--muted); }
 
