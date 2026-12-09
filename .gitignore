@@ -14,3 +14,6 @@ tests/e2e/screenshots/
 .vercel
 .env*
 !.env.example
+
+# Local scratch space: art experiments, prompts and generated images (never committed)
+scratch/
