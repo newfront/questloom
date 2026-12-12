@@ -12,6 +12,11 @@ export interface TableHooks {
   onFreeAction?: (peer: string, heroId: string, text: string) => void;
   /** True while the host screen's d20 is still rolling; phones get the result when it lands. */
   rolling?: () => boolean;
+  /**
+   * The d20 a player rolled at the table for the pending check (0: let the game roll). Without
+   * this hook the table resolves the check itself.
+   */
+  onRoll?: (peer: string, natural: number) => void;
 }
 
 /** A connected phone. */
@@ -20,6 +25,15 @@ export interface TablePlayer {
   name: string;
   hero?: string;
   ready: boolean;
+  /** Rolls real dice: their hero's checks wait for the d20 they roll. */
+  dice: boolean;
+}
+
+/** d20s from a phone: whole numbers 1–20, at most 8. */
+function naturals(v: unknown): number[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const out = v.filter((n) => Number.isInteger(n) && n >= 1 && n <= 20).slice(0, 8);
+  return out.length ? out : undefined;
 }
 
 export class TableHost {
@@ -87,8 +101,14 @@ export class TableHost {
       const name = cleanText(p.name, 24) || "Player";
       const hero = typeof p.hero === "string" && party.has(p.hero) ? p.hero : undefined;
       const prev = this.players.get(peer.peer);
-      const next = { peer: peer.peer, name, hero, ready: p.ready === 1 };
-      if (!prev || prev.name !== next.name || prev.hero !== next.hero || prev.ready !== next.ready)
+      const next = { peer: peer.peer, name, hero, ready: p.ready === 1, dice: p.dice === 1 };
+      if (
+        !prev ||
+        prev.name !== next.name ||
+        prev.hero !== next.hero ||
+        prev.ready !== next.ready ||
+        prev.dice !== next.dice
+      )
         playersChanged = true;
       this.players.set(peer.peer, next);
       for (const [h, owner] of Object.entries(this.claims))
@@ -108,7 +128,7 @@ export class TableHost {
       )
         s.vote(peer.peer, p.vote[1]);
       if (Array.isArray(p.act) && this.fresh(peer.peer, "act", p.act[0])) {
-        const [, heroId, actionId, targetId] = p.act;
+        const [, heroId, actionId, targetId, rolled] = p.act;
         if (
           typeof heroId === "string" &&
           this.claims[heroId] === peer.peer &&
@@ -118,7 +138,23 @@ export class TableHost {
             heroId,
             actionId.slice(0, 40),
             typeof targetId === "string" && targetId ? targetId.slice(0, 60) : undefined,
+            naturals(rolled),
           );
+      }
+      // The d20 for a pending check, from the player of the hero who rolls it.
+      if (Array.isArray(p.roll) && this.fresh(peer.peer, "roll", p.roll[0])) {
+        const n = p.roll[1];
+        const ask = s.pendingRoll;
+        if (
+          ask &&
+          this.claims[ask.heroId] === peer.peer &&
+          Number.isInteger(n) &&
+          n >= 0 &&
+          n <= 20
+        ) {
+          if (this.hooks.onRoll) this.hooks.onRoll(peer.peer, n);
+          else s.resolve(ask.optionId, n || undefined);
+        }
       }
       if (Array.isArray(p.reroll) && this.fresh(peer.peer, "reroll", p.reroll[0])) {
         const slot = p.reroll[1];
@@ -151,5 +187,9 @@ export class TableHost {
   playerFor(heroId) {
     const peer = this.claims[heroId];
     return peer ? this.players.get(peer) : undefined;
+  }
+  /** Whether a hero's checks wait for a d20 rolled at the table by its player's phone. */
+  rollsByHand(heroId) {
+    return !!this.playerFor(heroId)?.dice;
   }
 }

@@ -47,6 +47,9 @@ export class HostSession {
   votes = new Map();
   custom = [];
   lastCheck;
+  /** A check waiting for a d20 rolled at the table (see askRoll); votes are closed meanwhile. */
+  pendingRoll:
+    { optionId: string; heroId: string; skill: string; dc: number; mode: string } | undefined;
   lastFight;
   engine;
   surprise;
@@ -190,6 +193,7 @@ export class HostSession {
     this.fights = 0;
     this.outcome = undefined;
     this.lastCheck = undefined;
+    this.pendingRoll = undefined;
     this.lastFight = undefined;
     this.engine = undefined;
     this.heroHp = {};
@@ -223,6 +227,7 @@ export class HostSession {
     this.votes.clear();
     this.custom = [];
     this.lastCheck = undefined;
+    this.pendingRoll = undefined;
     this.lastFight = undefined;
     this.phase = "scene";
     const { bp, text } = this.scene();
@@ -262,7 +267,7 @@ export class HostSession {
     return [...text.approaches.map((a) => ({ ...a })), ...this.custom];
   }
   vote(voter, optionId) {
-    if (this.phase !== "scene" || this.sceneStage !== "open") return;
+    if (this.phase !== "scene" || this.sceneStage !== "open" || this.pendingRoll) return;
     if (!this.options().some((o) => o.id === optionId)) return;
     if (this.votes.get(voter) === optionId) return;
     this.votes.set(voter, optionId);
@@ -318,15 +323,48 @@ export class HostSession {
       mode: combineModes(adv, dis),
     };
   }
-  /** Resolves the chosen option (default: the vote leader, else the first option). */
-  resolve(optionId?: string) {
-    if (this.phase !== "scene" || this.sceneStage !== "open" || this.isFightScene()) return null;
+  /** The option a roll would resolve: the one given, else the vote leader, else the first. */
+  chosenOption(optionId?: string) {
     const opts = this.options();
-    const o = opts.find((x) => x.id === optionId) ?? this.leading() ?? opts[0];
+    return opts.find((x) => x.id === optionId) ?? this.leading() ?? opts[0];
+  }
+  /**
+   * Holds the chosen option's check for a d20 rolled at the table (physical dice): the player of
+   * the hero who rolls types it in, and resolve(optionId, natural) finishes the check.
+   */
+  askRoll(optionId?: string) {
+    if (this.phase !== "scene" || this.sceneStage !== "open" || this.isFightScene()) return null;
+    const o = this.chosenOption(optionId);
     if (!o) return null;
+    const p = this.preview(o);
+    this.pendingRoll = {
+      optionId: o.id,
+      heroId: p.hero.id,
+      skill: o.skill,
+      dc: o.dc,
+      mode: p.mode,
+    };
+    this.emit();
+    return this.pendingRoll;
+  }
+  cancelRoll() {
+    if (!this.pendingRoll) return;
+    this.pendingRoll = undefined;
+    this.emit();
+  }
+  /**
+   * Resolves the chosen option (default: the vote leader, else the first option). `natural` is a
+   * d20 rolled at the table: the die kept (the higher with advantage, the lower with disadvantage).
+   */
+  resolve(optionId?: string, natural?: number) {
+    if (this.phase !== "scene" || this.sceneStage !== "open" || this.isFightScene()) return null;
+    const o = this.chosenOption(optionId ?? this.pendingRoll?.optionId);
+    if (!o) return null;
+    this.pendingRoll = undefined;
     const { bp: scene } = this.scene();
     const p = this.preview(o);
-    const roll = rollD20(this.rng, p.mode);
+    const hand = Number.isInteger(natural) && natural >= 1 && natural <= 20;
+    const roll = hand ? { natural, rolls: [natural], mode: p.mode } : rollD20(this.rng, p.mode);
     const total = roll.natural + p.modifier;
     const success = total >= o.dc;
     const perFailure = (DIMENSION_BY_ID[this.bp.dimensionId]?.rules ?? []).reduce(
@@ -348,6 +386,7 @@ export class HostSession {
       mode: p.mode,
       rolls: roll.rolls,
       natural: roll.natural,
+      hand: hand || undefined,
       modifier: p.modifier,
       total,
       success,
@@ -424,6 +463,7 @@ export class HostSession {
     this.addDoom(1);
     this.sceneStage = "result";
     this.lastCheck = undefined;
+    this.pendingRoll = undefined;
     this.emit();
   }
   finish(outcome) {
@@ -499,9 +539,10 @@ export class HostSession {
   waitingHeroes() {
     return this.engine?.pendingHeroes().map((c) => c.refId) ?? [];
   }
-  plan(heroId: string, actionId: string, targetId?: string) {
+  /** `naturals`: d20s rolled at the table for the action's attack rolls. */
+  plan(heroId: string, actionId: string, targetId?: string, naturals?: number[]) {
     if (!this.engine || this.phase !== "combat") return { ok: false, error: "No fight" };
-    const res = this.engine.plan(`hero-${heroId}`, actionId, targetId);
+    const res = this.engine.plan(`hero-${heroId}`, actionId, targetId, naturals);
     if (res.ok) this.emit();
     return res;
   }

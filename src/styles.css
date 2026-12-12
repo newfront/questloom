@@ -205,6 +205,13 @@ button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); bac
 .viewer-bar select { min-height: 32px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--ink-3); font-size: 0.86rem; }
 .viewer-bar input[type='range'] { width: min(220px, 40vw); accent-color: var(--gold); }
 
+/* ---------------------------------------------------------------- real dice (dice-entry.ts) */
+.d20pad .pad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.d20pad .pad button { min-height: 46px; padding: 6px 0; font: 700 1.15rem var(--serif); }
+.d20pad .pad button.crit { color: var(--gold); border-color: rgba(232, 176, 74, 0.5); }
+.d20pad .pad button.fumble { color: var(--bad); }
+.phone .d20pad .pad button { min-height: 52px; }
+
 /* ---------------------------------------------------------------- phone controller */
 .phone { max-width: 560px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-height: 100%; }
 .phone .panel { padding: 14px; }

@@ -12,6 +12,7 @@ import { ART } from "../game/assets";
 import { createGame } from "../game/stage";
 import { HostSession } from "../session/host-session";
 import { TableHost } from "../session/table";
+import { ATTACK_HINT, d20Pad, modeHint } from "./dice-entry";
 import { button, copyText, h, mount, storage, toast } from "./dom";
 import type { Phase } from "../net/protocol";
 import type { RuntimeDetection } from "../runtime";
@@ -57,6 +58,16 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
     .catch(() => undefined);
   let renderQueued = false;
   let narrating = store.get("questloom:narrate") === "1";
+  /** Real dice for the heroes played on this screen: checks and attacks wait for the d20 rolled. */
+  let handDice = store.get("questloom:dice") === "1";
+  /** A host-played hero's action, waiting for the d20s rolled at the table for its attacks. */
+  let handAttack: {
+    heroId: string;
+    actionId: string;
+    targetId?: string;
+    need: number;
+    got: number[];
+  } | null = null;
   let weaveStage = "";
   let weaveChars = 0;
   let selHero = null;
@@ -81,6 +92,8 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
       onFreeAction: (_peer, heroId, text) => {
         propose(heroId, text);
       },
+      // A phone's d20 for the pending check (0: let the game roll it).
+      onRoll: (_peer, natural) => finishRoll(natural),
     });
   async function propose(heroId, text) {
     const res = await session.proposeAction(runtime.llm, SKILLS.tableNarrator, heroId, text);
@@ -699,6 +712,8 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
             ),
           ),
         );
+      } else if (session.pendingRoll) {
+        parts.push(pendingRollPanel());
       } else {
         const opts = session.options();
         const tally = session.tally();
@@ -741,14 +756,10 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
             { class: "row actionbar" },
             button(
               leading ? `🎲 Roll: ${leading.label}` : "🎲 Roll the first choice",
-              () => {
-                const r = session.resolve();
-                if (!r) return;
-                revealCheck(r);
-                narrateCheck(r);
-              },
+              () => startRoll(),
               { class: "primary big grow" },
             ),
+            diceToggle(),
             button("Skip (costs 1 doom)", () => session.skipScene(), {
               class: "small ghost",
               title: "Move on without a roll: counts as a failure",
@@ -784,6 +795,65 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
         { class: "panel stack" },
         sceneHeader(),
         h("div", { class: "scene-grid" }, h("div", null, left), h("div", null, parts)),
+      ),
+    );
+  }
+  /** Heroes played on this screen roll real dice: their d20s are tapped in here. */
+  function diceToggle() {
+    return button(
+      "🎲 Real dice",
+      () => {
+        handDice = !handDice;
+        store.set("questloom:dice", handDice ? "1" : "0");
+        schedule();
+      },
+      {
+        class: "small ghost",
+        "aria-pressed": handDice ? "true" : "false",
+        title:
+          "Heroes played on this screen roll real d20s, and you tap in what you rolled. Phones choose for themselves.",
+      },
+    );
+  }
+  /** The roll button: a check rolled at the table waits for its d20; otherwise the game rolls. */
+  function startRoll() {
+    const o = session.chosenOption();
+    if (!o) return;
+    const heroId = session.preview(o).hero.id;
+    const byHand = hostControlled(heroId) ? handDice : !!table?.rollsByHand(heroId);
+    if (byHand) session.askRoll(o.id);
+    else finishRoll();
+  }
+  /** Resolves the chosen (or pending) check; `natural` is a d20 rolled at the table, 0: the game rolls. */
+  function finishRoll(natural?: number) {
+    const r = session.resolve(session.pendingRoll?.optionId, natural || undefined);
+    if (!r) return;
+    revealCheck(r);
+    narrateCheck(r);
+  }
+  /** A check waiting for its d20: tapped in here, or rolled on the player's phone. */
+  function pendingRollPanel() {
+    const ask = session.pendingRoll;
+    const who = HERO_BY_ID[ask.heroId]?.name.split(" ")[0] ?? "A hero";
+    if (hostControlled(ask.heroId))
+      return d20Pad({
+        title: `🎲 ${who}: ${ask.skill}, DC ${ask.dc}`,
+        hint: modeHint(ask.mode),
+        onPick: (n) => finishRoll(n),
+        onAuto: () => finishRoll(),
+        onBack: () => session.cancelRoll(),
+      });
+    const player = table?.playerFor(ask.heroId)?.name ?? "the player";
+    return h(
+      "div",
+      { class: "stack" },
+      h("h3", null, `🎲 ${player} rolls for ${who}: ${ask.skill}, DC ${ask.dc}`),
+      h("p", { class: "dim" }, `${modeHint(ask.mode)} The number goes in on their phone.`),
+      h(
+        "div",
+        { class: "row actionbar" },
+        button("Roll for them", () => finishRoll(), { class: "small" }),
+        button("Back to the vote", () => session.cancelRoll(), { class: "small ghost" }),
       ),
     );
   }
@@ -1058,13 +1128,31 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
   function hostControlled(heroId) {
     return !table?.claims[heroId];
   }
-  function planWith(targetId?: string) {
+  function planWith(targetId?: string, naturals?: number[]) {
     if (!pendingAct) return;
-    const res = session.plan(pendingAct.heroId, pendingAct.actionId, targetId);
+    const { heroId, actionId } = pendingAct;
+    const need =
+      handDice && !naturals ? (session.engine?.attackRolls(`hero-${heroId}`, actionId) ?? 0) : 0;
+    if (need > 0) {
+      // Real dice: tap in the attack rolls first (renderCombat shows the pad).
+      handAttack = { heroId, actionId, targetId, need, got: [] };
+      pendingAct = null;
+      schedule();
+      return;
+    }
+    const res = session.plan(heroId, actionId, targetId, naturals);
     if (!res.ok) toast(res.error);
     pendingAct = null;
     selHero = null;
     schedule();
+  }
+  /** A host-played hero's attack rolls are in (or handed to the game): plan the action. */
+  function planHandAttack(naturals: number[]) {
+    const a = handAttack;
+    handAttack = null;
+    if (!a) return;
+    pendingAct = { heroId: a.heroId, actionId: a.actionId };
+    planWith(a.targetId, naturals);
   }
   function chooseAction(heroId, actionId) {
     const e = session.engine;
@@ -1176,7 +1264,28 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
     ];
     if (e.phase === "heroes" && selHero && !busy) {
       const hero = HERO_BY_ID[selHero];
-      if (pendingAct && pendingAct.heroId === selHero) {
+      if (handAttack && handAttack.heroId === selHero) {
+        const a = handAttack;
+        const action = e.choicesFor(`hero-${selHero}`).find((c) => c.id === a.actionId);
+        parts.push(
+          d20Pad({
+            title: `🎲 ${hero.name.split(" ")[0]} · ${action?.name ?? "Attack"}: roll to hit`,
+            hint: ATTACK_HINT,
+            count: a.need,
+            done: a.got.length,
+            onPick: (n) => {
+              a.got.push(n);
+              if (a.got.length >= a.need) planHandAttack(a.got);
+              else schedule();
+            },
+            onAuto: () => planHandAttack(a.got),
+            onBack: () => {
+              handAttack = null;
+              schedule();
+            },
+          }),
+        );
+      } else if (pendingAct && pendingAct.heroId === selHero) {
         const targets = e.validTargets(`hero-${selHero}`, pendingAct.actionId);
         const action = e.choicesFor(`hero-${selHero}`).find((c) => c.id === pendingAct.actionId);
         parts.push(
@@ -1266,6 +1375,7 @@ export async function startHost(root: HTMLElement, rt: RuntimeDetection, opts: H
           }),
         );
       if (!mine.length && !phones.length) controls.push(h("span", { class: "dim" }, "Resolving…"));
+      if (mine.length) controls.push(diceToggle());
     } else
       controls.push(
         h("span", { class: "dim" }, e.phase === "enemies" ? "The enemies act…" : "Resolving…"),

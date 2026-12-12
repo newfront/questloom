@@ -10,8 +10,15 @@ export type HeroRow = [
   peer: string,
   flags: string,
 ];
-/** [actionId, icon, short label, usable 1/0, target kind] */
-export type ActRow = [id: string, icon: string, label: string, usable: 0 | 1, target: string];
+/** [actionId, icon, short label, usable 1/0, target kind, attack rolls (d20s to roll by hand)] */
+export type ActRow = [
+  id: string,
+  icon: string,
+  label: string,
+  usable: 0 | 1,
+  target: string,
+  d20?: number,
+];
 /** [combatantId, short name, hp] */
 export type UnitRow = [id: string, name: string, hp: number];
 
@@ -37,6 +44,11 @@ export interface HostView {
   /** 1 when phones may propose free-text actions */
   free?: 1;
   check?: { hero: string; skill: string; dc: number; nat: number; total: number; ok: 0 | 1 };
+  /**
+   * A check waiting for a d20 rolled at the table: the hero's id and first name, the skill, the
+   * DC, and the mode (roll two and keep the higher for "advantage", the lower for "disadvantage").
+   */
+  ask?: { hero: string; name: string; skill: string; dc: number; mode: string };
   turn?: {
     r: number;
     wait: string[];
@@ -57,7 +69,12 @@ export interface PlayerPresence {
   hero?: string;
   ready?: 0 | 1;
   vote?: [sceneId: string, optionId: string];
-  act?: [seq: number, heroId: string, actionId: string, targetId?: string];
+  /** `naturals`: d20s rolled at the table for the action's attack rolls (ActRow d20). */
+  act?: [seq: number, heroId: string, actionId: string, targetId?: string, naturals?: number[]];
+  /** 1 when this player rolls real dice: checks wait for their d20 (`roll`). */
+  dice?: 1;
+  /** The d20 rolled at the table for the check in HostView `ask`; 0 lets the game roll it. */
+  roll?: [seq: number, natural: number];
   reroll?: [seq: number, slot: string];
   free?: [seq: number, text: string];
 }
@@ -88,12 +105,13 @@ export function fitView(view: HostView): HostView {
   if (v.turn && sizeOf({ h: v }) > 3900) {
     const acts: Record<string, ActRow[]> = {};
     for (const [hero, list] of Object.entries(v.turn.acts))
-      acts[hero] = list.map(([id, icon, label, usable, target]): ActRow => [
+      acts[hero] = list.map(([id, icon, label, usable, target, d20]): ActRow => [
         id,
         icon,
         label.slice(0, 12),
         usable,
         target,
+        d20,
       ]);
     v = { ...v, turn: { ...v.turn, acts } };
   }

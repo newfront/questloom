@@ -7,6 +7,10 @@
 // own browser profile, so the game server is the only way the two can talk. E2E_ROOMS names the
 // room kind the host screen must report (for example "Neon realtime").
 //
+// With E2E_DICE=1 (npm run test:e2e:dice), everyone rolls real dice: the phone turns on 🎲 Real
+// dice and the host screen plays its heroes with real dice too, and both tap in what they "rolled"
+// on the d20 pad whenever one comes up.
+//
 // Usage: npm run test:e2e   (set CHROME_PATH if Chrome is not in a standard location)
 import { existsSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
@@ -149,6 +153,9 @@ async function main() {
     watch(host, "host");
     const hostTraffic = await traffic(host);
     await host.setViewport({ width: 1600, height: 900 });
+    const dice = process.env.E2E_DICE === "1";
+    // Real dice for the heroes the host screen plays: set before the page reads it.
+    if (dice) await host.evaluateOnNewDocument(() => localStorage.setItem("questloom:dice", "1"));
     await host.goto(`${url}?host&speed=6`, { waitUntil: "load" });
     await host.waitForFunction(
       () => document.querySelector(".top .code")?.textContent?.length === 4,
@@ -176,6 +183,13 @@ async function main() {
     await phone.waitForSelector(".party button.pick:not([disabled])", { timeout: 15_000 });
     await phone.click(".party button.pick:not([disabled])");
     await sleep(300);
+    // Switch it on (offline, the phone shares the host's storage, so it may be on already).
+    if (dice)
+      await phone.evaluate(() =>
+        [...document.querySelectorAll("button[aria-pressed]")]
+          .find((b) => /Real dice/.test(b.textContent) && b.getAttribute("aria-pressed") !== "true")
+          ?.click(),
+      );
     await clickButton(phone, /^I’m ready$/);
     front = host;
     await host.bringToFront();
@@ -186,14 +200,24 @@ async function main() {
 
     let phoneVotes = 0;
     let phoneActs = 0;
+    let phoneRolls = 0;
+    let hostRolls = 0;
     let stalledSince = 0;
     const deadline = Date.now() + 8 * 60_000;
     while (Date.now() < deadline) {
       const phase = await host.evaluate(() => document.getElementById("app").dataset.phase);
       if (phase === "epilogue") break;
 
+      // A d20 pad's first appearance, before it's tapped.
+      const pads = async (page) =>
+        page.evaluate(() => document.querySelectorAll(".d20pad .pad button").length === 20);
+      if (dice && !phoneRolls && (await pads(phone))) await shot(phone, "dice-phone-pad");
+      if (dice && !hostRolls && (await pads(host))) await shot(host, "dice-host-pad");
       // The phone answers whatever it is asked: a target, its combat action, or the scene vote.
       const did = await phone.evaluate(() => {
+        // Real dice: tap in a number on the d20 pad (a check, or an attack roll).
+        const pad = document.querySelectorAll(".d20pad .pad button");
+        if (pad.length === 20) return (pad[13].click(), "roll");
         const heading = [...document.querySelectorAll("h3")].find((x) =>
           /choose a target$/.test(x.textContent),
         );
@@ -208,6 +232,15 @@ async function main() {
       });
       if (did === "vote") phoneVotes++;
       if (did === "act") phoneActs++;
+      if (did === "roll") phoneRolls++;
+      // The host screen's own pad, for the heroes it plays.
+      if (dice) {
+        const tapped = await host.evaluate(() => {
+          const pad = document.querySelectorAll(".d20pad .pad button");
+          return pad.length === 20 ? (pad[9].click(), true) : false;
+        });
+        if (tapped) hostRolls++;
+      }
       if (did === "vote") await shot(phone, "4-phone-vote");
       if (did === "act") await shot(phone, "6-phone-combat");
 
@@ -224,7 +257,10 @@ async function main() {
       if (!clicked && !did) {
         stalledSince ||= Date.now();
         if (Date.now() - stalledSince > 20_000) {
-          await clickButton(host, /^(Don't wait for phones.*|🎲 Roll the first choice)$/);
+          await clickButton(
+            host,
+            /^(Don't wait for phones.*|🎲 Roll the first choice|Roll for them)$/,
+          );
           stalledSince = 0;
         }
       } else stalledSince = 0;
@@ -241,6 +277,7 @@ async function main() {
     if (!ending) problems.push("never reached the epilogue");
     if (!phoneVotes) problems.push("the phone never voted");
     if (!phoneActs) problems.push("the phone never took a combat turn");
+    if (dice && !phoneRolls) problems.push("the phone never rolled real dice");
     if (process.env.E2E_ROOMS === "Neon realtime")
       for (const [who, t] of [
         ["host", hostTraffic],
@@ -249,7 +286,8 @@ async function main() {
         if (!t.frames) problems.push(`the ${who} got no Neon Realtime updates`);
     problems.push(...errors);
     console.log(
-      `ending: ${ending ?? "(none)"} · phone votes: ${phoneVotes} · phone combat turns: ${phoneActs}`,
+      `ending: ${ending ?? "(none)"} · phone votes: ${phoneVotes} · phone combat turns: ${phoneActs}` +
+        (dice ? ` · real dice: phone ${phoneRolls}, host ${hostRolls}` : ""),
     );
     if (online)
       console.log(
