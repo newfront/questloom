@@ -169,7 +169,7 @@ class StageScene extends Phaser.Scene {
     });
     this.atmos.build();
     if (!painted) this.atmos.addAccentLights([400, 1150, 1900, 2350]);
-    else if (mood.lights) this.atmos.addAccentLights(mood.lights, 0.8);
+    else if (mood.lights) this.atmos.addAccentLights(mood.lights, 0.7);
     const lit = dark && env.fx?.lights !== false;
     for (const img of this.backdrop.litImages()) img.setLighting(lit);
     for (const a of this.actors.values()) a.sprite.setLighting(lit);
@@ -194,6 +194,14 @@ class StageScene extends Phaser.Scene {
       });
     }
     return urls.every((url) => this.textures.exists(paintedKey(url)));
+  }
+  /** Centers the party's light on the heroes on stage, a little above their heads' line. */
+  lightParty() {
+    const light = this.atmos?.partyLight;
+    const heroes = [...this.actors.values()].filter((a) => a.facing === 1 && a.root.visible);
+    if (!light || !heroes.length) return;
+    const x = heroes.reduce((sum, a) => sum + a.root.x, 0) / heroes.length;
+    light.setPosition(x, Math.min(...heroes.map((a) => a.root.y)) - 120);
   }
   /** Holds the camera at a scroll position (stops the designer's pan); the backdrop viewer's scrub. */
   holdCamera(scrollX: number) {
@@ -237,6 +245,7 @@ class StageScene extends Phaser.Scene {
         { lit: !!this.atmos?.dark },
       );
     });
+    this.lightParty();
   }
   async explore(heroIds) {
     await this.ready;
@@ -263,12 +272,16 @@ class StageScene extends Phaser.Scene {
     if (!leader) return;
     cam.startFollow(leader.root, false, 0.06, 0.06, -260, 0);
     const walk = 1250;
+    // The party carries its light as it walks in.
+    const follow = () => this.lightParty();
+    this.events.on(Phaser.Scenes.Events.UPDATE, follow);
     await Promise.all(
       actors.map((a, i) =>
         a.moveTo(walk - i * 95 + (HERO_SLOTS[i % 5].x - 330) * 0.4, a.homeY, 3600 / this.speed),
       ),
     );
-    this.atmos?.partyLight?.setPosition(leader.root.x, leader.root.y - 120);
+    this.events.off(Phaser.Scenes.Events.UPDATE, follow);
+    this.lightParty();
     cam.stopFollow();
   }
   async beginCombat(snapshot) {
