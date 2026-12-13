@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "vite build && node tests/e2e/smoke.mjs",
+    "test:e2e:dice": "vite build && E2E_DICE=1 node tests/e2e/smoke.mjs",
     "test:e2e:online": "vite build && node tests/e2e/online.mjs",
     "test:e2e:neon": "vite build && node tests/e2e/online.mjs --neon",
     "db:up": "docker compose --env-file .env.local up -d --wait",

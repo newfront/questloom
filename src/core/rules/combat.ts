@@ -25,6 +25,11 @@ export class CombatEngine {
   potions;
   combatants;
   plans = new Map();
+  /**
+   * d20s a player rolled at the table for the hero now acting (physical dice), used in order for
+   * its attack rolls; any it runs short of are rolled digitally.
+   */
+  handRolls = new Map<string, number[]>();
   sideStep = 0;
   engaged = new Map();
   uid = 0;
@@ -110,8 +115,20 @@ export class CombatEngine {
         usable,
         reason,
         tags: a.tags ?? [],
+        d20: this.attackRolls(actorId, a.id),
       };
     });
+  }
+  /** How many attack rolls an action makes: a player rolling their own dice rolls that many d20s. */
+  attackRolls(actorId, actionId) {
+    const actor = this.byId(actorId);
+    const action = actor?.actions.find((a) => a.id === actionId);
+    if (!action) return 0;
+    const attacks = action.effects.filter((e) => e.kind === "attack").length;
+    if (!attacks) return 0;
+    const targets =
+      action.target === "all-enemies" ? this.validTargets(actorId, actionId).length : 1;
+    return attacks * (action.repeat ?? 1) * Math.max(1, targets);
   }
   validTargets(actorId, actionId) {
     const actor = this.byId(actorId);
@@ -182,7 +199,8 @@ export class CombatEngine {
     this.beginSidePhase(this.phase, ev);
     return ev;
   }
-  plan(actorId, actionId, targetId) {
+  /** `naturals`: d20s the player rolled at the table for this action (see handRolls). */
+  plan(actorId, actionId, targetId, naturals?: number[]) {
     if (this.phase !== "heroes") return { ok: false, error: "Not the heroes' turn" };
     const actor = this.byId(actorId);
     if (!actor || actor.side !== "heroes" || !this.canAct(actor))
@@ -195,7 +213,15 @@ export class CombatEngine {
       if (!targetId || !targets.includes(targetId)) targetId = targets[0];
       if (!targetId) return { ok: false, error: "No valid target" };
     }
-    this.plans.set(actorId, { actorId, actionId, targetId });
+    const hand = (naturals ?? [])
+      .filter((n) => Number.isInteger(n) && n >= 1 && n <= 20)
+      .slice(0, 8);
+    this.plans.set(actorId, {
+      actorId,
+      actionId,
+      targetId,
+      naturals: hand.length ? hand : undefined,
+    });
     return { ok: true };
   }
   unplan(actorId) {
@@ -417,7 +443,9 @@ export class CombatEngine {
     order.forEach((hero, i) => {
       if (this.phase === "over" || !this.canAct(hero)) return;
       const plan = this.plans.get(hero.id);
+      if (plan.naturals) this.handRolls.set(hero.id, [...plan.naturals]);
       this.perform(hero, plan.actionId, plan.targetId, ev);
+      this.handRolls.delete(hero.id);
       if (this.checkEnd(ev)) return;
       for (const boss of bosses) {
         const leg = boss.legendary;
@@ -674,6 +702,7 @@ export class CombatEngine {
       mode,
       total,
       vs: ac,
+      hand: "hand" in d20 ? true : undefined,
       success: hit,
       crit: hit && crit,
       fumble,
@@ -775,8 +804,19 @@ export class CombatEngine {
         this.runEffects(actor, target, e.onSuccess, ev, { action, crit: false });
     }
   }
-  /** d20 with the Halfling "Luck" trait: a natural 1 is rerolled once. */
+  /**
+   * d20 with the Halfling "Luck" trait: a natural 1 is rerolled once. A d20 rolled at the table
+   * (handRolls) is the first die; advantage and disadvantage are only known now, so their second
+   * die is rolled here.
+   */
   d20(c, mode) {
+    const first = this.handRolls.get(c.id)?.shift();
+    if (first !== undefined) {
+      if (mode === "normal") return { natural: first, rolls: [first], mode, hand: true };
+      const second = this.rng.int(1, 20);
+      const natural = mode === "advantage" ? Math.max(first, second) : Math.min(first, second);
+      return { natural, rolls: [first, second], mode, hand: true };
+    }
     const r = rollD20(this.rng, mode);
     if (c.traits.lucky && r.natural === 1) {
       const again = rollD20(this.rng, mode);

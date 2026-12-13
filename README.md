@@ -156,6 +156,15 @@ Campaign Designer (lobby) → weaving → briefing → scenes → epilogue.
 
 Heroes nobody claims are played from the host screen, or by autopilot.
 
+**Real dice.** A player who'd rather roll their own d20 turns on **🎲 Real dice** on their phone.
+Their hero's skill checks then wait for them, and a 1–20 pad comes up to tap the number they
+rolled. With advantage or disadvantage, they roll two and keep the higher or lower. In fights,
+after picking an action and a target, they tap in one d20 per attack roll. Advantage isn't known
+until the attack lands, so the game rolls the second die then. The host screen has the same
+toggle for the heroes it plays. A roll is never stuck on one person: **Let the game roll** on the
+phone and **Roll for them** on the host screen hand it to the digital dice. Damage, saving throws
+and initiative stay digital.
+
 ## Layout
 
 ```
@@ -181,7 +190,8 @@ docs/          recovery notes
 
 The host is authoritative, and sync works through presence. The host publishes
 `{ h: HostView }`, a compact snapshot capped at about 3.9 KB. Each phone publishes
-`{ p: PlayerPresence }`: name, hero claim, ready flag, vote, and sequence-numbered commands. Any
+`{ p: PlayerPresence }`: name, hero claim, ready flag, vote, real-dice flag, and sequence-numbered
+commands (actions with any hand-rolled d20s, and the d20 for a check in `HostView.ask`). Any
 backend that implements `Room` (`src/net/room.ts`) can carry a game.
 `tests/helpers/memory-room.ts` is a reference implementation, and `tests/protocol.test.ts`
 exercises the whole flow against it. The game server's transport is `src/net/api-room.ts`;

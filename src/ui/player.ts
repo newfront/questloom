@@ -5,6 +5,7 @@ import { CLASS_BY_ID } from "../core/data/classes";
 import { HERO_BY_ID } from "../core/data/heroes";
 import { ART } from "../game/assets";
 import { cleanText } from "../net/protocol";
+import { ATTACK_HINT, d20Pad, modeHint } from "./dice-entry";
 import { button, h, mount, storage, toast } from "./dom";
 
 /**
@@ -38,9 +39,21 @@ export async function startPlayer(
   let view: HostView | null = null;
   let me = "";
   let pending = null;
+  /** An action and target waiting for the d20s rolled at the table for its attacks. */
+  let rolling: {
+    hero: string;
+    actionId: string;
+    targetId: string;
+    need: number;
+    got: number[];
+  } | null = null;
+  /** The check (HostView ask) this phone already sent its d20 for. */
+  let rollSent = "";
   let freeText = "";
   let seq = Date.now();
   const state: PlayerPresence = { table: "", name: "" };
+  // Real dice: this player's checks and attacks wait for the d20s they roll at the table.
+  if (store.get("questloom:dice") === "1") state.dice = 1;
   const publish = () => room?.setPresence({ p: { ...state } });
   async function join() {
     code = code
@@ -236,6 +249,27 @@ export async function startPlayer(
   }
   function renderScene(v) {
     const parts = [];
+    if (v.ask && v.ask.hero === myHero()) {
+      const key = JSON.stringify(v.ask);
+      const send = (n: number) => {
+        state.roll = [++seq, n];
+        rollSent = key;
+        publish();
+        render();
+      };
+      if (rollSent === key)
+        parts.push(h("p", { class: "objective" }, "🎲 Sent. Watch the big screen."));
+      else
+        parts.push(
+          d20Pad({
+            title: `🎲 ${v.ask.name}: ${v.ask.skill}, DC ${v.ask.dc}`,
+            hint: modeHint(v.ask.mode),
+            onPick: send,
+            onAuto: () => send(0),
+          }),
+        );
+      return h("div", { class: "panel stack" }, parts);
+    }
     if (v.msg) parts.push(h("p", { class: "objective" }, v.msg));
     if (v.vote) {
       const mine = state.vote?.[0] === v.vote.id ? state.vote[1] : undefined;
@@ -334,7 +368,28 @@ export async function startPlayer(
       parts.push(
         h("p", { class: "muted" }, "Watch the big screen. Claim a hero in the next lobby to play."),
       );
-    else if (t.wait.includes(hero)) {
+    else if (t.wait.includes(hero) && rolling?.hero === hero) {
+      const r = rolling;
+      const act = (t.acts[hero] ?? []).find(([id]) => id === r.actionId);
+      parts.push(
+        d20Pad({
+          title: `🎲 ${act ? `${act[1]} ${act[2]}` : "Attack"}: roll to hit`,
+          hint: ATTACK_HINT,
+          count: r.need,
+          done: r.got.length,
+          onPick: (n) => {
+            r.got.push(n);
+            if (r.got.length >= r.need) sendAct(hero, r.actionId, r.targetId, r.got);
+            else render();
+          },
+          onAuto: () => sendAct(hero, r.actionId, r.targetId, r.got),
+          onBack: () => {
+            rolling = null;
+            render();
+          },
+        }),
+      );
+    } else if (t.wait.includes(hero)) {
       const acts = t.acts[hero] ?? [];
       const act = acts.find(([id]) => id === pending);
       if (act) {
@@ -346,7 +401,7 @@ export async function startPlayer(
             "div",
             { class: "stack" },
             list.map(([id, nm, hp]) =>
-              button(`${nm} · ${hp} HP`, () => sendAct(hero, act[0], id), { class: "big" }),
+              button(`${nm} · ${hp} HP`, () => chooseAct(hero, act, id), { class: "big" }),
             ),
             button(
               "Back",
@@ -364,19 +419,21 @@ export async function startPlayer(
           h(
             "div",
             { class: "acts" },
-            acts.map(([id, icon, label, usable, target]) =>
-              button(
+            acts.map((row) => {
+              const [id, icon, label, usable, target] = row;
+              return button(
                 [h("span", { class: "ic" }, icon), h("span", { class: "nm" }, label)],
                 () => {
-                  if (["self", "all-allies", "all-enemies"].includes(target)) sendAct(hero, id, "");
+                  if (["self", "all-allies", "all-enemies"].includes(target))
+                    chooseAct(hero, row, "");
                   else {
                     pending = id;
                     render();
                   }
                 },
                 { class: "act", disabled: !usable },
-              ),
-            ),
+              );
+            }),
           ),
         );
     } else {
@@ -393,9 +450,21 @@ export async function startPlayer(
     }
     return h("div", { class: "panel stack" }, parts);
   }
-  function sendAct(hero, actionId, targetId) {
-    state.act = [++seq, hero, actionId, targetId];
+  /** An action and its target are chosen: with real dice, roll its attacks first. */
+  function chooseAct(hero, row, targetId) {
+    const need = row[5] ?? 0;
+    if (state.dice && need > 0) {
+      rolling = { hero, actionId: row[0], targetId, need, got: [] };
+      pending = null;
+      render();
+    } else sendAct(hero, row[0], targetId);
+  }
+  function sendAct(hero, actionId, targetId, naturals?: number[]) {
+    state.act = naturals?.length
+      ? [++seq, hero, actionId, targetId, naturals]
+      : [++seq, hero, actionId, targetId];
     pending = null;
+    rolling = null;
     publish();
     render();
   }
@@ -424,6 +493,20 @@ export async function startPlayer(
         "div",
         { class: "stack", style: "align-items:flex-end;gap:4px" },
         h("span", { class: "chip" }, h("span", { class: "code" }, v.code)),
+        button(
+          "🎲 Real dice",
+          () => {
+            state.dice = state.dice ? undefined : 1;
+            store.set("questloom:dice", state.dice ? "1" : "0");
+            publish();
+            render();
+          },
+          {
+            class: "small",
+            "aria-pressed": state.dice ? "true" : "false",
+            title: "Roll your own d20s: checks and attacks wait for the number you roll",
+          },
+        ),
         v.doom
           ? h(
               "span",

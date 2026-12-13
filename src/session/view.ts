@@ -46,7 +46,12 @@ export function buildHostView(
   if (s.phase === "scene" && s.story) {
     const { bp, text } = s.scene();
     view.msg = short(text.objective || text.title, 160);
-    if (!s.isFightScene() && s.sceneStage === "open") {
+    const ask = s.pendingRoll;
+    if (ask && s.sceneStage === "open") {
+      const name = HERO_BY_ID[ask.heroId]?.name.split(" ")[0] ?? ask.heroId;
+      view.ask = { hero: ask.heroId, name, skill: ask.skill, dc: ask.dc, mode: ask.mode };
+      view.msg = `🎲 ${name} rolls ${ask.skill} at the table…`;
+    } else if (!s.isFightScene() && s.sceneStage === "open") {
       view.vote = {
         id: bp.id,
         q: short(text.title, 60),
@@ -89,6 +94,7 @@ export function buildHostView(
           short(c.short || c.name, 14),
           c.usable ? 1 : 0,
           c.target,
+          c.d20,
         ]);
     view.turn = {
       r: snap.round,
