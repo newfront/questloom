@@ -28,6 +28,7 @@ export async function startViewer(root: HTMLElement, params: URLSearchParams) {
   const bar = h("div", { class: "viewer-bar" });
   mount(root, stageWrap, bar);
   const sets = Object.values(PAINTED_SETS).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const worldIds = [...new Set(sets.map((s) => s.world))];
   if (!sets.length) {
     mount(bar, h("p", null, "No painted backdrops in assets/backdrops yet."));
     return;
@@ -67,7 +68,8 @@ export async function startViewer(root: HTMLElement, params: URLSearchParams) {
     const env: StageEnv = {
       worldId: set.world,
       dimensionId: state.dim,
-      time: state.time ?? set.time,
+      // Indoors the time changes nothing; "night" keeps the torchlight on.
+      time: state.time ?? set.time ?? "night",
       location: set.location,
       seed: "viewer",
       backdrop: state.procedural ? "procedural" : set.id,
@@ -129,21 +131,34 @@ export async function startViewer(root: HTMLElement, params: URLSearchParams) {
     });
     mount(
       bar,
-      h(
-        "div",
-        { class: "group" },
-        h("span", { class: "label" }, "Scene"),
-        sets.map((s) =>
-          toggle(`${place(s)} · ${s.time}`, s.id === state.scene, () => {
-            state.scene = s.id;
-            apply();
-          }),
-        ),
+      select(
+        "World",
+        set.world,
+        worldIds.map((w): [string, string] => [w, WORLD_BY_ID[w]?.name ?? w]),
+        (w) => {
+          state.scene = sets.find((s) => s.world === w).id;
+          apply();
+        },
       ),
+      select(
+        "Scene",
+        state.scene,
+        sets
+          .filter((s) => s.world === set.world)
+          .map((s): [string, string] => [s.id, `${place(s)} · ${s.time ?? "indoors"}`]),
+        (id) => {
+          state.scene = id;
+          apply();
+        },
+      ),
+      h("span", { class: "label", title: "Keyboard: [ and ] step through every scene" }, "[ ]"),
       select(
         "Time",
         state.time ?? "",
-        [["", `as painted (${set.time})`], ...TIMES.map((t): [string, string] => [t, t])],
+        [
+          ["", `as painted (${set.time ?? "indoors"})`],
+          ...TIMES.map((t): [string, string] => [t, t]),
+        ],
         (v) => {
           state.time = v || null;
           apply();
@@ -195,5 +210,12 @@ export async function startViewer(root: HTMLElement, params: URLSearchParams) {
       ),
     );
   }
+  // [ and ] step through every scene, for reviewing a whole set quickly.
+  document.addEventListener("keydown", (e) => {
+    if ((e.key !== "[" && e.key !== "]") || (e.target as HTMLElement).tagName === "SELECT") return;
+    const i = sets.findIndex((s) => s.id === state.scene);
+    state.scene = sets[(i + (e.key === "]" ? 1 : sets.length - 1)) % sets.length].id;
+    apply();
+  });
   apply();
 }

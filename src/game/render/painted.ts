@@ -1,7 +1,9 @@
 // Painted backdrops: layered gouache scenes in assets/backdrops/<world>/<location>-<time>/, one
 // WebP per stage band (sky, far, mid, near, ground, fg) plus light painted on black (aurora),
 // drawn additively. scratch/art-lab/process-backdrops.mjs sizes each layer to its band (see
-// backdrop.ts BANDS), so a layer's bottom edge sits on its band's bottom line.
+// backdrop.ts BANDS), so a layer's bottom edge sits on its band's bottom line. Indoor scenes
+// (caves, vaults, the whole Underreach) have no time: assets/backdrops/<world>/<location>/,
+// with a back wall in place of the sky.
 //
 // With the painted art style, the stage uses the best painted scene for a world, location and
 // time, graded for the dimension; scenes without painted art keep the procedural backdrop.
@@ -16,22 +18,26 @@ const urls = import.meta.glob<string>("../../../assets/backdrops/*/*/*.webp", {
 export const PAINTED_LAYERS = ["sky", "aurora", "far", "mid", "near", "ground", "fg"] as const;
 export type PaintedLayer = (typeof PAINTED_LAYERS)[number];
 export interface PaintedSet {
-  /** `<world>/<location>-<time>`, e.g. "frostmarch/wilds-night". */
+  /** `<world>/<location>-<time>`, e.g. "frostmarch/wilds-night", or `<world>/<location>` indoors. */
   id: string;
   world: string;
   location: string;
-  time: string;
+  /** The time it's painted at; undefined indoors, where it doesn't change. */
+  time?: string;
+  /** Underground or under a roof: no sky, no weather from above, lit by torches and glows. */
+  indoor: boolean;
   layers: Partial<Record<PaintedLayer, string>>;
 }
 
 export const PAINTED_SETS: Record<string, PaintedSet> = {};
 for (const [path, url] of Object.entries(urls)) {
-  const m = path.match(/backdrops\/([^/]+)\/([a-z-]+)-(dawn|day|dusk|night)\/([a-z]+)\.webp$/);
+  const m = path.match(/backdrops\/([^/]+)\/([a-z]+)(?:-(dawn|day|dusk|night))?\/([a-z]+)\.webp$/);
   if (!m || !(PAINTED_LAYERS as readonly string[]).includes(m[4])) continue;
   const [, world, location, time, layer] = m;
-  const id = `${world}/${location}-${time}`;
-  (PAINTED_SETS[id] ??= { id, world, location, time, layers: {} }).layers[layer as PaintedLayer] =
-    url;
+  const id = time ? `${world}/${location}-${time}` : `${world}/${location}`;
+  (PAINTED_SETS[id] ??= { id, world, location, time, indoor: !time, layers: {} }).layers[
+    layer as PaintedLayer
+  ] = url;
 }
 
 /** A scene's lighting and effects beyond its world's: what the painting shows. */
@@ -50,6 +56,29 @@ export const PAINTED_MOODS: Record<string, PaintedMood> = {
   // Aurora light catching the snow, here and there.
   "frostmarch/wilds-night": { particles: ["twinkle"], lights: [700, 1900] },
   "frostmarch/settlement-dusk": { accent: "#ffb35c" },
+  "frostmarch/cavern": { particles: ["motes"], lights: [600, 1700] },
+  "frostmarch/lair": { particles: ["motes"], lights: [1280] },
+  "hollowmere/lair-night": { accent: "#ffd27a", particles: ["wisps"] },
+  "hollowmere/cavern": { accent: "#ffcf7a", lights: [500, 1500, 2300] },
+  "verdant-kingdoms/cavern": { accent: "#e8d98a", particles: ["motes"] },
+  "verdant-kingdoms/lair": { accent: "#ffc45c", lights: [600, 1900] },
+  "cinder-wastes/cavern": { lights: [400, 1300, 2200] },
+  "cinder-wastes/lair-night": { lights: [800, 1800] },
+  "sunscour/cavern": { accent: "#7fe0d8", particles: ["motes"] },
+  "sunscour/lair": { accent: "#ffb45c", lights: [500, 1400, 2300] },
+  "underreach/settlement": { accent: "#ffcf7a", lights: [500, 1500, 2300] },
+  "underreach/wilds": { lights: [700, 1900] },
+  "underreach/cavern": { lights: [600, 1700] },
+  "underreach/shore": { accent: "#ffcf7a", lights: [900] },
+  "underreach/temple": { lights: [1280] },
+  "underreach/lair": { lights: [800, 1800] },
+  "skyreach/lair-night": { accent: "#9fd8ff", particles: ["rain"], lights: [700, 1900] },
+  "sunken-archipelago/cavern": { accent: "#7ff0e0", lights: [700, 1800] },
+  "sunken-archipelago/lair-night": { accent: "#ffcf7a", lights: [1200] },
+  "crossway/settlement-dusk": { accent: "#ffc46b", lights: [500, 1400, 2200] },
+  "crossway/camp-dusk": { accent: "#ffc46b", lights: [900, 1900] },
+  "crossway/cavern": { accent: "#9fe8a0", lights: [600, 1700] },
+  "crossway/lair": { accent: "#ffd27a", lights: [1280] },
 };
 
 /** Texture key of a painted layer (shared between scenes that use the same file). */
@@ -63,7 +92,9 @@ const TIME_ORDER: Record<string, string[]> = {
   night: ["night", "dusk", "dawn", "day"],
 };
 /** Outdoor locations may borrow a world's wilds scene; caverns and lairs need their own. */
-const BORROWS_WILDS = new Set(["wilds", "road", "shore", "ruins", "temple", "settlement"]);
+const BORROWS_WILDS = new Set(["wilds", "road", "shore", "ruins", "temple", "settlement", "camp"]);
+/** With no location (the Campaign Designer), a world shows its countryside, else its town. */
+const DEFAULT_LOCATIONS = ["wilds", "road", "settlement"];
 
 /** The painted scene for a stage environment, or null for the procedural backdrop. */
 export function paintedSetFor(
@@ -73,14 +104,20 @@ export function paintedSetFor(
   style: ArtStyle = ART_STYLE,
 ): PaintedSet | null {
   if (style !== "painted") return null;
-  const loc = location ?? "wilds";
   const usable = Object.values(PAINTED_SETS).filter(
     (s) => s.world === world && s.layers.sky && s.layers.ground,
   );
   const at = (l: string) => usable.filter((s) => s.location === l);
-  const pool = at(loc).length ? at(loc) : BORROWS_WILDS.has(loc) ? at("wilds") : [];
+  const pool = location
+    ? at(location).length
+      ? at(location)
+      : BORROWS_WILDS.has(location)
+        ? at("wilds")
+        : []
+    : (DEFAULT_LOCATIONS.map(at).find((sets) => sets.length) ?? []);
   const order = TIME_ORDER[time] ?? TIME_ORDER.day;
-  const rank = (s: PaintedSet) => order.indexOf(s.time);
+  // An indoor scene suits any time of day.
+  const rank = (s: PaintedSet) => (s.time ? order.indexOf(s.time) : 0);
   return [...pool].sort((a, b) => rank(a) - rank(b) || (a.id < b.id ? -1 : 1))[0] ?? null;
 }
 
@@ -134,7 +171,8 @@ export function paintedGrade(
   visuals?: DimensionVisuals,
 ): Grade | null {
   const g: Grade = { tints: [], saturation: 1, brightness: 1 };
-  const shift = timeShift(set.time, time);
+  // Indoors, the time of day changes nothing.
+  const shift = set.indoor ? null : timeShift(set.time, time);
   if (shift) {
     g.tints.push({ color: shift.color, amount: shift.amount });
     g.saturation *= shift.saturation;

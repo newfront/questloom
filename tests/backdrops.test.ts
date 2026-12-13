@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DIMENSION_BY_ID } from "../src/core/data/dimensions";
+import { WORLDS } from "../src/core/data/worlds";
 import { PAINTED_SETS, paintedGrade, paintedSetFor } from "../src/game/render/painted";
 
 /** A WebP's size and whether it has alpha: simple lossy (VP8), lossless (VP8L) or extended (VP8X). */
@@ -32,21 +33,39 @@ const SF = { far: 0.12, mid: 0.3, near: 0.62, ground: 1, fg: 1.35 };
 /** Painted heights: band bottom line minus the layer's top on screen. */
 const MAX_H = { far: 550, mid: 580, near: 540, ground: 720 - 514, fg: 110 };
 const file = (id: string, layer: string) => `assets/backdrops/${id}/${layer}.webp`;
+const UNDERGROUND = new Set(["cavern"]);
 
 describe("painted backdrops", () => {
   const ids = Object.keys(PAINTED_SETS).sort();
 
-  it("has the three Frostmarch scenes, each with every band", () => {
-    expect(ids).toEqual([
-      "frostmarch/settlement-dusk",
-      "frostmarch/wilds-day",
-      "frostmarch/wilds-night",
-    ]);
+  it("paints every location of every world, each scene with every band", () => {
+    for (const world of WORLDS)
+      for (const { kind } of world.locations)
+        expect(
+          ids.some(
+            (id) => PAINTED_SETS[id].world === world.id && PAINTED_SETS[id].location === kind,
+          ),
+          `${world.id}/${kind}`,
+        ).toBe(true);
     for (const id of ids)
       expect(Object.keys(PAINTED_SETS[id].layers).sort(), id).toEqual(
         expect.arrayContaining(["far", "fg", "ground", "mid", "near", "sky"]),
       );
     expect(PAINTED_SETS["frostmarch/wilds-night"].layers.aurora).toBeDefined();
+  });
+
+  it("keeps caves and the whole Underreach indoors, with no time of day", () => {
+    for (const id of ids) {
+      const s = PAINTED_SETS[id];
+      if (UNDERGROUND.has(s.location) || s.world === "underreach")
+        expect({ id, indoor: s.indoor, time: s.time }).toEqual({
+          id,
+          indoor: true,
+          time: undefined,
+        });
+      if (s.indoor) expect(id).toBe(`${s.world}/${s.location}`);
+      else expect(id).toBe(`${s.world}/${s.location}-${s.time}`);
+    }
   });
 
   it("sizes every layer to its band", () => {
@@ -69,22 +88,33 @@ describe("painted backdrops", () => {
     }
   });
 
-  it("picks the scene for a location and time, else the nearest", () => {
-    const pick = (loc: string | undefined, time: string, world = "frostmarch") =>
+  it("picks each location's own scene, at the nearest time", () => {
+    const pick = (world: string, loc: string | undefined, time: string) =>
       paintedSetFor(world, loc, time, "painted")?.id ?? null;
-    expect(pick("wilds", "day")).toBe("frostmarch/wilds-day");
-    expect(pick("wilds", "night")).toBe("frostmarch/wilds-night");
-    expect(pick(undefined, "day")).toBe("frostmarch/wilds-day");
+    expect(pick("frostmarch", "wilds", "day")).toBe("frostmarch/wilds-day");
+    expect(pick("frostmarch", "wilds", "night")).toBe("frostmarch/wilds-night");
     // The nearest time: dawn is closest to day, dusk to night.
-    expect(pick("wilds", "dawn")).toBe("frostmarch/wilds-day");
-    expect(pick("wilds", "dusk")).toBe("frostmarch/wilds-night");
-    // A location's own scene beats a better time elsewhere.
-    expect(pick("settlement", "day")).toBe("frostmarch/settlement-dusk");
-    // Outdoor locations borrow the wilds; caverns and lairs stay procedural.
-    expect(pick("shore", "night")).toBe("frostmarch/wilds-night");
-    expect(pick("cavern", "day")).toBeNull();
-    expect(pick("lair", "night")).toBeNull();
-    expect(pick("wilds", "day", "sunscour")).toBeNull();
+    expect(pick("frostmarch", "wilds", "dawn")).toBe("frostmarch/wilds-day");
+    expect(pick("frostmarch", "wilds", "dusk")).toBe("frostmarch/wilds-night");
+    // A location's own scene beats a better time elsewhere; indoor scenes suit any time.
+    expect(pick("frostmarch", "settlement", "day")).toBe("frostmarch/settlement-dusk");
+    expect(pick("frostmarch", "cavern", "day")).toBe("frostmarch/cavern");
+    expect(pick("frostmarch", "cavern", "night")).toBe("frostmarch/cavern");
+    for (const world of WORLDS) {
+      for (const { kind } of world.locations)
+        for (const time of ["dawn", "day", "dusk", "night"]) {
+          const set = paintedSetFor(world.id, kind, time, "painted");
+          expect(
+            { world: set?.world, location: set?.location },
+            `${world.id}/${kind} ${time}`,
+          ).toEqual({ world: world.id, location: kind });
+        }
+      // The Campaign Designer (no location) shows the world's countryside, else its town.
+      expect(pick(world.id, undefined, "day"), world.id).not.toBeNull();
+    }
+    expect(pick("verdant-kingdoms", undefined, "day")).toBe("verdant-kingdoms/wilds-day");
+    expect(pick("sunscour", undefined, "day")).toBe("sunscour/road-day");
+    expect(pick("nowhere", "wilds", "day")).toBeNull();
     expect(paintedSetFor("frostmarch", "wilds", "day", "classic")).toBeNull();
   });
 
@@ -104,5 +134,11 @@ describe("painted backdrops", () => {
     expect(g.tints[0]).toEqual({ color: dim.tint, amount: dim.tintStrength });
     expect(g).toMatchObject({ saturation: dim.saturation, brightness: dim.brightness });
     expect(g.sky).toMatchObject(dim.sky);
+    // Indoors, the time of day changes nothing; a dimension still grades it.
+    const cave = PAINTED_SETS["underreach/cavern"];
+    expect(paintedGrade(cave, "night", waking)).toBeNull();
+    expect(paintedGrade(cave, "day", dim)?.tints).toEqual([
+      { color: dim.tint, amount: dim.tintStrength },
+    ]);
   });
 });

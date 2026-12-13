@@ -42,6 +42,8 @@ export interface StageEnv {
 export type StageEffect = "weather" | "fog" | "lights" | "aurora" | "vignette";
 
 const WORLD_W = 2560;
+/** Weather that falls from the sky, so it stays outside caves and halls. */
+const SKY_WEATHER = new Set(["rain", "snow", "leaves"]);
 const HERO_SLOTS = [
   { x: 470, y: 600 },
   { x: 330, y: 650 },
@@ -149,14 +151,16 @@ class StageScene extends Phaser.Scene {
     this.backdrop.build();
     const mood = (painted && PAINTED_MOODS[painted.id]) || {};
     const p = { ...this.backdrop.palette, accent: mood.accent ?? this.backdrop.palette.accent };
+    // Underground or under a roof: lit by torches and glows, and the weather stays outside.
+    const indoor = !!painted?.indoor || world.id === "underreach" || env.location === "cavern";
     const dark =
-      env.time === "night" ||
-      env.time === "dusk" ||
-      world.id === "underreach" ||
-      env.location === "cavern" ||
-      (dim?.visuals.brightness ?? 1) < 0.8;
+      env.time === "night" || env.time === "dusk" || indoor || (dim?.visuals.brightness ?? 1) < 0.8;
     this.atmos = new Atmosphere(this, p, {
-      particles: [...(dim?.visuals.particles ?? []), ...world.weather, ...(mood.particles ?? [])],
+      particles: [
+        ...(dim?.visuals.particles ?? []),
+        ...world.weather,
+        ...(mood.particles ?? []),
+      ].filter((kind) => !indoor || !SKY_WEATHER.has(kind)),
       fog: dim && dim.id !== "waking-world" ? p.fog : world.palette.fog,
       fogDensity: Math.max(dim?.visuals.fogDensity ?? 0.12, env.time === "dawn" ? 0.35 : 0.12),
       dark,
