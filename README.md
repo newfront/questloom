@@ -44,15 +44,20 @@ camera panning or held. The URL keeps the view, for example
 
 ## Painted backdrops
 
-With the painted art style, a scene with painted art (`assets/backdrops/<world>/<location>-<time>/`)
-replaces the procedural backdrop. Each scene is one WebP per parallax band, sized to the band:
-`sky` (1280×720), `far`, `mid` and `near` (transparent above their treeline), `ground` (from the
-horizon down) and `fg` (props in front of the party), plus light painted on black (`aurora`)
-that the stage screen-blends over the sky. `src/game/render/painted.ts` picks a scene for a
-world, location and time: the location's own scene at the nearest time, else (outdoors) the
-world's wilds. Other times of day and dimensions are color-graded from the painting. Weather,
-fog, lights and the vignette stay the engine's, on top. Frostmarch has three scenes so far:
-Shiverpine Valley by day and by night (with the aurora), and Rimehold at dusk.
+With the painted art style, every location of every world has its own painted scene: 64 in all,
+one for each of the nine worlds' seven locations, plus Shiverpine Valley at night with the aurora.
+Outdoor scenes live in `assets/backdrops/<world>/<location>-<time>/`, at the time each is
+usually played (lairs at night, most others by day). Indoor scenes (caves, vaults and the whole
+Underreach) have no time: `assets/backdrops/<world>/<location>/`, with a back wall in place of
+the sky.
+
+Each scene is one WebP per parallax band, sized to the band: `sky` (1280×720), `far`, `mid` and
+`near` (transparent above their outline), `ground` (from the horizon down) and `fg` (props in
+front of the party), plus light painted on black (`aurora`) that the stage screen-blends over the
+sky. `src/game/render/painted.ts` picks the location's own scene; other times of day and the
+dimensions are color-graded from the painting (indoors, only the dimension). Weather, fog,
+lights and the vignette stay the engine's, on top. Indoors, rain, snow and leaves stay outside,
+and the scene is lit like a dark one.
 
 ## Where it runs
 
